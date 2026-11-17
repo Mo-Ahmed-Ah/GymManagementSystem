@@ -1,6 +1,6 @@
 ﻿@model SessionViewModel
 @{
-    ViewData["Title"] = "Session Details";
+    ViewData["Title"] = SharedLocalizer["Session Details"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -10,15 +10,15 @@
             <div class="card shadow-lg border-0">
                 <div class="card-header @(Model.Status == "Ongoing" ? "bg-success" : Model.Status == "Upcoming" ? "bg-primary" : "bg-secondary") text-white text-center py-4">
                     <i class="bi bi-calendar-event display-4 mb-3"></i>
-                    <h2 class="mb-2">@Model.CategoryName</h2>
-                    <span class="badge bg-light text-dark fs-6">@Model.Status</span>
+                    <h2 class="mb-2">@SharedLocalizer[Model.CategoryName]</h2>
+                    <span class="badge bg-light text-dark fs-6">@SharedLocalizer[Model.Status]</span>
                 </div>
 
                 <div class="card-body p-4">
                     <!-- Description -->
                     <div class="mb-4 p-3 bg-light rounded">
                         <h6 class="text-primary-color mb-2">
-                            <i class="bi bi-file-text me-2"></i>Description
+                            <i class="bi bi-file-text me-2"></i>@SharedLocalizer["Description"]
                         </h6>
                         <p class="mb-0">@Model.Description</p>
                     </div>
@@ -32,7 +32,7 @@
                                         <i class="bi bi-person-circle text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">Trainer</small>
+                                        <small class="text-muted d-block">@SharedLocalizer["Trainer"]</small>
                                         <strong>@Model.TrainerName</strong>
                                     </div>
                                 </div>
@@ -46,8 +46,8 @@
                                         <i class="bi bi-people text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">Capacity</small>
-                                        <strong>@Model.AvailableSlots / @Model.Capacity spots</strong>
+                                        <small class="text-muted d-block">@SharedLocalizer["Capacity"]</small>
+                                        <strong>@Model.AvailableSlots / @Model.Capacity @SharedLocalizer["spots"]</strong>
                                     </div>
                                 </div>
                             </div>
@@ -60,7 +60,7 @@
                                         <i class="bi bi-calendar-check text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">Start Time</small>
+                                        <small class="text-muted d-block">@SharedLocalizer["Start Time"]</small>
                                         <strong>@Model.StartDate</strong>
                                     </div>
                                 </div>
@@ -74,7 +74,7 @@
                                         <i class="bi bi-calendar-x text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">End Time</small>
+                                        <small class="text-muted d-block">@SharedLocalizer["End Time"]</small>
                                         <strong>@Model.EndDate</strong>
                                     </div>
                                 </div>
@@ -88,9 +88,9 @@
                                         <i class="bi bi-hourglass-split text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">Duration</small>
+                                        <small class="text-muted d-block">@SharedLocalizer["Duration"]</small>
                                         <strong class="text-primary-color fs-5">
-                                            @Model.Duration.Hours Hours @Model.Duration.Minutes Minutes
+                                            @Model.Duration.Hours @SharedLocalizer["Hours"] @Model.Duration.Minutes @SharedLocalizer["Minutes"]
                                         </strong>
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@
                 <div class="card-footer bg-white border-0 p-4">
                     <div class="d-flex justify-content-between gap-2">
                         <a asp-action="Index" class="btn btn-outline flex-fill">
-                            <i class="bi bi-arrow-left me-1"></i>Back to List
+                            <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Back to List"]
                         </a>
                     </div>
                 </div>

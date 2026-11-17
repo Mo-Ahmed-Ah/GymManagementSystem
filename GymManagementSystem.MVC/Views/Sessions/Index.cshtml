@@ -1,6 +1,6 @@
 ﻿@model IEnumerable<SessionViewModel>
 @{
-    ViewData["Title"] = "Session";
+    ViewData["Title"] = SharedLocalizer["Sessions"].Value;
     // Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
@@ -24,13 +24,13 @@ else if (TempData["ErrorMessage"] != null)
 <div class="container">
     <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
         <div>
-            <h2 class="text-primary-color mb-0">Training Sessions</h2>
-            <p class="text-muted">Manage gym training sessions and classes</p>
+            <h2 class="text-primary-color mb-0">@SharedLocalizer["Training Sessions"]</h2>
+            <p class="text-muted">@SharedLocalizer["Manage gym training sessions and classes"]</p>
         </div>
         @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
         {
             <a asp-controller="Sessions" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-4 py-3">
-                <i class="bi bi-plus-lg me-2"></i>Add Session
+                <i class="bi bi-plus-lg me-2"></i>@SharedLocalizer["Add Session"]
             </a>
         }
         
@@ -46,9 +46,9 @@ else if (TempData["ErrorMessage"] != null)
                         <div class="card-header text-white py-3 @(session.Status == "Ongoing" ? "bg-success" : session.Status == "Upcoming" ? "bg-primary" : "bg-secondary") ">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0">
-                                    <i class="bi bi-calendar-event me-2"></i>@session.CategoryName
+                                    <i class="bi bi-calendar-event me-2"></i>@SharedLocalizer[session.CategoryName]
                                 </h5>
-                                <span class="badge bg-light text-dark">@session.Status</span>
+                                <span class="badge bg-light text-dark">@SharedLocalizer[session.Status]</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -57,39 +57,39 @@ else if (TempData["ErrorMessage"] != null)
                             <div class="session-info mb-3">
                                 <div class="info-item mb-2">
                                     <i class="bi bi-person-circle text-primary-color me-2"></i>
-                                    <strong>Trainer:</strong> @session.TrainerName
+                                    <strong>@SharedLocalizer["Trainer"]:</strong> @session.TrainerName
                                 </div>
                                 <div class="info-item mb-2">
                                     <i class="bi bi-calendar3 text-primary-color me-2"></i>
-                                    <strong>Date:</strong> @session.DateDisplay
+                                    <strong>@SharedLocalizer["Date"]:</strong> @session.DateDisplay
                                 </div>
                                 <div class="info-item mb-2">
                                     <i class="bi bi-clock text-primary-color me-2"></i>
-                                    <strong>Time:</strong> @session.TimeRangeDisplay
+                                    <strong>@SharedLocalizer["Time"]:</strong> @session.TimeRangeDisplay
                                 </div>
                                 <div class="info-item mb-2">
                                     <i class="bi bi-hourglass-split text-primary-color me-2"></i>
-                                    <strong>Duration:</strong> @session.Duration
+                                    <strong>@SharedLocalizer["Duration"]:</strong> @session.Duration
                                 </div>
                                 <div class="info-item">
                                     <i class="bi bi-people text-primary-color me-2"></i>
-                                    <strong>Capacity:</strong> @session.AvailableSlots/@session.Capacity slots
+                                    <strong>@SharedLocalizer["Capacity"]:</strong> @session.AvailableSlots/@session.Capacity @SharedLocalizer["slots"]
                                 </div>
                             </div>
                         </div>
                         <div class="card-footer bg-white border-0">
                             <div class="d-grid gap-2">
                                 <a asp-action="Details" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
-                                    <i class="bi bi-eye me-1"></i>View Details
+                                    <i class="bi bi-eye me-1"></i>@SharedLocalizer["View Details"]
                                 </a>
                                 @if (session.Status == "Upcoming" && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
                                 {
                                     <div class="d-flex gap-2">
                                         <a asp-action="Edit" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm flex-fill">
-                                            <i class="bi bi-pencil me-1"></i>Edit
+                                            <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit"]
                                         </a>
                                         <a asp-action="Delete" asp-route-sessionId="@session.Id" class="btn btn-outline text-danger btn-sm flex-fill">
-                                            <i class="bi bi-trash me-1"></i>Delete
+                                            <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete"]
                                         </a>
                                     </div>
                                 }
@@ -106,13 +106,13 @@ else if (TempData["ErrorMessage"] != null)
             <i class="bi bi-calendar-x display-1 text-muted"></i>
             @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
             {
-                <h4 class="mt-3 text-muted">No Sessions Available</h4>
-                <p class="text-muted">Create your first training session to get started</p>
+                <h4 class="mt-3 text-muted">@SharedLocalizer["No Sessions Available"]</h4>
+                <p class="text-muted">@SharedLocalizer["Create your first training session to get started"]</p>
             }
             else
             {
-                <h4 class="mt-3 text-muted">No Sessions Available Now</h4>
-                <p class="text-muted">We Will Add Sessions In The Future</p>
+                <h4 class="mt-3 text-muted">@SharedLocalizer["No Sessions Available Now"]</h4>
+                <p class="text-muted">@SharedLocalizer["We will add sessions in the future"]</p>
             }
         </div>
     }

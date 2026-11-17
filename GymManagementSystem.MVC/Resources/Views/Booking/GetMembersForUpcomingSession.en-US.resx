@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add your first booking to get started" xml:space="preserve"><value>Add your first booking to get started</value></data>
+  <data name="Are you sure you want to cancel this booking?" xml:space="preserve"><value>Are you sure you want to cancel this booking?</value></data>
+  <data name="Booking Date" xml:space="preserve"><value>Booking Date</value></data>
+  <data name="Booking Details" xml:space="preserve"><value>Booking Details</value></data>
+  <data name="Members who have already booked this session" xml:space="preserve"><value>Members who have already booked this session</value></data>
+  <data name="New Booking" xml:space="preserve"><value>New Booking</value></data>
+  <data name="No Bookings Available" xml:space="preserve"><value>No Bookings Available</value></data>
+</root>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Attendance" xml:space="preserve"><value>Attendance</value></data>
+  <data name="Attended" xml:space="preserve"><value>Attended</value></data>
+  <data name="Mark as Attended" xml:space="preserve"><value>Mark as Attended</value></data>
+  <data name="Member attendance" xml:space="preserve"><value>Member attendance</value></data>
+  <data name="Session Attendance" xml:space="preserve"><value>Session Attendance</value></data>
+</root>

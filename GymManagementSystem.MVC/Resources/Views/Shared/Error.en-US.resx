@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="An error occurred while processing your request." xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+  <data name="Development Mode" xml:space="preserve"><value>Development Mode</value></data>
+  <data name="Do not enable Development mode in deployed applications." xml:space="preserve"><value>Do not enable Development mode in deployed applications.</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Error." xml:space="preserve"><value>Error.</value></data>
+  <data name="It can expose sensitive exception details to users. For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app." xml:space="preserve"><value>It can expose sensitive exception details to users. For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app.</value></data>
+  <data name="Request ID" xml:space="preserve"><value>Request ID</value></data>
+  <data name="Switching to the Development environment displays more details about the error." xml:space="preserve"><value>Switching to the Development environment displays more details about the error.</value></data>
+</root>

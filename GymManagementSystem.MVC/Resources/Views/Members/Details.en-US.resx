@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Member Details" xml:space="preserve"><value>Member Details</value></data>
+  <data name="Membership End Date" xml:space="preserve"><value>Membership End Date</value></data>
+  <data name="Membership Start Date" xml:space="preserve"><value>Membership Start Date</value></data>
+  <data name="No Plan" xml:space="preserve"><value>No Plan</value></data>
+</root>

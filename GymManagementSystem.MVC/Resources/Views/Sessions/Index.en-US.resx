@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add Session" xml:space="preserve"><value>Add Session</value></data>
+  <data name="Create your first training session to get started" xml:space="preserve"><value>Create your first training session to get started</value></data>
+  <data name="Manage gym training sessions and classes" xml:space="preserve"><value>Manage gym training sessions and classes</value></data>
+  <data name="No Sessions Available Now" xml:space="preserve"><value>No Sessions Available Now</value></data>
+  <data name="Training Sessions" xml:space="preserve"><value>Training Sessions</value></data>
+  <data name="We will add sessions in the future" xml:space="preserve"><value>We will add sessions in the future</value></data>
+</root>

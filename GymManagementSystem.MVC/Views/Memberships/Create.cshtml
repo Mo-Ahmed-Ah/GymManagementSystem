@@ -1,7 +1,7 @@
 ﻿@model CreateMemberShipViewModel
 
 @{
-    ViewData["Title"] = "Create Membership";
+    ViewData["Title"] = SharedLocalizer["Create Membership"].Value;
 }
 @if (TempData["ErrorMessage"] != null)
 {
@@ -23,24 +23,24 @@
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                         <div class="mb-3">
-                            <label asp-for="MemberId" class="form-label">Member</label>
+                            <label asp-for="MemberId" class="form-label">@SharedLocalizer["Member"]</label>
                             <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
-                                <option value="">-- Select Member --</option>
+                                <option value="">@SharedLocalizer["-- Select Member --"]</option>
                             </select>
                             <span asp-validation-for="MemberId" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="PlanId" class="form-label">Plan</label>
+                            <label asp-for="PlanId" class="form-label">@SharedLocalizer["Plan"]</label>
                             <select asp-for="PlanId" asp-items="ViewBag.Plans" class="form-select">
-                                <option value="">-- Select Plan --</option>
+                                <option value="">@SharedLocalizer["-- Select Plan --"]</option>
                             </select>
                             <span asp-validation-for="PlanId" class="text-danger"></span>
                         </div>
 
                         <div class="mb-3">
-                            <button type="submit" class="btn btn-primary">Create Membership</button>
-                            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">@SharedLocalizer["Create Membership"]</button>
+                            <a asp-action="Index" class="btn btn-secondary">@SharedLocalizer["Cancel"]</a>
                         </div>
                     </form>
                 </div>

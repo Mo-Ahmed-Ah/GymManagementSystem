@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Activate" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="Add Plan" xml:space="preserve"><value>إضافة خطة</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>إلغاء التفعيل</value></data>
+  <data name="Manage your gym membership packages" xml:space="preserve"><value>إدارة باقات عضوية الصالة الرياضية</value></data>
+  <data name="Membership Plans" xml:space="preserve"><value>خطط العضوية</value></data>
+  <data name="No Plans Available" xml:space="preserve"><value>لا توجد خطط</value></data>
+</root>

@@ -1,0 +1,21 @@
+<details class="language-picker">
+    <summary class="language-picker__toggle"
+             aria-label="@SharedLocalizer["Language"]"
+             title="@SharedLocalizer["Language"]">
+        <span aria-hidden="true">&#127760;</span>
+    </summary>
+    <div class="language-picker__menu">
+        <form asp-controller="Account" asp-action="ChangeLanguage" method="post">
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <button type="submit" name="culture" value="en-US" lang="en" aria-current="@(CultureInfo.CurrentUICulture.Name == "en-US" ? "true" : null)">
+                @SharedLocalizer["English"]
+            </button>
+        </form>
+        <form asp-controller="Account" asp-action="ChangeLanguage" method="post">
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <button type="submit" name="culture" value="ar-EG" lang="ar" aria-current="@(CultureInfo.CurrentUICulture.Name == "ar-EG" ? "true" : null)">
+                @SharedLocalizer["Arabic"]
+            </button>
+        </form>
+    </div>
+</details>

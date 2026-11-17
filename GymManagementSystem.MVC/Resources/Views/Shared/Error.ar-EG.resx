@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="An error occurred while processing your request." xml:space="preserve"><value>حدث خطأ أثناء معالجة طلبك.</value></data>
+  <data name="Development Mode" xml:space="preserve"><value>وضع التطوير</value></data>
+  <data name="Do not enable Development mode in deployed applications." xml:space="preserve"><value>لا تفعّل وضع التطوير في التطبيقات المنشورة.</value></data>
+  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Error." xml:space="preserve"><value>خطأ.</value></data>
+  <data name="It can expose sensitive exception details to users. For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app." xml:space="preserve"><value>قد يؤدي ذلك إلى كشف تفاصيل الاستثناءات الحساسة للمستخدمين. للتصحيح محليًا، عيّن المتغير ASPNETCORE_ENVIRONMENT إلى Development ثم أعد تشغيل التطبيق.</value></data>
+  <data name="Request ID" xml:space="preserve"><value>معرّف الطلب</value></data>
+  <data name="Switching to the Development environment displays more details about the error." xml:space="preserve"><value>يؤدي التبديل إلى بيئة التطوير إلى عرض تفاصيل إضافية عن الخطأ.</value></data>
+</root>

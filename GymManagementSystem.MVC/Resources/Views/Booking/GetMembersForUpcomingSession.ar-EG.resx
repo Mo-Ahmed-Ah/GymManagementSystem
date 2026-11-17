@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add your first booking to get started" xml:space="preserve"><value>أضف أول حجز للبدء</value></data>
+  <data name="Are you sure you want to cancel this booking?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في إلغاء هذا الحجز؟</value></data>
+  <data name="Booking Date" xml:space="preserve"><value>تاريخ الحجز</value></data>
+  <data name="Booking Details" xml:space="preserve"><value>تفاصيل الحجز</value></data>
+  <data name="Members who have already booked this session" xml:space="preserve"><value>الأعضاء الذين حجزوا هذه الحصة بالفعل</value></data>
+  <data name="New Booking" xml:space="preserve"><value>حجز جديد</value></data>
+  <data name="No Bookings Available" xml:space="preserve"><value>لا توجد حجوزات</value></data>
+</root>

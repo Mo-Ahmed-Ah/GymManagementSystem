@@ -27,6 +27,9 @@ using GymManagementSystem.DAL.Models;
 using GymManagementSystem.DAL.Repositories.Classes;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
+using System.Globalization;
 
 namespace GymManagementSystem.PL.Extensions.Services.DependencyInjection;
 
@@ -46,7 +49,6 @@ public static class AddDependencyInjection
         services.AddScoped<IMembersSessionBookingServices, MembersSessionBookingServices>();
         return services;
     }
-
     public static IServiceCollection AddProfiles(this IServiceCollection services)
     {
         services.AddAutoMapper(x => x.AddProfile(new MemberMappingProfiles()));
@@ -59,7 +61,6 @@ public static class AddDependencyInjection
         services.AddAutoMapper(x => x.AddProfile(new MembersSessionMappingProfiles()));
         return services;
     }
-
     public static IServiceCollection AddRepositories(this IServiceCollection services)
     {
         services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
@@ -70,7 +71,6 @@ public static class AddDependencyInjection
         services.AddScoped<ISessionMembersRepository, SessionMembersRepository>();
         return services;
     }
-
     public static IServiceCollection AddEntities(this IServiceCollection services)
     {
         services.AddIdentity<ApplicationUser, IdentityRole>(config =>
@@ -83,12 +83,48 @@ public static class AddDependencyInjection
         }).AddEntityFrameworkStores<GymDbContext>();
         return services;
     }
-
     public static IServiceCollection AddValidations(this IServiceCollection services)
     {
         services.AddValidatorsFromAssembly(typeof(CreateMemberValidator).Assembly);
         //services.AddFluentValidationAutoValidation();
         services.AddFluentValidationClientsideAdapters();
         return services;
+    }
+    public static IServiceCollection AddLocalizationServices(this IServiceCollection services)
+    {
+        services.AddLocalization(
+            options => options.ResourcesPath = "Resources"
+            );
+        services.AddControllersWithViews()
+                .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix);
+        return services;
+    }
+    public static WebApplication AddLocalizationPipeline(this WebApplication app)
+    {
+        var enUsCulture = new CultureInfo("en-US");
+        var arEgCulture = new CultureInfo("ar-EG");
+
+        arEgCulture.DateTimeFormat.ShortDatePattern = "dd/MM/yyyy";
+        arEgCulture.NumberFormat.CurrencySymbol = "EGP";
+
+        var supportedCultures = new List<CultureInfo>
+        {
+            enUsCulture,
+            arEgCulture
+        };
+
+        var localizationOptions = new RequestLocalizationOptions
+        {
+            DefaultRequestCulture = new RequestCulture(culture: enUsCulture, uiCulture: enUsCulture),
+            SupportedCultures = supportedCultures,
+            SupportedUICultures = supportedCultures,
+            FallBackToParentCultures = true,
+            FallBackToParentUICultures = true,
+            ApplyCurrentCultureToResponseHeaders = true
+        };
+
+        app.UseRequestLocalization(localizationOptions);
+
+        return app;
     }
 }

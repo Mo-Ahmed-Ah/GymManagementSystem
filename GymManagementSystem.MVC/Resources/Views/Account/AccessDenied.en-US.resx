@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Access Denied" xml:space="preserve"><value>Access Denied</value></data>
+  <data name="Access Forbidden" xml:space="preserve"><value>Access Forbidden</value></data>
+  <data name="Error Code" xml:space="preserve"><value>Error Code</value></data>
+  <data name="If you believe this is an error or need elevated permissions, contact the system administrator or membership manager." xml:space="preserve"><value>If you believe this is an error or need elevated permissions, contact the system administrator or membership manager.</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Return to Home" xml:space="preserve"><value>Return to Home</value></data>
+  <data name="You do not have permission to access this resource. Your current role or membership does not grant access to this section." xml:space="preserve"><value>You do not have permission to access this resource. Your current role or membership does not grant access to this section.</value></data>
+</root>

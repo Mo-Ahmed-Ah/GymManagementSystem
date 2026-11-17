@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Bookings" xml:space="preserve"><value>Bookings</value></data>
+  <data name="Create a training session first to get started" xml:space="preserve"><value>Create a training session first to get started</value></data>
+  <data name="Member Sessions" xml:space="preserve"><value>Member Sessions</value></data>
+  <data name="Ongoing sessions available for attendance" xml:space="preserve"><value>Ongoing sessions available for attendance</value></data>
+  <data name="Upcoming sessions available for booking" xml:space="preserve"><value>Upcoming sessions available for booking</value></data>
+  <data name="View Members" xml:space="preserve"><value>View Members</value></data>
+</root>

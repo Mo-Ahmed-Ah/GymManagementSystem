@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Activate Plan Immediately" xml:space="preserve"><value>تفعيل الخطة فورًا</value></data>
+  <data name="Create New Plan" xml:space="preserve"><value>إنشاء خطة جديدة</value></data>
+  <data name="Create Plan" xml:space="preserve"><value>إنشاء خطة</value></data>
+  <data name="Duration between 1 and 365 days" xml:space="preserve"><value>المدة من يوم واحد إلى 365 يومًا</value></data>
+  <data name="e.g., Gold Annual Membership" xml:space="preserve"><value>مثال: اشتراك ذهبي سنوي</value></data>
+  <data name="Enter details about plan benefits, access times, etc..." xml:space="preserve"><value>أدخل تفاصيل مزايا الخطة ومواعيد الدخول وغيرها...</value></data>
+  <data name="Enter plan cost (up to 2 decimal places)" xml:space="preserve"><value>أدخل تكلفة الخطة (حتى منزلتين عشريتين)</value></data>
+  <data name="Plan Information" xml:space="preserve"><value>معلومات الخطة</value></data>
+  <data name="Set up a new subscription membership plan" xml:space="preserve"><value>إعداد خطة اشتراك جديدة</value></data>
+</root>

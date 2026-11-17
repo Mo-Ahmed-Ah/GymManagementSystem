@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+	<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+	<xsd:element name="root" msdata:IsDataSet="true">
+	  <xsd:complexType>
+		<xsd:choice maxOccurs="unbounded">
+		  <xsd:element name="metadata">
+			<xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType>
+		  </xsd:element>
+		  <xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element>
+		  <xsd:element name="data">
+			<xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /><xsd:element name="comment" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType>
+		  </xsd:element>
+		  <xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /></xsd:complexType></xsd:element>
+		</xsd:choice>
+	  </xsd:complexType>
+	</xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="-- Select Gender --" xml:space="preserve"><value>-- اختر النوع --</value></data>
+  <data name="-- Select Member --" xml:space="preserve"><value>-- اختر العضو --</value></data>
+  <data name="-- Select Plan --" xml:space="preserve"><value>-- اختر الخطة --</value></data>
+  <data name="-- Select Specialist --" xml:space="preserve"><value>-- اختر التخصص --</value></data>
+  <data name="About Us" xml:space="preserve"><value>من نحن</value></data>
+  <data name="Access Denied" xml:space="preserve"><value>تم رفض الوصول</value></data>
+  <data name="Access Forbidden" xml:space="preserve"><value>الوصول محظور</value></data>
+  <data name="Account" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Achieve your fitness goals with guidance from our certified trainers." xml:space="preserve"><value>حقق أهدافك الرياضية بإرشاد مدربينا المعتمدين.</value></data>
+  <data name="Action" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Activate" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="Activate Plan Immediately" xml:space="preserve"><value>تفعيل الخطة فورًا</value></data>
+  <data name="Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Active Members" xml:space="preserve"><value>الأعضاء النشطون</value></data>
+  <data name="Active Memberships" xml:space="preserve"><value>الاشتراكات النشطة</value></data>
+  <data name="Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Add Member" xml:space="preserve"><value>إضافة عضو</value></data>
+  <data name="Add New Trainer" xml:space="preserve"><value>إضافة مدرب جديد</value></data>
+  <data name="Add Plan" xml:space="preserve"><value>إضافة خطة</value></data>
+  <data name="Add Session" xml:space="preserve"><value>إضافة حصة</value></data>
+  <data name="Add Trainer" xml:space="preserve"><value>إضافة مدرب</value></data>
+  <data name="Add your first booking to get started" xml:space="preserve"><value>أضف أول حجز للبدء</value></data>
+  <data name="Add your first member to get started" xml:space="preserve"><value>أضف أول عضو للبدء</value></data>
+  <data name="Add your first trainer to get started" xml:space="preserve"><value>أضف أول مدرب للبدء</value></data>
+  <data name="Address" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Address Information" xml:space="preserve"><value>معلومات العنوان</value></data>
+  <data name="An error occurred while processing your request." xml:space="preserve"><value>حدث خطأ أثناء معالجة طلبك.</value></data>
+  <data name="anything" xml:space="preserve"><value>مهما كان</value></data>
+  <data name="Are you sure you want to cancel this booking?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في إلغاء هذا الحجز؟</value></data>
+  <data name="Are you sure you want to delete this member?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في حذف هذا العضو؟</value></data>
+  <data name="Are you sure you want to delete this session?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في حذف هذه الحصة؟</value></data>
+  <data name="Are you sure you want to delete this trainer?" xml:space="preserve"><value>هل أنت متأكد من رغبتك في حذف هذا المدرب؟</value></data>
+  <data name="Attendance" xml:space="preserve"><value>الحضور</value></data>
+  <data name="Attended" xml:space="preserve"><value>حضر</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Back to List" xml:space="preserve"><value>العودة إلى القائمة</value></data>
+  <data name="Blood Type" xml:space="preserve"><value>فصيلة الدم</value></data>
+  <data name="Booking Date" xml:space="preserve"><value>تاريخ الحجز</value></data>
+  <data name="Booking Details" xml:space="preserve"><value>تفاصيل الحجز</value></data>
+  <data name="Booking Information" xml:space="preserve"><value>معلومات الحجز</value></data>
+  <data name="Bookings" xml:space="preserve"><value>الحجوزات</value></data>
+  <data name="Building Number" xml:space="preserve"><value>رقم المبنى</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Capacity" xml:space="preserve"><value>السعة</value></data>
+  <data name="Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="City" xml:space="preserve"><value>المدينة</value></data>
+  <data name="Completed Sessions" xml:space="preserve"><value>الحصص المكتملة</value></data>
+  <data name="Contact Us" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="Create a training session first to get started" xml:space="preserve"><value>أنشئ حصة تدريبية أولًا للبدء</value></data>
+  <data name="Create Booking" xml:space="preserve"><value>إنشاء حجز</value></data>
+  <data name="Create Membership" xml:space="preserve"><value>إنشاء اشتراك</value></data>
+  <data name="Create New Booking" xml:space="preserve"><value>إنشاء حجز جديد</value></data>
+  <data name="Create New Plan" xml:space="preserve"><value>إنشاء خطة جديدة</value></data>
+  <data name="Create New Session" xml:space="preserve"><value>إنشاء حصة جديدة</value></data>
+  <data name="Create Plan" xml:space="preserve"><value>إنشاء خطة</value></data>
+  <data name="Create Session" xml:space="preserve"><value>إنشاء حصة</value></data>
+  <data name="Create your first training session to get started" xml:space="preserve"><value>أنشئ أول حصة تدريبية للبدء</value></data>
+  <data name="Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Date &amp; Time" xml:space="preserve"><value>التاريخ والوقت</value></data>
+  <data name="Date of Birth" xml:space="preserve"><value>تاريخ الميلاد</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>إلغاء التفعيل</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Delete Member" xml:space="preserve"><value>حذف العضو</value></data>
+  <data name="Delete Session" xml:space="preserve"><value>حذف الحصة</value></data>
+  <data name="Delete Trainer" xml:space="preserve"><value>حذف المدرب</value></data>
+  <data name="Describe the session content and objectives..." xml:space="preserve"><value>اكتب وصفًا لمحتوى الحصة وأهدافها...</value></data>
+  <data name="Description" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Development Mode" xml:space="preserve"><value>وضع التطوير</value></data>
+  <data name="Do not enable Development mode in deployed applications." xml:space="preserve"><value>لا تفعّل وضع التطوير في التطبيقات المنشورة.</value></data>
+  <data name="Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Dumbbell" xml:space="preserve"><value>دمبل</value></data>
+  <data name="Duration" xml:space="preserve"><value>المدة</value></data>
+  <data name="Duration (Days)" xml:space="preserve"><value>المدة (بالأيام)</value></data>
+  <data name="Duration between 1 and 365 days" xml:space="preserve"><value>المدة من يوم واحد إلى 365 يومًا</value></data>
+  <data name="e.g., 30 days = 1 month" xml:space="preserve"><value>مثال: 30 يومًا = شهر واحد</value></data>
+  <data name="e.g., Gold Annual Membership" xml:space="preserve"><value>مثال: اشتراك ذهبي سنوي</value></data>
+  <data name="Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Edit Details" xml:space="preserve"><value>تعديل التفاصيل</value></data>
+  <data name="Edit Member" xml:space="preserve"><value>تعديل العضو</value></data>
+  <data name="Edit Member Data" xml:space="preserve"><value>تعديل بيانات العضو</value></data>
+  <data name="Edit Plan" xml:space="preserve"><value>تعديل الخطة</value></data>
+  <data name="Edit Session" xml:space="preserve"><value>تعديل الحصة</value></data>
+  <data name="Edit Trainer" xml:space="preserve"><value>تعديل المدرب</value></data>
+  <data name="Editing Profile For" xml:space="preserve"><value>تعديل الملف الشخصي لـ</value></data>
+  <data name="EGP" xml:space="preserve"><value>جنيه مصري</value></data>
+  <data name="Elevate your fitness" xml:space="preserve"><value>ارتقِ بلياقتك</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Email Address" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Empowering you to achieve" xml:space="preserve"><value>نساعدك على تحقيق</value></data>
+  <data name="End Date" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+  <data name="End Date &amp; Time" xml:space="preserve"><value>تاريخ ووقت الانتهاء</value></data>
+  <data name="End Time" xml:space="preserve"><value>وقت الانتهاء</value></data>
+  <data name="Enter details about plan benefits, access times, etc..." xml:space="preserve"><value>أدخل تفاصيل مزايا الخطة ومواعيد الدخول وغيرها...</value></data>
+  <data name="Enter plan cost (up to 2 decimal places)" xml:space="preserve"><value>أدخل تكلفة الخطة (حتى منزلتين عشريتين)</value></data>
+  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Error Code" xml:space="preserve"><value>رمز الخطأ</value></data>
+  <data name="Error." xml:space="preserve"><value>خطأ.</value></data>
+  <data name="Explore" xml:space="preserve"><value>استكشف</value></data>
+  <data name="Explore More" xml:space="preserve"><value>اكتشف المزيد</value></data>
+  <data name="Fitness athlete" xml:space="preserve"><value>رياضي</value></data>
+  <data name="Fitness community" xml:space="preserve"><value>مجتمع رياضي</value></data>
+  <data name="Gender" xml:space="preserve"><value>النوع</value></data>
+  <data name="Get Started" xml:space="preserve"><value>ابدأ الآن</value></data>
+  <data name="goals" xml:space="preserve"><value>أهدافك</value></data>
+  <data name="Group workout" xml:space="preserve"><value>تمرين جماعي</value></data>
+  <data name="Gym Hours" xml:space="preserve"><value>مواعيد الصالة</value></data>
+  <data name="Gym Management System" xml:space="preserve"><value>نظام إدارة الصالة الرياضية</value></data>
+  <data name="Gym member" xml:space="preserve"><value>عضو في الصالة الرياضية</value></data>
+  <data name="Health Record" xml:space="preserve"><value>السجل الصحي</value></data>
+  <data name="Height" xml:space="preserve"><value>الطول</value></data>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Hours" xml:space="preserve"><value>ساعات</value></data>
+  <data name="If you believe this is an error or need elevated permissions, contact the system administrator or membership manager." xml:space="preserve"><value>إذا كنت تعتقد بوجود خطأ أو تحتاج إلى صلاحيات أعلى، فتواصل مع مسؤول النظام أو مدير العضوية.</value></data>
+  <data name="Inactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="It can expose sensitive exception details to users. For local debugging, set the ASPNETCORE_ENVIRONMENT variable to Development and restart the app." xml:space="preserve"><value>قد يؤدي ذلك إلى كشف تفاصيل الاستثناءات الحساسة للمستخدمين. للتصحيح محليًا، عيّن المتغير ASPNETCORE_ENVIRONMENT إلى Development ثم أعد تشغيل التطبيق.</value></data>
+  <data name="It is your mind that needs convincing. Push past your limits, stay committed, and watch your body transform into a powerhouse of strength and resilience. Start your journey today!" xml:space="preserve"><value>عقلك هو ما يحتاج إلى الاقتناع. تجاوز حدودك والتزم بهدفك، وشاهد جسدك يتحول إلى مصدر للقوة والقدرة على التحمل. ابدأ رحلتك اليوم!</value></data>
+  <data name="Live classes" xml:space="preserve"><value>حصص مباشرة</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Manage gym training sessions and classes" xml:space="preserve"><value>إدارة حصص التدريب والتمارين في الصالة</value></data>
+  <data name="Manage your gym membership packages" xml:space="preserve"><value>إدارة باقات عضوية الصالة الرياضية</value></data>
+  <data name="Mark as Attended" xml:space="preserve"><value>تسجيل الحضور</value></data>
+  <data name="Max file size: 5 MB. Allowed formats: JPG, PNG, GIF (required)" xml:space="preserve"><value>الحد الأقصى لحجم الملف 5 ميجابايت. الصيغ المسموح بها: JPG وPNG وGIF (مطلوب)</value></data>
+  <data name="Maximum number of participants" xml:space="preserve"><value>الحد الأقصى لعدد المشاركين</value></data>
+  <data name="Member" xml:space="preserve"><value>العضو</value></data>
+  <data name="Member attendance" xml:space="preserve"><value>حضور الأعضاء</value></data>
+  <data name="Member Details" xml:space="preserve"><value>تفاصيل العضو</value></data>
+  <data name="Member Health Record" xml:space="preserve"><value>السجل الصحي للعضو</value></data>
+  <data name="Member Sessions" xml:space="preserve"><value>حصص الأعضاء</value></data>
+  <data name="Members" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Members who have already booked this session" xml:space="preserve"><value>الأعضاء الذين حجزوا هذه الحصة بالفعل</value></data>
+  <data name="Members with active plans" xml:space="preserve"><value>الأعضاء ذوو الخطط النشطة</value></data>
+  <data name="Membership End Date" xml:space="preserve"><value>تاريخ انتهاء الاشتراك</value></data>
+  <data name="Membership Plans" xml:space="preserve"><value>خطط العضوية</value></data>
+  <data name="Membership Start Date" xml:space="preserve"><value>تاريخ بدء الاشتراك</value></data>
+  <data name="Memberships" xml:space="preserve"><value>الاشتراكات</value></data>
+  <data name="Minutes" xml:space="preserve"><value>دقيقة</value></data>
+  <data name="Monday - Friday" xml:space="preserve"><value>الاثنين - الجمعة</value></data>
+  <data name="My Profile" xml:space="preserve"><value>ملفي الشخصي</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="New Booking" xml:space="preserve"><value>حجز جديد</value></data>
+  <data name="New Membership" xml:space="preserve"><value>اشتراك جديد</value></data>
+  <data name="No" xml:space="preserve"><value>لا</value></data>
+  <data name="No Active Memberships Available" xml:space="preserve"><value>لا توجد اشتراكات نشطة</value></data>
+  <data name="No Bookings Available" xml:space="preserve"><value>لا توجد حجوزات</value></data>
+  <data name="No Members Available" xml:space="preserve"><value>لا يوجد أعضاء</value></data>
+  <data name="No Plan" xml:space="preserve"><value>لا توجد خطة</value></data>
+  <data name="No Plans Available" xml:space="preserve"><value>لا توجد خطط</value></data>
+  <data name="No Sessions Available" xml:space="preserve"><value>لا توجد حصص</value></data>
+  <data name="No Sessions Available Now" xml:space="preserve"><value>لا توجد حصص حاليًا</value></data>
+  <data name="No Trainers Available" xml:space="preserve"><value>لا يوجد مدربون</value></data>
+  <data name="No Trainers Available Now" xml:space="preserve"><value>لا يوجد مدربون حاليًا</value></data>
+  <data name="Note" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Ongoing Sessions" xml:space="preserve"><value>الحصص الجارية</value></data>
+  <data name="Ongoing sessions available for attendance" xml:space="preserve"><value>الحصص الجارية المتاحة لتسجيل الحضور</value></data>
+  <data name="Our Location" xml:space="preserve"><value>موقعنا</value></data>
+  <data name="Our Trainers" xml:space="preserve"><value>مدربونا</value></data>
+  <data name="Outdoor and online trainers" xml:space="preserve"><value>مدربون في الصالة وعبر الإنترنت</value></data>
+  <data name="Personal Information" xml:space="preserve"><value>المعلومات الشخصية</value></data>
+  <data name="Personal Trainer" xml:space="preserve"><value>مدرب شخصي</value></data>
+  <data name="Personal trainers" xml:space="preserve"><value>مدربون شخصيون</value></data>
+  <data name="Personal training" xml:space="preserve"><value>تدريب شخصي</value></data>
+  <data name="Personalized fitness plans" xml:space="preserve"><value>خطط لياقة مخصصة</value></data>
+  <data name="Phone" xml:space="preserve"><value>الهاتف</value></data>
+  <data name="Phone Number" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Photo" xml:space="preserve"><value>الصورة</value></data>
+  <data name="Plan" xml:space="preserve"><value>الخطة</value></data>
+  <data name="Plan Details" xml:space="preserve"><value>تفاصيل الخطة</value></data>
+  <data name="Plan Information" xml:space="preserve"><value>معلومات الخطة</value></data>
+  <data name="Plan Name" xml:space="preserve"><value>اسم الخطة</value></data>
+  <data name="Plans" xml:space="preserve"><value>الخطط</value></data>
+  <data name="Power Fitness" xml:space="preserve"><value>باور فتنس</value></data>
+  <data name="Price (EGP)" xml:space="preserve"><value>السعر (جنيه مصري)</value></data>
+  <data name="Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="Privacy Policy" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="Professional fitness instructors" xml:space="preserve"><value>مدربو لياقة بدنية محترفون</value></data>
+  <data name="Professional Information" xml:space="preserve"><value>المعلومات المهنية</value></data>
+  <data name="Profile Photo" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="Push harder and go further. Your fitness journey starts today!" xml:space="preserve"><value>ابذل جهدًا أكبر وتقدم أكثر. تبدأ رحلتك نحو اللياقة اليوم!</value></data>
+  <data name="Request ID" xml:space="preserve"><value>معرّف الطلب</value></data>
+  <data name="Return to Home" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+  <data name="Saturday - Sunday" xml:space="preserve"><value>السبت - الأحد</value></data>
+  <data name="Schedule a new training session" xml:space="preserve"><value>جدولة حصة تدريبية جديدة</value></data>
+  <data name="Select" xml:space="preserve"><value>اختر</value></data>
+  <data name="Select Category" xml:space="preserve"><value>اختر الفئة</value></data>
+  <data name="Select Trainer" xml:space="preserve"><value>اختر المدرب</value></data>
+  <data name="Session Attendance" xml:space="preserve"><value>حضور الحصة</value></data>
+  <data name="Session Details" xml:space="preserve"><value>تفاصيل الحصة</value></data>
+  <data name="Session Information" xml:space="preserve"><value>معلومات الحصة</value></data>
+  <data name="Session Members" xml:space="preserve"><value>أعضاء الحصة</value></data>
+  <data name="Sessions" xml:space="preserve"><value>الحصص</value></data>
+  <data name="Sessions Schedule" xml:space="preserve"><value>جدول الحصص</value></data>
+  <data name="Set up a new subscription membership plan" xml:space="preserve"><value>إعداد خطة اشتراك جديدة</value></data>
+  <data name="Signed in as" xml:space="preserve"><value>تم تسجيل الدخول باسم</value></data>
+  <data name="slots" xml:space="preserve"><value>أماكن</value></data>
+  <data name="Specialization" xml:space="preserve"><value>التخصص</value></data>
+  <data name="spots" xml:space="preserve"><value>أماكن</value></data>
+  <data name="stand almost" xml:space="preserve"><value>أن تتحمل تقريبًا</value></data>
+  <data name="Start Date" xml:space="preserve"><value>تاريخ البدء</value></data>
+  <data name="Start Date &amp; Time" xml:space="preserve"><value>تاريخ ووقت البدء</value></data>
+  <data name="Start Time" xml:space="preserve"><value>وقت البدء</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Street" xml:space="preserve"><value>الشارع</value></data>
+  <data name="Switching to the Development environment displays more details about the error." xml:space="preserve"><value>يؤدي التبديل إلى بيئة التطوير إلى عرض تفاصيل إضافية عن الخطأ.</value></data>
+  <data name="the best" xml:space="preserve"><value>أفضل</value></data>
+  <data name="This action cannot be undone. All member data will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات العضو نهائيًا.</value></data>
+  <data name="This action cannot be undone. All session data and bookings will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات الحصة والحجوزات نهائيًا.</value></data>
+  <data name="This action cannot be undone. All trainer data will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات المدرب نهائيًا.</value></data>
+  <data name="Time" xml:space="preserve"><value>الوقت</value></data>
+  <data name="Toggle navigation" xml:space="preserve"><value>فتح أو إغلاق التنقل</value></data>
+  <data name="Total Members" xml:space="preserve"><value>إجمالي الأعضاء</value></data>
+  <data name="Trainer" xml:space="preserve"><value>المدرب</value></data>
+  <data name="Trainer Details" xml:space="preserve"><value>تفاصيل المدرب</value></data>
+  <data name="Trainers" xml:space="preserve"><value>المدربون</value></data>
+  <data name="Training Sessions" xml:space="preserve"><value>الحصص التدريبية</value></data>
+  <data name="Transform your body with our dynamic workouts" xml:space="preserve"><value>غيّر جسمك مع تماريننا المتنوعة</value></data>
+  <data name="Upcoming Sessions" xml:space="preserve"><value>الحصص القادمة</value></data>
+  <data name="Upcoming sessions available for booking" xml:space="preserve"><value>الحصص القادمة المتاحة للحجز</value></data>
+  <data name="Update Plan" xml:space="preserve"><value>تحديث الخطة</value></data>
+  <data name="Update plan details" xml:space="preserve"><value>تحديث تفاصيل الخطة</value></data>
+  <data name="Update Session" xml:space="preserve"><value>تحديث الحصة</value></data>
+  <data name="Update session information" xml:space="preserve"><value>تحديث معلومات الحصة</value></data>
+  <data name="Update Trainer" xml:space="preserve"><value>تحديث المدرب</value></data>
+  <data name="Update trainer information" xml:space="preserve"><value>تحديث معلومات المدرب</value></data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve"><value>استخدم هذه الصفحة لعرض سياسة الخصوصية الخاصة بموقعك.</value></data>
+  <data name="View Details" xml:space="preserve"><value>عرض التفاصيل</value></data>
+  <data name="View Health Record Data" xml:space="preserve"><value>عرض بيانات السجل الصحي</value></data>
+  <data name="View Member Data" xml:space="preserve"><value>عرض بيانات العضو</value></data>
+  <data name="View Members" xml:space="preserve"><value>عرض الأعضاء</value></data>
+  <data name="Warning" xml:space="preserve"><value>تحذير</value></data>
+  <data name="Warning!" xml:space="preserve"><value>تحذير!</value></data>
+  <data name="way possible" xml:space="preserve"><value>بطريقة ممكنة</value></data>
+  <data name="We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way." xml:space="preserve"><value>نؤمن أن اللياقة أكثر من مجرد تمرين؛ إنها أسلوب حياة. بفضل مرافقنا المتميزة ومدربينا المعتمدين ومجتمعنا الداعم، نلهمك ونرشدك في كل خطوة.</value></data>
+  <data name="We tailor every workout to your goals and fitness level so you can make the most progress." xml:space="preserve"><value>نصمم كل تمرين بما يناسب أهدافك ومستوى لياقتك لتتمكن من تحقيق أفضل تقدم.</value></data>
+  <data name="We will add sessions in the future" xml:space="preserve"><value>سنضيف حصصًا في المستقبل</value></data>
+  <data name="We will add trainers in the future" xml:space="preserve"><value>سنضيف مدربين في المستقبل</value></data>
+  <data name="Weight" xml:space="preserve"><value>الوزن</value></data>
+  <data name="Why Us" xml:space="preserve"><value>لماذا نحن</value></data>
+  <data name="Workouts" xml:space="preserve"><value>التمارين</value></data>
+  <data name="Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="You do not have permission to access this resource. Your current role or membership does not grant access to this section." xml:space="preserve"><value>ليس لديك صلاحية الوصول إلى هذا المورد. لا يسمح دورك الحالي أو عضويتك بالوصول إلى هذا القسم.</value></data>
+  <data name="Your body can" xml:space="preserve"><value>جسدك قادر</value></data>
+  <data name="your fitness" xml:space="preserve"><value>اللياقة البدنية</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Member Info" xml:space="preserve"><value>بيانات العضو</value></data>
+  <data name="Health Data" xml:space="preserve"><value>البيانات الصحية</value></data>
+  <data name="Photo preview" xml:space="preserve"><value>معاينة الصورة</value></data>
+  <data name="Male" xml:space="preserve"><value>ذكر</value></data>
+  <data name="Female" xml:space="preserve"><value>أنثى</value></data>
+  <data name="General Fitness" xml:space="preserve"><value>اللياقة العامة</value></data>
+  <data name="Yoga" xml:space="preserve"><value>اليوغا</value></data>
+  <data name="Boxing" xml:space="preserve"><value>الملاكمة</value></data>
+  <data name="CrossFit" xml:space="preserve"><value>كروس فيت</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>قادمة</value></data>
+  <data name="Ongoing" xml:space="preserve"><value>جارية</value></data>
+  <data name="cm" xml:space="preserve"><value>سم</value></data>
+  <data name="kg" xml:space="preserve"><value>كجم</value></data>
+  <data name="English" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="Arabic" xml:space="preserve"><value>العربية</value></data>
+</root>

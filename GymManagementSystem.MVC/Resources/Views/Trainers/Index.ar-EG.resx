@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add Trainer" xml:space="preserve"><value>إضافة مدرب</value></data>
+  <data name="Add your first trainer to get started" xml:space="preserve"><value>أضف أول مدرب للبدء</value></data>
+  <data name="Edit Details" xml:space="preserve"><value>تعديل التفاصيل</value></data>
+  <data name="No Trainers Available" xml:space="preserve"><value>لا يوجد مدربون</value></data>
+  <data name="No Trainers Available Now" xml:space="preserve"><value>لا يوجد مدربون حاليًا</value></data>
+  <data name="Our Trainers" xml:space="preserve"><value>مدربونا</value></data>
+  <data name="Professional fitness instructors" xml:space="preserve"><value>مدربو لياقة بدنية محترفون</value></data>
+  <data name="We will add trainers in the future" xml:space="preserve"><value>سنضيف مدربين في المستقبل</value></data>
+</root>

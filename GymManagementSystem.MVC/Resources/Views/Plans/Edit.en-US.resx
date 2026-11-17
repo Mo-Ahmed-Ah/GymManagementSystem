@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="e.g., 30 days = 1 month" xml:space="preserve"><value>e.g., 30 days = 1 month</value></data>
+  <data name="Edit Plan" xml:space="preserve"><value>Edit Plan</value></data>
+  <data name="Update Plan" xml:space="preserve"><value>Update Plan</value></data>
+  <data name="Update plan details" xml:space="preserve"><value>Update plan details</value></data>
+</root>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Edit Session" xml:space="preserve"><value>تعديل الحصة</value></data>
+  <data name="Update Session" xml:space="preserve"><value>تحديث الحصة</value></data>
+  <data name="Update session information" xml:space="preserve"><value>تحديث معلومات الحصة</value></data>
+</root>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Edit Trainer" xml:space="preserve"><value>تعديل المدرب</value></data>
+  <data name="Editing Profile For" xml:space="preserve"><value>تعديل الملف الشخصي لـ</value></data>
+  <data name="Email Address" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Phone Number" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Update Trainer" xml:space="preserve"><value>تحديث المدرب</value></data>
+  <data name="Update trainer information" xml:space="preserve"><value>تحديث معلومات المدرب</value></data>
+</root>

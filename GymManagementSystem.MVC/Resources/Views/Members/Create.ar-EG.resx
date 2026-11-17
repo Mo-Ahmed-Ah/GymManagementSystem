@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Health Data" xml:space="preserve"><value>البيانات الصحية</value></data>
+  <data name="Max file size: 5 MB. Allowed formats: JPG, PNG, GIF (required)" xml:space="preserve"><value>الحد الأقصى لحجم الملف 5 ميجابايت. الصيغ المسموح بها: JPG وPNG وGIF (مطلوب)</value></data>
+  <data name="Member Info" xml:space="preserve"><value>بيانات العضو</value></data>
+  <data name="Photo preview" xml:space="preserve"><value>معاينة الصورة</value></data>
+  <data name="Profile Photo" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="Select" xml:space="preserve"><value>اختر</value></data>
+</root>

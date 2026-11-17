@@ -3,6 +3,7 @@ using GymManagementSystem.DAL.Repositories.Classes;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 using GymManagementSystem.PL.Extensions.Services.DependencyInjection;
 using GymManagementSystem.PL.Extensions.Services.SeedData;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Events;
@@ -66,24 +67,30 @@ public class Program
             });
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews()
+                .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix);
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefConnection"));
             });
 
-            builder.Services.AddRepositories();
-            builder.Services.AddServiceClasses();
-            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-            builder.Services.AddProfiles();
-            builder.Services.AddValidations();
-            builder.Services.AddEntities();
+            builder.Services
+                   .AddRepositories()
+                   .AddServiceClasses()
+                   .AddScoped<IUnitOfWork, UnitOfWork>()
+                   .AddProfiles()
+                   .AddValidations()
+                   .AddLocalizationServices()
+                   .AddEntities();
+
+            builder.Services.AddTransient<ViewAwareStringLocalizer>();
 
             var app = builder.Build();
 
             app.UseSerilogRequestLogging();
 
+            app.AddLocalizationPipeline();
             await app.SeedingData();
 
             // Configure the HTTP request pipeline.

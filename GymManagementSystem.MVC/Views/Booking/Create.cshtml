@@ -1,10 +1,10 @@
 ﻿@model CreateSessionBookingViewModel?
 
 @{
-    ViewData["Title"] = "Create Booking";
+    ViewData["Title"] = SharedLocalizer["Create New Booking"].Value;
 }
 
-<h1>Create New Booking</h1>
+<h1>@SharedLocalizer["Create New Booking"]</h1>
 
 <hr />
 <div class="row">
@@ -13,25 +13,25 @@
         <div class="col-md-6">
             <div class="card">
                 <div class="card-header">
-                    <h5 class="card-title mb-0">Booking Information</h5>
+                    <h5 class="card-title mb-0">@SharedLocalizer["Booking Information"]</h5>
                 </div>
                 <div class="card-body">
                     <form asp-action="Create" method="post">
                         <div asp-validation-summary="All" class="text-danger"></div>
                         <div class="mb-3">
                             <input type="hidden" asp-for="SessionId" value="@Context.Request.Query["sessionId"]" readonly />
-                            <label asp-for="MemberId" class="form-label">Member</label>
+                            <label asp-for="MemberId" class="form-label">@SharedLocalizer["Member"]</label>
                             <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
-                                <option value="">-- Select Member --</option>
+                                <option value="">@SharedLocalizer["-- Select Member --"]</option>
                             </select>
                             <span asp-validation-for="MemberId" class="text-danger"></span>
                         </div>
                         <div class="mb-3">
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save"></i> Create Booking
+                                <i class="fas fa-save"></i> @SharedLocalizer["Create Booking"]
                             </button>
                             <a asp-action="GetMembersForUpcomingSession" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-secondary">
-                                <i class="fas fa-arrow-left"></i> Back to List
+                                <i class="fas fa-arrow-left"></i> @SharedLocalizer["Back to List"]
                             </a>
                         </div>
                     </form>

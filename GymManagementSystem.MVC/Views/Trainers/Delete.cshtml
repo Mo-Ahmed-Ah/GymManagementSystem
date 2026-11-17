@@ -1,6 +1,6 @@
 ﻿@model int
 @{
-    ViewData["Title"] = "Trainer Delete";
+    ViewData["Title"] = SharedLocalizer["Delete Trainer"].Value;
 }
 
 <div class="container mt-5">
@@ -8,16 +8,16 @@
         <div class="col-md-6">
             <div class="card p-5 shadow text-center">
 
-                <p class="fs-3 text-primary-color mb-4">Are you sure you want to delete this Trainer?</p>
+                <p class="fs-3 text-primary-color mb-4">@SharedLocalizer["Are you sure you want to delete this trainer?"]</p>
 
                 <div class="alert alert-warning text-start" role="alert">
-                    <strong>Warning!</strong> This action cannot be undone. All Trainer data will be permanently deleted.
+                    <strong>@SharedLocalizer["Warning!"]</strong> @SharedLocalizer["This action cannot be undone. All trainer data will be permanently deleted."]
                 </div>
 
                 <form asp-action="DeleteConfirmed" asp-route-id="@Context.Request.RouteValues["id"]" method="post" class="mt-4">
                     <div class="buttons d-flex justify-content-between gap-3">
-                        <a asp-controller="Trainers" asp-action="Index" class="btn-outline flex-fill">NO</a>
-                        <button type="submit" class="btn-fill flex-fill">Yes</button>
+                        <a asp-controller="Trainers" asp-action="Index" class="btn-outline flex-fill">@SharedLocalizer["No"]</a>
+                        <button type="submit" class="btn-fill flex-fill">@SharedLocalizer["Yes"]</button>
                     </div>
                 </form>
             </div>

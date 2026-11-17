@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Account" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Memberships" xml:space="preserve"><value>الاشتراكات</value></data>
+  <data name="My Profile" xml:space="preserve"><value>ملفي الشخصي</value></data>
+  <data name="Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="Sessions Schedule" xml:space="preserve"><value>جدول الحصص</value></data>
+  <data name="Signed in as" xml:space="preserve"><value>تم تسجيل الدخول باسم</value></data>
+  <data name="Toggle navigation" xml:space="preserve"><value>فتح أو إغلاق التنقل</value></data>
+</root>

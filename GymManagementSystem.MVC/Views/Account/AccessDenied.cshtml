@@ -1,12 +1,14 @@
 ﻿@{
     Layout = null;
+    var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.Name" dir="@(isRtl ? "rtl" : "ltr")">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Access Denied - Fitness Gym</title>
+    <link rel="stylesheet" href="~/css/language-picker.css" />
+    <title>@SharedLocalizer["Access Denied"] - @SharedLocalizer["Power Fitness"]</title>
     <style>
         * {
             margin: 0;
@@ -199,24 +201,19 @@
 <body>
     <!-- Main Content -->
     <div class="container">
+        <div class="language-switch">
+            <partial name="_LanguageSelector" />
+        </div>
         <div class="access-denied-wrapper">
             <!-- Left Content -->
             <div class="content">
                 <div class="error-icon">🚫</div>
-                <h1>
-                    Access <span class="error-highlight">Denied</span>
-                </h1>
-                <p class="error-message">
-                    We're sorry, but you don't have permission to access this resource. Your current user role or membership status doesn't grant you access to this section.
-                </p>
-                <div class="error-code">
-                    Error Code: 403 - Forbidden Access
-                </div>
-                <p class="error-message">
-                    If you believe this is an error or need elevated permissions, please contact the system administrator or your membership manager for assistance.
-                </p>
+                <h1>@SharedLocalizer["Access Denied"]</h1>
+                <p class="error-message">@SharedLocalizer["You do not have permission to access this resource. Your current role or membership does not grant access to this section."]</p>
+                <div class="error-code">@SharedLocalizer["Error Code"]: 403 - @SharedLocalizer["Access Forbidden"]</div>
+                <p class="error-message">@SharedLocalizer["If you believe this is an error or need elevated permissions, contact the system administrator or membership manager."]</p>
                 <div class="button-group">
-                    <a asp-action="Index" asp-controller="Home" class="btn btn-primary">Return to Home</a>
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-primary">@SharedLocalizer["Return to Home"]</a>
                 </div>
             </div>
 

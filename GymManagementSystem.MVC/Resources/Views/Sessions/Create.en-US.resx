@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Create New Session" xml:space="preserve"><value>Create New Session</value></data>
+  <data name="Create Session" xml:space="preserve"><value>Create Session</value></data>
+  <data name="Describe the session content and objectives..." xml:space="preserve"><value>Describe the session content and objectives...</value></data>
+  <data name="Maximum number of participants" xml:space="preserve"><value>Maximum number of participants</value></data>
+  <data name="Schedule a new training session" xml:space="preserve"><value>Schedule a new training session</value></data>
+  <data name="Select Category" xml:space="preserve"><value>Select Category</value></data>
+</root>

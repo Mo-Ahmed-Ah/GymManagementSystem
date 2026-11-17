@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add Session" xml:space="preserve"><value>إضافة حصة</value></data>
+  <data name="Create your first training session to get started" xml:space="preserve"><value>أنشئ أول حصة تدريبية للبدء</value></data>
+  <data name="Manage gym training sessions and classes" xml:space="preserve"><value>إدارة حصص التدريب والتمارين في الصالة</value></data>
+  <data name="No Sessions Available Now" xml:space="preserve"><value>لا توجد حصص حاليًا</value></data>
+  <data name="Training Sessions" xml:space="preserve"><value>الحصص التدريبية</value></data>
+  <data name="We will add sessions in the future" xml:space="preserve"><value>سنضيف حصصًا في المستقبل</value></data>
+</root>

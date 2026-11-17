@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Active Memberships" xml:space="preserve"><value>الاشتراكات النشطة</value></data>
+  <data name="End Date" xml:space="preserve"><value>تاريخ الانتهاء</value></data>
+  <data name="Members with active plans" xml:space="preserve"><value>الأعضاء ذوو الخطط النشطة</value></data>
+  <data name="New Membership" xml:space="preserve"><value>اشتراك جديد</value></data>
+  <data name="No Active Memberships Available" xml:space="preserve"><value>لا توجد اشتراكات نشطة</value></data>
+  <data name="Start Date" xml:space="preserve"><value>تاريخ البدء</value></data>
+</root>

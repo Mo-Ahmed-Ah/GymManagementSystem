@@ -1,6 +1,6 @@
 ﻿@model MemberDetailsViewModel
 @{
-    ViewData["Title"] = "Member Details"; 
+    ViewData["Title"] = SharedLocalizer["Member Details"].Value;
 }
 
 <div class="container">
@@ -12,61 +12,61 @@
                         <div class="text-center mt-3">
                             @if (string.IsNullOrWhiteSpace(Model.Photo))
                             {
-                                <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="MemberName" class="rounded-circle"
+                                <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="" class="rounded-circle"
                                  style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
                             }
                             else
                             {
-                                <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="MemberName" class="rounded-circle"
+                                <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="" class="rounded-circle"
                                  style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
                             }
                                 
                         </div>
                         <div class="card-body text-center">
                             <h2 class="mb-1 text-primary-color">@Model.Name</h2>
-                            <h4 class="mb-2 pb-1 border-bottom d-block">@(Model.PlanName ?? "No Plan") </h4>
+                            <h4 class="mb-2 pb-1 border-bottom d-block">@(Model.PlanName ?? SharedLocalizer["No Plan"].Value) </h4>
                             <div class="mt-4 text-start">
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Email</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Email"]</small>
                                             <strong>@Model.Email</strong>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Phone</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Phone"]</small>
                                             <strong>@Model.Phone</strong>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Gender</small>
-                                            <strong>@Model.Gender</strong>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Gender"]</small>
+                                            <strong>@SharedLocalizer[Model.Gender]</strong>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Date of Birth</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Date of Birth"]</small>
                                             <strong>@Model.DateOfBirth</strong>
                                         </div>
                                     </div>
 
                                     <div class="col-6">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Membership Start Date</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Membership Start Date"]</small>
                                             <strong>@Model.MembershipStartDate</strong>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Membership End Date</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Membership End Date"]</small>
                                             <strong>@Model.MembershipEndDate</strong>
                                         </div>
                                     </div>
                                     <div class="col-12">
                                         <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">Address</small>
+                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Address"]</small>
                                             <strong>@Model.Address</strong>
                                         </div>
                                     </div>
@@ -75,7 +75,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between gap-2 px-3 pb-3">
-                            <a asp-controller="Members" asp-action="Index"  class="btn btn-fill flex-fill">Back to List</a>
+                            <a asp-controller="Members" asp-action="Index"  class="btn btn-fill flex-fill">@SharedLocalizer["Back to List"]</a>
                         </div>
                     </div>
                 </div>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Back" xml:space="preserve"><value>رجوع</value></data>
+  <data name="Inactive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Plan Details" xml:space="preserve"><value>تفاصيل الخطة</value></data>
+  <data name="Status" xml:space="preserve"><value>الحالة</value></data>
+</root>

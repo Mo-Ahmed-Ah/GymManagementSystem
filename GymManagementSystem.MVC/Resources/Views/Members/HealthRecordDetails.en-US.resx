@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="cm" xml:space="preserve"><value>cm</value></data>
+  <data name="Health Record" xml:space="preserve"><value>Health Record</value></data>
+  <data name="kg" xml:space="preserve"><value>kg</value></data>
+  <data name="Member Health Record" xml:space="preserve"><value>Member Health Record</value></data>
+</root>

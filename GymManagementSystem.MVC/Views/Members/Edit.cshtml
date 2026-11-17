@@ -1,6 +1,6 @@
 ﻿@model MemberToUpdateViewModel
 @{
-    ViewData["Title"] = "Edit Member ";
+    ViewData["Title"] = SharedLocalizer["Edit Member"].Value;
 }
 <div class="container">
     <main role="main" class="pb-3">
@@ -14,12 +14,12 @@
                             <div class="text-center mt-3">
                                 @if (string.IsNullOrWhiteSpace(Model.Photo))
                                 {
-                                    <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="MemberName" class="rounded-circle"
+                                    <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="" class="rounded-circle"
                                          style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
                                 }
                                 else
                                 {
-                                    <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="MemberName" class="rounded-circle"
+                                    <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="" class="rounded-circle"
                                          style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
                                 }
                             </div>
@@ -31,14 +31,14 @@
                                         <div class="row g-3">
                                             <div class="col-12">
                                                 <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">Email</small>
+                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Email"]</small>
                                                     <input asp-for="Email" class="form-control" />
                                                     <span asp-validation-for="Email" class="text-danger"></span>
                                                 </div>
                                             </div>
                                             <div class="col-6">
                                                 <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">Phone</small>
+                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Phone"]</small>
                                                     <input asp-for="Phone" class="form-control" />
                                                     <span asp-validation-for="Phone" class="text-danger"></span>
                                                 </div>
@@ -46,7 +46,7 @@
 
                                             <div class="col-6">
                                                 <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">Building Number</small>
+                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Building Number"]</small>
                                                     <input asp-for="BuildingNumber" class="form-control" />
                                                     <span asp-validation-for="BuildingNumber"
                                                           class="text-danger"></span>
@@ -54,14 +54,14 @@
                                             </div>
                                             <div class="col-6">
                                                 <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">City</small>
+                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["City"]</small>
                                                     <input asp-for="City" class="form-control" />
                                                     <span asp-validation-for="City" class="text-danger"></span>
                                                 </div>
                                             </div>
                                             <div class="col-6">
                                                 <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">Street</small>
+                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Street"]</small>
                                                     <input asp-for="Street" class="form-control" />
                                                     <span asp-validation-for="Street" class="text-danger"></span>
                                                 </div>
@@ -72,10 +72,9 @@
 
                                     <div class="d-flex justify-content-between gap-2 mt-3 px-3 pb-3">
                                         <a asp-controller="Members" asp-action="Index" class="btn btn-fill ">
-                                            Back to
-                                            List
+                                            @SharedLocalizer["Back to List"]
                                         </a>
-                                        <button type="submit" class="btn btn-fill ">Done</button>
+                                        <button type="submit" class="btn btn-fill ">@SharedLocalizer["Done"]</button>
                                     </div>
                                 </form>
                             </div>

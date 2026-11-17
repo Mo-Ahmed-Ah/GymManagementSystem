@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Add your first member to get started" xml:space="preserve"><value>أضف أول عضو للبدء</value></data>
+  <data name="Edit Member Data" xml:space="preserve"><value>تعديل بيانات العضو</value></data>
+  <data name="Photo" xml:space="preserve"><value>الصورة</value></data>
+  <data name="View Health Record Data" xml:space="preserve"><value>عرض بيانات السجل الصحي</value></data>
+  <data name="View Member Data" xml:space="preserve"><value>عرض بيانات العضو</value></data>
+</root>

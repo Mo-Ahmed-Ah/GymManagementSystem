@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="End Time" xml:space="preserve"><value>وقت الانتهاء</value></data>
+  <data name="Hours" xml:space="preserve"><value>ساعات</value></data>
+  <data name="Minutes" xml:space="preserve"><value>دقيقة</value></data>
+  <data name="Session Details" xml:space="preserve"><value>تفاصيل الحصة</value></data>
+  <data name="spots" xml:space="preserve"><value>أماكن</value></data>
+  <data name="Start Time" xml:space="preserve"><value>وقت البدء</value></data>
+</root>

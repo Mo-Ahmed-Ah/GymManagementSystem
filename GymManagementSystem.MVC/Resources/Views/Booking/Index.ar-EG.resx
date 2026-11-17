@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Bookings" xml:space="preserve"><value>الحجوزات</value></data>
+  <data name="Create a training session first to get started" xml:space="preserve"><value>أنشئ حصة تدريبية أولًا للبدء</value></data>
+  <data name="Member Sessions" xml:space="preserve"><value>حصص الأعضاء</value></data>
+  <data name="Ongoing sessions available for attendance" xml:space="preserve"><value>الحصص الجارية المتاحة لتسجيل الحضور</value></data>
+  <data name="Upcoming sessions available for booking" xml:space="preserve"><value>الحصص القادمة المتاحة للحجز</value></data>
+  <data name="View Members" xml:space="preserve"><value>عرض الأعضاء</value></data>
+</root>
