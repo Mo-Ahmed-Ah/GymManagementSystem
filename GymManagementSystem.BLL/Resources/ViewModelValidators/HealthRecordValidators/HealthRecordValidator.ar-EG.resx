@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HeightRequired" xml:space="preserve"><value>الطول مطلوب.</value></data>
+  <data name="HeightPositive" xml:space="preserve"><value>يجب أن يكون الطول أكبر من صفر.</value></data>
+  <data name="HeightMaximum300" xml:space="preserve"><value>يجب ألا يزيد الطول على 300.</value></data>
+  <data name="WeightRequired" xml:space="preserve"><value>الوزن مطلوب.</value></data>
+  <data name="WeightPositive" xml:space="preserve"><value>يجب أن يكون الوزن أكبر من صفر.</value></data>
+  <data name="WeightMaximum500" xml:space="preserve"><value>يجب ألا يزيد الوزن على 500.</value></data>
+  <data name="BloodTypeRequired" xml:space="preserve"><value>فصيلة الدم مطلوبة.</value></data>
+  <data name="BloodTypeLength1To3" xml:space="preserve"><value>يجب أن يتراوح طول فصيلة الدم بين حرف واحد و3 أحرف.</value></data>
+</root>

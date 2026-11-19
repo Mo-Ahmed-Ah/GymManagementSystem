@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT' and '$(LOCALAPPDATA)' != ''">
+	<BaseIntermediateOutputPath>$(LOCALAPPDATA)\GymManagementSystem\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+	<DefaultItemExcludes>$(DefaultItemExcludes);obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

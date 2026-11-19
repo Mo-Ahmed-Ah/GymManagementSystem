@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HeightRequired" xml:space="preserve"><value>Height is required.</value></data>
+  <data name="HeightPositive" xml:space="preserve"><value>Height must be greater than 0.</value></data>
+  <data name="HeightMaximum300" xml:space="preserve"><value>Height must be less than or equal to 300.</value></data>
+  <data name="WeightRequired" xml:space="preserve"><value>Weight is required.</value></data>
+  <data name="WeightPositive" xml:space="preserve"><value>Weight must be greater than 0.</value></data>
+  <data name="WeightMaximum500" xml:space="preserve"><value>Weight must be less than or equal to 500.</value></data>
+  <data name="BloodTypeRequired" xml:space="preserve"><value>Blood type is required.</value></data>
+  <data name="BloodTypeLength1To3" xml:space="preserve"><value>Blood type must be between 1 and 3 characters.</value></data>
+</root>

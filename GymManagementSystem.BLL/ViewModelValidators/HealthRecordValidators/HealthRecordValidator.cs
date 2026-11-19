@@ -1,26 +1,29 @@
 ﻿using FluentValidation;
+using GymManagementSystem.BLL.Localization;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.HealthRecordValidators;
 
-public class HealthRecordValidator : AbstractValidator<HealthRecordViewModel>
+public class HealthRecordValidator : LocalizedAbstractValidator<HealthRecordViewModel>
 {
-    public HealthRecordValidator()
+    public HealthRecordValidator(IStringLocalizerFactory localizerFactory)
+        : base(localizerFactory)
     {
         RuleFor(hr => hr.Height)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage("Height is required")
-            .GreaterThan(0).WithMessage("Height must be greater than 0")
-            .LessThanOrEqualTo(300).WithMessage("Height must be less than or equal to 300");
+            .NotEmpty().WithMessage(ValidationMessage("HeightRequired"))
+            .GreaterThan(0).WithMessage(ValidationMessage("HeightPositive"))
+            .LessThanOrEqualTo(300).WithMessage(ValidationMessage("HeightMaximum300"));
 
         RuleFor(hr => hr.Weight)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage("Weight is required")
-            .GreaterThan(0).WithMessage("Weight must be greater than 0")
-            .LessThanOrEqualTo(500).WithMessage("Weight must be less than or equal to 500");
+            .NotEmpty().WithMessage(ValidationMessage("WeightRequired"))
+            .GreaterThan(0).WithMessage(ValidationMessage("WeightPositive"))
+            .LessThanOrEqualTo(500).WithMessage(ValidationMessage("WeightMaximum500"));
 
         RuleFor(hr => hr.BloodType)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage("Blood Type is required")
-            .Length(1, 3).WithMessage("Blood Type must be between 1 and 3 characters");
+            .NotEmpty().WithMessage(ValidationMessage("BloodTypeRequired"))
+            .Length(1, 3).WithMessage(ValidationMessage("BloodTypeLength1To3"));
     }
 }

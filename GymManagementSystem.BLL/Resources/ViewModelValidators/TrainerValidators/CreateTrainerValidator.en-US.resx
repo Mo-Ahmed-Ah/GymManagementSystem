@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="StreetLettersSpaces" xml:space="preserve"><value>Street can only contain letters and spaces.</value></data>
+  <data name="SpecialtiesRequired" xml:space="preserve"><value>Specialties are required.</value></data>
+  <data name="DateOfBirthPast" xml:space="preserve"><value>Date of birth must be in the past.</value></data>
+</root>

@@ -1,15 +1,18 @@
 ﻿using FluentValidation;
+using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.MembershipViewModels;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.MemberShipValidators;
 
-public class CreateMemberShipValidator : AbstractValidator<CreateMemberShipViewModel>
+public class CreateMemberShipValidator : LocalizedAbstractValidator<CreateMemberShipViewModel>
 {
-    public CreateMemberShipValidator()
+    public CreateMemberShipValidator(IStringLocalizerFactory localizerFactory)
+        : base(localizerFactory)
     {
         RuleFor(x => x.PlanId)
-            .NotEmpty().WithMessage("Plan Id Is Required");
+            .NotEmpty().WithMessage(ValidationMessage("PlanIdRequired"));
         RuleFor(x => x.MemberId)
-            .NotEmpty().WithMessage("Member Id Is Required");
+            .NotEmpty().WithMessage(ValidationMessage("MemberIdRequired"));
     }
 }

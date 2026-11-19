@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="CapacityRequired" xml:space="preserve"><value>السعة مطلوبة.</value></data>
+  <data name="CapacityRange0To25" xml:space="preserve"><value>يجب أن تتراوح السعة بين 0 و25.</value></data>
+  <data name="CategoryRequired" xml:space="preserve"><value>الفئة مطلوبة.</value></data>
+</root>

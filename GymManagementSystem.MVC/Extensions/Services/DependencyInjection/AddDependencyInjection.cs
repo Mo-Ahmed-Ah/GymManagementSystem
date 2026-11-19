@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using FluentValidation.AspNetCore;
+using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.MappingProfiles;
 using GymManagementSystem.BLL.Services.AccountServices.Classes;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
@@ -95,8 +96,14 @@ public static class AddDependencyInjection
         services.AddLocalization(
             options => options.ResourcesPath = "Resources"
             );
-        services.AddControllersWithViews()
-                .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix);
+        services.AddControllersWithViews(options =>
+                options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
+                .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+                .AddDataAnnotationsLocalization(options =>
+                {
+                    options.DataAnnotationLocalizerProvider = (_, factory) =>
+                        factory.Create(typeof(ValidationSharedResource));
+                });
         return services;
     }
     public static WebApplication AddLocalizationPipeline(this WebApplication app)

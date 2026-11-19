@@ -1,28 +1,31 @@
 ﻿using FluentValidation;
+using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.PlanValidators;
 
-public class PlanToCreateValidator : AbstractValidator<PlanToCreateViewModel>
+public class PlanToCreateValidator : LocalizedAbstractValidator<PlanToCreateViewModel>
 {
-    public PlanToCreateValidator()
+    public PlanToCreateValidator(IStringLocalizerFactory localizerFactory)
+        : base(localizerFactory)
     {
         RuleFor(x => x.Name)
-            .NotEmpty().WithMessage("Plan name is required.")
-            .Length(3, 50).WithMessage("Plan name must be between 3 and 50 characters.");
+            .NotEmpty().WithMessage(ValidationMessage("PlanNameRequired"))
+            .Length(3, 50).WithMessage(ValidationMessage("PlanNameLength3To50"));
 
         RuleFor(x => x.Description)
-            .NotEmpty().WithMessage("Description is required.")
-            .Length(10, 200).WithMessage("Description must be between 10 and 200 characters.");
+            .NotEmpty().WithMessage(ValidationMessage("DescriptionRequired"))
+            .Length(10, 200).WithMessage(ValidationMessage("DescriptionLength10To200"));
 
         RuleFor(x => x.DurationDays)
-            .NotEmpty().WithMessage("Duration in days is required.")
-            .InclusiveBetween(1, 365).WithMessage("Duration must be between 1 and 365 days.");
+            .NotEmpty().WithMessage(ValidationMessage("DurationDaysRequired"))
+            .InclusiveBetween(1, 365).WithMessage(ValidationMessage("DurationDaysRange"));
 
         RuleFor(x => x.Price)
-            .NotEmpty().WithMessage("Price is required.")
-            .InclusiveBetween(0.01m, 99999999.99m).WithMessage("Price must be between 0.01 and 99999999.99.")
-            .PrecisionScale(10, 2, true).WithMessage("Price can have up to two decimal places.");
+            .NotEmpty().WithMessage(ValidationMessage("PriceRequired"))
+            .InclusiveBetween(0.01m, 99999999.99m).WithMessage(ValidationMessage("PriceRange"))
+            .PrecisionScale(10, 2, true).WithMessage(ValidationMessage("PricePrecision"));
 
     }
 }

@@ -280,4 +280,6 @@
   <data name="kg" xml:space="preserve"><value>كجم</value></data>
   <data name="English" xml:space="preserve"><value>الإنجليزية</value></data>
   <data name="Arabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="AccessTitleLead" xml:space="preserve"><value>تم رفض</value></data>
+  <data name="AccessTitleEmphasis" xml:space="preserve"><value>الوصول</value></data>
 </root>

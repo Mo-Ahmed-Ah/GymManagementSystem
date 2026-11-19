@@ -65,4 +65,6 @@
   <data name="Language" xml:space="preserve"><value>Language</value></data>
   <data name="English" xml:space="preserve"><value>English</value></data>
   <data name="Arabic" xml:space="preserve"><value>Arabic</value></data>
+  <data name="AccessTitleLead" xml:space="preserve"><value>Access</value></data>
+  <data name="AccessTitleEmphasis" xml:space="preserve"><value>Denied</value></data>
 </root>

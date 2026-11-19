@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="PlanIdRequired" xml:space="preserve"><value>Plan is required.</value></data>
+  <data name="MemberIdRequired" xml:space="preserve"><value>Member is required.</value></data>
+</root>

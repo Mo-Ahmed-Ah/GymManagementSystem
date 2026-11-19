@@ -1,34 +1,37 @@
 ﻿using FluentValidation;
+using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.SessionViewModels;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.SessionViewValidators;
 
-public class CreateSessionViewValidator : AbstractValidator<CreateSessionViewModel>
+public class CreateSessionViewValidator : LocalizedAbstractValidator<CreateSessionViewModel>
 {
-    public CreateSessionViewValidator()
+    public CreateSessionViewValidator(IStringLocalizerFactory localizerFactory)
+        : base(localizerFactory)
     {
         RuleFor(s => s.Description)
-            .NotEmpty().WithMessage("Description is required")
-            .Length(10, 500).WithMessage("Description must be between 10 and 500 characters");
+            .NotEmpty().WithMessage(ValidationMessage("DescriptionRequired"))
+            .Length(10, 500).WithMessage(ValidationMessage("DescriptionLength10To500"));
 
         RuleFor(s => s.Capacity)
-            .NotEmpty().WithMessage("Capacity is required")
-            .InclusiveBetween(0, 25).WithMessage("Capacity must be between 0 and 25");
+            .NotEmpty().WithMessage(ValidationMessage("CapacityRequired"))
+            .InclusiveBetween(0, 25).WithMessage(ValidationMessage("CapacityRange0To25"));
 
         RuleFor(s => s.StartDate)
-            .NotEmpty().WithMessage("Start date is required")
-            .GreaterThan(DateTime.Now).WithMessage("Start date must be in the future")
-            .LessThan(x => x.EndDate).WithMessage("Start date must be before end date");
+            .NotEmpty().WithMessage(ValidationMessage("StartDateRequired"))
+            .GreaterThan(DateTime.Now).WithMessage(ValidationMessage("StartDateFuture"))
+            .LessThan(x => x.EndDate).WithMessage(ValidationMessage("StartDateBeforeEnd"));
 
         RuleFor(s => s.EndDate)
-            .NotEmpty().WithMessage("End date is required")
-            .GreaterThan(DateTime.Now).WithMessage("End date must be in the future")
-            .GreaterThan(x => x.StartDate).WithMessage("End date must be after start date");
+            .NotEmpty().WithMessage(ValidationMessage("EndDateRequired"))
+            .GreaterThan(DateTime.Now).WithMessage(ValidationMessage("EndDateFuture"))
+            .GreaterThan(x => x.StartDate).WithMessage(ValidationMessage("EndDateAfterStart"));
 
         RuleFor(s => s.TrainerId)
-            .NotEmpty().WithMessage("Trainer is required");
+            .NotEmpty().WithMessage(ValidationMessage("TrainerRequired"));
 
         RuleFor(s => s.CategoryId)
-            .NotEmpty().WithMessage("Category is required");
+            .NotEmpty().WithMessage(ValidationMessage("CategoryRequired"));
     }
 }

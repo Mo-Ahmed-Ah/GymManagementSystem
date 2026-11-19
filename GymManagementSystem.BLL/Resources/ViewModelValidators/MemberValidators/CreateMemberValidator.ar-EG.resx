@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HealthRecordRequired" xml:space="preserve"><value>السجل الصحي مطلوب.</value></data>
+  <data name="PhotoRequired" xml:space="preserve"><value>الصورة الشخصية مطلوبة.</value></data>
+  <data name="ProfilePhoto" xml:space="preserve"><value>الصورة الشخصية</value></data>
+</root>

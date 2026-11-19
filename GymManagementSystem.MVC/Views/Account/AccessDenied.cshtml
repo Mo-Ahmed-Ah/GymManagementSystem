@@ -22,6 +22,14 @@
             color: #333;
         }
 
+        .container > .language-switch {
+            position: fixed;
+            top: 1rem;
+            inset-inline-end: 1rem;
+            margin: 0;
+            z-index: 1050;
+        }
+
         /* Navigation Bar */
         .navbar {
             background-color: #ffffff;
@@ -208,7 +216,7 @@
             <!-- Left Content -->
             <div class="content">
                 <div class="error-icon">🚫</div>
-                <h1>@SharedLocalizer["Access Denied"]</h1>
+                <h1>@SharedLocalizer["AccessTitleLead"] <span class="error-highlight">@SharedLocalizer["AccessTitleEmphasis"]</span></h1>
                 <p class="error-message">@SharedLocalizer["You do not have permission to access this resource. Your current role or membership does not grant access to this section."]</p>
                 <div class="error-code">@SharedLocalizer["Error Code"]: 403 - @SharedLocalizer["Access Forbidden"]</div>
                 <p class="error-message">@SharedLocalizer["If you believe this is an error or need elevated permissions, contact the system administrator or membership manager."]</p>
