@@ -43,7 +43,10 @@ public class MembershipServices : IMembershipServices
         if (!plan.IsActive)
             return Result.Fail($"The Plan {plan.Name} Is Not Active");
 
-        var isMemberHasActivePlan = await _unitOfWork.MembershipRepository.AnyAsync(m => m.MemberId == model.MemberId && m.EndDate < DateTime.Now);
+        var isMemberHasActivePlan = await _unitOfWork.MembershipRepository.AnyAsync(
+            m => m.MemberId == model.MemberId
+                 && m.CreatedAt <= DateTime.Now
+                 && m.EndDate > DateTime.Now);
 
         if (isMemberHasActivePlan)
             return Result.Fail($"The Member Already has Active Plan");

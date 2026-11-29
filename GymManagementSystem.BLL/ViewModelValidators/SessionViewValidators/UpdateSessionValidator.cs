@@ -1,30 +1,44 @@
 ﻿using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.SessionViewModels;
+using GymManagementSystem.DAL.Models;
+using GymManagementSystem.DAL.Models.Enums;
+using GymManagementSystem.DAL.Repositories.Interfaces;
 using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.SessionViewValidators;
 
 public class UpdateSessionValidator : LocalizedAbstractValidator<UpdateSessionViewModel>
 {
-    public UpdateSessionValidator(IStringLocalizerFactory localizerFactory)
+    private readonly IUnitOfWork _unitOfWork;
+
+    public UpdateSessionValidator(IUnitOfWork unitOfWork, IStringLocalizerFactory localizerFactory)
         : base(localizerFactory)
     {
-        RuleFor(s => s.Description)
+        _unitOfWork = unitOfWork;
+
+        RuleFor(s => s.Id).GreaterThan(0).WithMessage(ValidationMessage("InvalidSessionId"));
+        RuleFor(s => s.Description).Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage(ValidationMessage("DescriptionRequired"))
             .Length(10, 500).WithMessage(ValidationMessage("DescriptionLength10To500"));
-
-        RuleFor(s => s.StartDate)
-            .NotEmpty().WithMessage(ValidationMessage("StartDateRequired"))
-            .GreaterThan(DateTime.Now).WithMessage(ValidationMessage("StartDateFuture"))
-            .LessThan(s => s.EndDate).WithMessage(ValidationMessage("StartDateBeforeEnd"));
-
+        RuleFor(s => s.StartDate).Must(d => d > DateTime.Now).WithMessage(ValidationMessage("StartDateFuture"));
         RuleFor(s => s.EndDate)
-            .NotEmpty().WithMessage(ValidationMessage("EndDateRequired"))
-            .GreaterThan(DateTime.Now).WithMessage(ValidationMessage("EndDateFuture"))
-            .GreaterThan(s => s.StartDate).WithMessage(ValidationMessage("EndDateAfterStart"));
+            .Must((model, end) => end > DateTime.Now && end > model.StartDate)
+            .WithMessage(ValidationMessage("EndDateAfterStart"));
+        RuleFor(s => s.TrainerId).GreaterThan(0).WithMessage(ValidationMessage("TrainerRequired"));
+        RuleFor(s => s).MustAsync(SessionAndTrainerAreValid)
+            .WithName("TrainerId").WithMessage(ValidationMessage("SessionTrainerInvalid"));
+    }
 
-        RuleFor(s => s.TrainerId)
-            .NotEmpty().WithMessage(ValidationMessage("TrainerRequired"));
+    private async Task<bool> SessionAndTrainerAreValid(UpdateSessionViewModel model, CancellationToken ct)
+    {
+        if (model.Id <= 0 || model.TrainerId <= 0) return true;
+        var session = await _unitOfWork.SessionRepository.GetByIdAsync(model.Id);
+        var trainer = await _unitOfWork.GetRepository<Trainer>().GetByIdAsync(model.TrainerId);
+        if (session is null || trainer is null) return false;
+        var category = await _unitOfWork.GetRepository<Category>().GetByIdAsync(session.CategoryId);
+        return category is not null
+               && Enum.TryParse<Specialty>(category.CategoryName, true, out var specialty)
+               && trainer.Specialty == specialty;
     }
 }

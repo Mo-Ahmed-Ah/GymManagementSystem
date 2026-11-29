@@ -29,27 +29,37 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
     }
     public async Task<Result> CreateNewSessionBookingAsync(CreateSessionBookingViewModel model)
     {
-        if (model == null)
+        if (model is null)
             return Result.Validation("The Model Is Null");
+
+        var member = await _unitOfWork.MemberRepository.GetByIdAsync(model.MemberId);
+        if (member is null)
+            return Result.NotFound($"Member {model.MemberId} was not found.");
+
         var session = await _unitOfWork.SessionRepository.GetByIdAsync(model.SessionId);
-        if (session == null)
-            return Result.NotFound($"We Can Not Found Session With Id {model.SessionId}");
+        if (session is null)
+            return Result.NotFound($"Session {model.SessionId} was not found.");
+
         if (session.StartDate <= DateTime.Now)
-            return Result.Validation($"Session {(session.EndDate > DateTime.Now ? "Started" : "Completed")} Can Not Be Booked");
-        var memberHasActiveMembership = await _unitOfWork.MembershipRepository.AnyAsync(m => m.Id == model.MemberId && m.EndDate > DateTime.Now);
-        if (memberHasActiveMembership)
-            return Result.Validation("Member Does Not Have Active Membersip");
-        var isAlreadyBooked = await _unitOfWork.SessionMembersRepository.AnyAsync(b => b.Id == model.SessionId && b.MemberId == model.MemberId);
+            return Result.Validation("A session that has started or ended cannot be booked.");
+
+        var hasActiveMembership = await _unitOfWork.MembershipRepository.AnyAsync(
+            m => m.MemberId == model.MemberId && m.CreatedAt <= DateTime.Now && m.EndDate > DateTime.Now);
+        if (!hasActiveMembership)
+            return Result.Validation("Member does not have an active membership.");
+
+        var isAlreadyBooked = await _unitOfWork.SessionMembersRepository.AnyAsync(
+            b => b.SessionId == model.SessionId && b.MemberId == model.MemberId);
         if (isAlreadyBooked)
-            return Result.Validation("Session Already Booked");
-        var bookedSessions = await _unitOfWork.SessionRepository.GetCountOfBookedSlotsAsync(model.SessionId);
-        if (bookedSessions >= session.Capacity)
-            return Result.Validation("Session Is Full");
+            return Result.Validation("Session is already booked by this member.");
+
+        var bookedSlots = await _unitOfWork.SessionRepository.GetCountOfBookedSlotsAsync(model.SessionId);
+        if (bookedSlots >= session.Capacity)
+            return Result.Validation("Session is full.");
+
         await _unitOfWork.SessionMembersRepository.AddAsync(_mapper.Map<MemberSession>(model));
         var result = await _unitOfWork.SaveChangesAsync();
-        if (!(result > 0))
-            return Result.Fail("Internal Server Error");
-        return Result.Ok();
+        return result > 0 ? Result.Ok() : Result.Fail("Internal Server Error");
     }
     public async Task<Result> CancelSessionBooking(int? memberId, int? sessionId)
     {

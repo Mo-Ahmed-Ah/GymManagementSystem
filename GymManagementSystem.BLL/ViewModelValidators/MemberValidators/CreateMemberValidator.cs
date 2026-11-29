@@ -1,14 +1,19 @@
 ﻿using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModelValidators.HealthRecordValidators;
-using Microsoft.Extensions.Localization;
 using GymManagementSystem.DAL.Repositories.Interfaces;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.MemberValidators;
 
 public class CreateMemberValidator : LocalizedAbstractValidator<CreateMemberViewModel>
 {
+    private const string NamePattern =
+        @"^[A-Za-z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:[ '\-\u2019][A-Za-z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*$";
+    private const string AddressPattern =
+        @"^[A-Za-z\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF0-9\s,./#\-]+$";
     private readonly IUnitOfWork _unitOfWork;
+
     public CreateMemberValidator(IUnitOfWork unitOfWork, IStringLocalizerFactory localizerFactory)
         : base(localizerFactory)
     {
@@ -16,86 +21,70 @@ public class CreateMemberValidator : LocalizedAbstractValidator<CreateMemberView
 
         RuleFor(m => m.Name)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("NameRequired"))
-            .Matches(@"^[a-zA-Z\s]+$")
-            .WithMessage(ValidationMessage("NameLettersSpaces"));
+            .NotEmpty().WithMessage(ValidationMessage("NameRequired"))
+            .Matches(NamePattern).WithMessage(ValidationMessage("NameLettersSpaces"));
 
         RuleFor(m => m.Email)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("EmailRequired"))
-            .EmailAddress()
-            .WithMessage(ValidationMessage("InvalidEmailFormat"))
-            .MustAsync(async (email, cancellation) =>
-            {
-                return await _unitOfWork.MemberRepository.FristOrDefaultAsync(m => m.Email == email, cancellation) != null;
-            })
-            .WithMessage(ValidationMessage("EmailAlreadyTaken"));
+            .NotEmpty().WithMessage(ValidationMessage("EmailRequired"))
+            .EmailAddress().WithMessage(ValidationMessage("InvalidEmailFormat"))
+            .MustAsync(EmailIsUnique).WithMessage(ValidationMessage("EmailAlreadyTaken"));
 
         RuleFor(m => m.Phone)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("PhoneRequired"))
-            .Matches(@"^(010|011|012|015)\d{8}$")
-            .WithMessage(ValidationMessage("InvalidEgyptianPhone"))
-            .MustAsync(IsPhoneNumberUnique)
-            .WithMessage(ValidationMessage("PhoneAlreadyTaken"));
+            .NotEmpty().WithMessage(ValidationMessage("PhoneRequired"))
+            .Matches(@"^(010|011|012|015)\d{8}$").WithMessage(ValidationMessage("InvalidEgyptianPhone"))
+            .MustAsync(PhoneIsUnique).WithMessage(ValidationMessage("PhoneAlreadyTaken"));
 
         RuleFor(m => m.DateOfBirth)
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("DateOfBirthRequired"));
+            .Must(IsOlderThanNineAndNotFuture)
+            .WithMessage(ValidationMessage("MemberAgeInvalid"));
 
         RuleFor(m => m.Gender)
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("GenderRequired"))
-            .IsInEnum()
-            .WithMessage(ValidationMessage("InvalidGender"));
+            .IsInEnum().WithMessage(ValidationMessage("InvalidGender"));
 
         RuleFor(m => m.BuildingNumber)
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("BuildingNumberRequired"))
-            .GreaterThan(0)
-            .WithMessage(ValidationMessage("BuildingNumberPositive"));
+            .GreaterThan(0).WithMessage(ValidationMessage("BuildingNumberPositive"));
 
         RuleFor(m => m.City)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("CityRequired"))
-            .Matches(@"^[a-zA-Z\s]+$")
-            .WithMessage(ValidationMessage("CityLettersSpaces"))
-            .Length(2, 100)
-            .WithMessage(ValidationMessage("CityLength2To100"));
+            .NotEmpty().WithMessage(ValidationMessage("CityRequired"))
+            .Matches(NamePattern).WithMessage(ValidationMessage("CityLettersSpaces"))
+            .Length(2, 100).WithMessage(ValidationMessage("CityLength2To100"));
 
         RuleFor(m => m.Street)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("StreetRequired"))
-            .Matches(@"^[a-zA-Z0-9\s]+$")
-            .WithMessage(ValidationMessage("StreetLettersNumbersSpaces"))
-            .Length(2, 100)
-            .WithMessage(ValidationMessage("StreetLength2To100"));
+            .NotEmpty().WithMessage(ValidationMessage("StreetRequired"))
+            .Matches(AddressPattern).WithMessage(ValidationMessage("StreetLettersNumbersSpaces"))
+            .Length(2, 100).WithMessage(ValidationMessage("StreetLength2To100"));
 
         RuleFor(m => m.HealthRecordViewModel)
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("HealthRecordRequired"))
+            .NotNull().WithMessage(ValidationMessage("HealthRecordRequired"))
             .SetValidator(new HealthRecordValidator(localizerFactory));
 
-
         RuleFor(m => m.PhotoFile)
-            .Cascade(CascadeMode.Stop)
-            .NotEmpty()
-            .WithMessage(ValidationMessage("PhotoRequired"))
+            .NotNull().WithMessage(ValidationMessage("PhotoRequired"))
             .WithName(ValidationMessage("ProfilePhoto"));
-
     }
-    public async Task<bool> IsPhoneNumberUnique(string phoneNumber, CancellationToken cancellationToken)
+
+    private async Task<bool> EmailIsUnique(string email, CancellationToken cancellationToken)
     {
-        var existingMember = await _unitOfWork.MemberRepository.FristOrDefaultAsync(m => m.Phone == phoneNumber, cancellationToken);
-        return existingMember == null;
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+        var existing = await _unitOfWork.MemberRepository.FristOrDefaultAsync(
+            m => m.Email.Trim().ToLower() == normalizedEmail, cancellationToken);
+        return existing is null;
+    }
+
+    private async Task<bool> PhoneIsUnique(string phone, CancellationToken cancellationToken)
+    {
+        var existing = await _unitOfWork.MemberRepository.FristOrDefaultAsync(
+            m => m.Phone == phone, cancellationToken);
+        return existing is null;
+    }
+
+    private static bool IsOlderThanNineAndNotFuture(DateOnly dateOfBirth)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        return dateOfBirth != default && dateOfBirth < today.AddYears(-9);
     }
 }

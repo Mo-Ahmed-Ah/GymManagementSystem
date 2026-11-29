@@ -45,8 +45,8 @@ public class SessionServices : ISessionsServices
                 return Result.NotFound($"The Trainer With ID {model.TrainerId} Is Not Found");
 
             var category = await _unitOfWork.GetRepository<Category>().GetByIdAsync(model.CategoryId);
-            if (trainer == null)
-                return Result.NotFound($"The Category With ID {model.CategoryId} Is Not Found");
+            if (category is null)
+                return Result.NotFound($"The Category with ID {model.CategoryId} was not found.");
 
             var IsValid = Enum.TryParse<Specialty>(category!.CategoryName, ignoreCase: true, out var categorySpecialty);
 

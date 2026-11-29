@@ -1,63 +1,68 @@
 ﻿using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
-using Microsoft.Extensions.Localization;
 using GymManagementSystem.DAL.Models;
-using GymManagementSystem.DAL.Models.Enums;
 using GymManagementSystem.DAL.Repositories.Interfaces;
+using Microsoft.Extensions.Localization;
 
 namespace GymManagementSystem.BLL.ViewModelValidators.TrainerValidators;
 
 public class CreateTrainerValidator : LocalizedAbstractValidator<CreateTrainerViewModel>
 {
+    private const string NamePattern = @"^[\p{L}\p{M}]+(?:[ '\-\u2019][\p{L}\p{M}]+)*$";
+    private const string AddressPattern = @"^[\p{L}\p{M}\p{N}\s,./#\-]+$";
     private readonly IUnitOfWork _unitOfWork;
+
     public CreateTrainerValidator(IUnitOfWork unitOfWork, IStringLocalizerFactory localizerFactory)
         : base(localizerFactory)
     {
         _unitOfWork = unitOfWork;
 
-        RuleFor(trainer => trainer.Name)
-            .NotEmpty().WithMessage(ValidationMessage("NameRequired"))
-            .Matches(@"^[a-zA-Z\s]+$").WithMessage(ValidationMessage("NameLettersSpaces"));
+        RuleFor(t => t.Name)
+            .Cascade(CascadeMode.Stop).NotEmpty().WithMessage(ValidationMessage("NameRequired"))
+            .Matches(NamePattern).WithMessage(ValidationMessage("NameLettersSpaces"));
 
         RuleFor(t => t.Email)
-            .NotEmpty().WithMessage(ValidationMessage("EmailRequired"))
+            .Cascade(CascadeMode.Stop).NotEmpty().WithMessage(ValidationMessage("EmailRequired"))
             .EmailAddress().WithMessage(ValidationMessage("InvalidEmailFormat"))
-            .MustAsync(async (email, cancellationToken) => await _unitOfWork.GetRepository<Trainer>().FristOrDefaultAsync(t => t.Email == email, cancellationToken) != null)
-            .WithMessage(ValidationMessage("EmailMustBeUnique"));
+            .MustAsync(EmailIsUnique).WithMessage(ValidationMessage("EmailMustBeUnique"));
 
         RuleFor(t => t.Phone)
-            .NotEmpty().WithMessage(ValidationMessage("PhoneRequired"))
+            .Cascade(CascadeMode.Stop).NotEmpty().WithMessage(ValidationMessage("PhoneRequired"))
             .Matches(@"^(010|011|012|015)\d{8}$").WithMessage(ValidationMessage("InvalidEgyptianPhone"))
-            .MustAsync(async (phone, cancellationToken) => await _unitOfWork.GetRepository<Trainer>().FristOrDefaultAsync(t => t.Phone == phone, cancellationToken) != null)
-            .WithMessage(ValidationMessage("PhoneMustBeUnique"));
+            .MustAsync(PhoneIsUnique).WithMessage(ValidationMessage("PhoneMustBeUnique"));
 
         RuleFor(t => t.DateOfBirth)
-            .NotEmpty().WithMessage(ValidationMessage("DateOfBirthRequired"))
-            .LessThan(DateOnly.FromDateTime(DateTime.Now)).WithMessage(ValidationMessage("DateOfBirthPast"));
+            .Must(d => d != default && d < DateOnly.FromDateTime(DateTime.Today))
+            .WithMessage(ValidationMessage("DateOfBirthPast"));
 
-        RuleFor(t => t.Gender)
-            .NotEmpty().WithMessage(ValidationMessage("GenderRequired"))
-            .Must(gender => Enum.IsDefined(typeof(Gender), gender)).WithMessage(ValidationMessage("InvalidGenderValue"));
-
-        RuleFor(t => t.BuildingNumber)
-            .NotEmpty().WithMessage(ValidationMessage("BuildingNumberRequired"))
-            .GreaterThan(0).WithMessage(ValidationMessage("BuildingNumberPositive"));
+        RuleFor(t => t.Gender).IsInEnum().WithMessage(ValidationMessage("InvalidGenderValue"));
+        RuleFor(t => t.BuildingNumber).GreaterThan(0).WithMessage(ValidationMessage("BuildingNumberPositive"));
 
         RuleFor(t => t.City)
-            .NotEmpty().WithMessage(ValidationMessage("CityRequired"))
+            .Cascade(CascadeMode.Stop).NotEmpty().WithMessage(ValidationMessage("CityRequired"))
             .Length(2, 100).WithMessage(ValidationMessage("CityLength2To100"))
-            .Matches(@"^[a-zA-Z\s]+$").WithMessage(ValidationMessage("CityLettersSpaces"));
+            .Matches(NamePattern).WithMessage(ValidationMessage("CityLettersSpaces"));
 
         RuleFor(t => t.Street)
-            .NotEmpty().WithMessage(ValidationMessage("StreetRequired"))
+            .Cascade(CascadeMode.Stop).NotEmpty().WithMessage(ValidationMessage("StreetRequired"))
             .Length(2, 100).WithMessage(ValidationMessage("StreetLength2To100"))
-            .Matches(@"^[a-zA-Z\s]+$").WithMessage(ValidationMessage("StreetLettersSpaces"));
+            .Matches(AddressPattern).WithMessage(ValidationMessage("StreetLettersNumbersSpaces"));
 
-        RuleFor(t => t.Specialties)
-            .NotEmpty().WithMessage(ValidationMessage("SpecialtiesRequired"))
-            .IsInEnum().WithMessage(ValidationMessage("SpecialtyInvalid"))
-            .Must(specialty => Enum.IsDefined(typeof(Specialty), specialty)).WithMessage(ValidationMessage("SpecialtyInvalid"));
+        RuleFor(t => t.Specialties).IsInEnum().WithMessage(ValidationMessage("SpecialtyInvalid"));
+    }
 
+    private async Task<bool> EmailIsUnique(string email, CancellationToken ct)
+    {
+        var normalized = email.Trim().ToLowerInvariant();
+        var trainer = await _unitOfWork.GetRepository<Trainer>().FristOrDefaultAsync(
+            t => t.Email.Trim().ToLower() == normalized, ct);
+        return trainer is null;
+    }
+
+    private async Task<bool> PhoneIsUnique(string phone, CancellationToken ct)
+    {
+        var trainer = await _unitOfWork.GetRepository<Trainer>().FristOrDefaultAsync(t => t.Phone == phone, ct);
+        return trainer is null;
     }
 }

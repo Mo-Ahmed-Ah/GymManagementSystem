@@ -25,6 +25,7 @@ public class MemberMappingProfiles : Profile
         CreateMap<MemberToUpdateViewModel, Member>()
             .ForMember(dest => dest.Name, opt => opt.Ignore())
             .ForMember(dest => dest.Photo, opt => opt.Ignore())
+            .ForMember(dest => dest.Gender, opt => opt.Ignore())
             .AfterMap((src, dest) =>
             {
                 dest.Address.BuildingNumber = src.BuildingNumber;

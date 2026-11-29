@@ -11,11 +11,11 @@ public class LoginValidator : LocalizedAbstractValidator<LoginViewModel>
         : base(localizerFactory)
     {
         RuleFor(a => a.Email)
+            .Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage(ValidationMessage("EmailRequired"))
             .EmailAddress().WithMessage(ValidationMessage("InvalidEmailFormat"));
 
         RuleFor(a => a.Password)
-            .NotEmpty().WithMessage(ValidationMessage("PasswordRequired"))
-            .MinimumLength(6).WithMessage(ValidationMessage("PasswordMinimumLength6"));
+            .NotEmpty().WithMessage(ValidationMessage("PasswordRequired"));
     }
 }

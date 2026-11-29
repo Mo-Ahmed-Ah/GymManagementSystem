@@ -11,13 +11,11 @@ public class HealthRecordValidator : LocalizedAbstractValidator<HealthRecordView
     {
         RuleFor(hr => hr.Height)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage(ValidationMessage("HeightRequired"))
             .GreaterThan(0).WithMessage(ValidationMessage("HeightPositive"))
             .LessThanOrEqualTo(300).WithMessage(ValidationMessage("HeightMaximum300"));
 
         RuleFor(hr => hr.Weight)
             .Cascade(CascadeMode.Stop)
-            .NotEmpty().WithMessage(ValidationMessage("WeightRequired"))
             .GreaterThan(0).WithMessage(ValidationMessage("WeightPositive"))
             .LessThanOrEqualTo(500).WithMessage(ValidationMessage("WeightMaximum500"));
 
