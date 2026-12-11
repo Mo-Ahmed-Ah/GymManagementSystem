@@ -1,7 +1,6 @@
 ﻿@inject IStringLocalizer<ValidationSharedResource> ValidationLocalizer
 @using System.Text.Json
 
-<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script id="validation-messages" type="application/json">@Html.Raw(JsonSerializer.Serialize(new
 {
     required = ValidationLocalizer["Required"].Value,
@@ -22,4 +21,3 @@
     step = ValidationLocalizer["Step"].Value
 }))</script>
 <script src="~/js/localized-validation.js"></script>
-<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>

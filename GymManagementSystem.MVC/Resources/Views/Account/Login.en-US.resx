@@ -144,6 +144,15 @@
   <data name="WelcomeBack" xml:space="preserve">
     <value>Welcome back! Sign in to continue to your account.</value>
   </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="RegistrationSuccess" xml:space="preserve">
+    <value>Your member account was created successfully. You can now sign in.</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>Language</value>
   </data>

@@ -67,4 +67,7 @@
   <data name="Arabic" xml:space="preserve"><value>Arabic</value></data>
   <data name="AccessTitleLead" xml:space="preserve"><value>Access</value></data>
   <data name="AccessTitleEmphasis" xml:space="preserve"><value>Denied</value></data>
+  <data name="Username" xml:space="preserve"><value>Username</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Confirm Password" xml:space="preserve"><value>Confirm Password</value></data>
 </root>

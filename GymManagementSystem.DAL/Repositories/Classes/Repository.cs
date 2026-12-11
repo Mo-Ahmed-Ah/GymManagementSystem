@@ -18,7 +18,6 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : BaseEnti
     public async Task AddAsync(TEntity plan)
     {
         await _set.AddAsync(plan);
-
     }
 
     public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>>? condition = null)

@@ -201,6 +201,9 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -231,6 +234,10 @@ namespace GymManagementSystem.DAL.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId")
+                        .IsUnique()
+                        .HasFilter("[ApplicationUserId] IS NOT NULL");
 
                     b.HasIndex("Email")
                         .IsUnique();
@@ -373,6 +380,9 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -403,6 +413,10 @@ namespace GymManagementSystem.DAL.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId")
+                        .IsUnique()
+                        .HasFilter("[ApplicationUserId] IS NOT NULL");
 
                     b.HasIndex("Email")
                         .IsUnique();
@@ -610,6 +624,10 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
             modelBuilder.Entity("GymManagementSystem.DAL.Models.Member", b =>
                 {
+                    b.HasOne("GymManagementSystem.DAL.Models.ApplicationUser", "ApplicationUser")
+                        .WithOne("Member")
+                        .HasForeignKey("GymManagementSystem.DAL.Models.Member", "ApplicationUserId");
+
                     b.OwnsOne("GymManagementSystem.DAL.Models.Address", "Address", b1 =>
                         {
                             b1.Property<int>("MemberId")
@@ -641,6 +659,8 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
                     b.Navigation("Address")
                         .IsRequired();
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Models.MemberSession", b =>
@@ -702,6 +722,10 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
             modelBuilder.Entity("GymManagementSystem.DAL.Models.Trainer", b =>
                 {
+                    b.HasOne("GymManagementSystem.DAL.Models.ApplicationUser", "ApplicationUser")
+                        .WithOne("Trainer")
+                        .HasForeignKey("GymManagementSystem.DAL.Models.Trainer", "ApplicationUserId");
+
                     b.OwnsOne("GymManagementSystem.DAL.Models.Address", "Address", b1 =>
                         {
                             b1.Property<int>("TrainerId")
@@ -733,6 +757,8 @@ namespace GymManagementSystem.DAL.Data.Migrations
 
                     b.Navigation("Address")
                         .IsRequired();
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -784,6 +810,13 @@ namespace GymManagementSystem.DAL.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GymManagementSystem.DAL.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("Member");
+
+                    b.Navigation("Trainer");
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Models.Category", b =>

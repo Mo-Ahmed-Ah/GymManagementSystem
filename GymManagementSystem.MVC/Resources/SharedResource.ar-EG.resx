@@ -282,4 +282,7 @@
   <data name="Arabic" xml:space="preserve"><value>العربية</value></data>
   <data name="AccessTitleLead" xml:space="preserve"><value>تم رفض</value></data>
   <data name="AccessTitleEmphasis" xml:space="preserve"><value>الوصول</value></data>
+  <data name="Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Confirm Password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
 </root>

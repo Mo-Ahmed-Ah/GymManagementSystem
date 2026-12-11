@@ -45,13 +45,11 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
-        $(document).ready(function() {
-            // Initialize Select2 for better dropdown experience
-            $('#MemberId').select2({
-                placeholder: "Select a member",
-                allowClear: true,
-                width: '100%'
-            });
+        document.addEventListener('DOMContentLoaded', function () {
+            const memberSelect = document.getElementById('MemberId');
+            if (memberSelect) {
+                memberSelect.classList.add('form-select');
+            }
         });
     </script>
 }

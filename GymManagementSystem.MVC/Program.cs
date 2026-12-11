@@ -6,8 +6,6 @@ using GymManagementSystem.PL.Extensions.Services.SeedData;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
-using Serilog.Events;
-using Serilog.Formatting.Compact;
 
 namespace GymManagementSystem.MVC;
 
@@ -15,74 +13,67 @@ public class Program
 {
     public static async Task Main(string[] args)
     {
-        Log.Logger = new LoggerConfiguration()
-                            .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
-                            .Enrich.FromLogContext()
-                            .CreateBootstrapLogger();
+        var environmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
+            ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+        var bootstrapLoggerConfiguration = new LoggerConfiguration()
+            .WriteTo.File("Logs/bootstrap-.log", rollingInterval: RollingInterval.Day);
+
+        if (string.Equals(environmentName, "Development", StringComparison.OrdinalIgnoreCase))
+        {
+            bootstrapLoggerConfiguration.WriteTo.Console();
+        }
+
+        Log.Logger = bootstrapLoggerConfiguration.CreateBootstrapLogger();
 
         try
         {
             Log.Information("Application host starting up...");
+
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration configuration) =>
+            builder.Host.UseSerilog((context, services, loggerConfiguration) =>
             {
-                configuration
-                    // 2.1 Set Baseline Logging Level
-                    .MinimumLevel.Information()
-
-                    // 2.2 Namespace / Category Filtering
-                    .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
-                    .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
-                    .MinimumLevel.Override("Microsoft.EntityFrameworkCore.Database.Command", LogEventLevel.Information)
-
-                    // 2.3 Context Enrichers
+                loggerConfiguration
+                    .ReadFrom.Configuration(context.Configuration)
                     .Enrich.FromLogContext()
                     .Enrich.WithProperty("ApplicationName", "GymManagementSystem")
-                    .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
-
-                    // 2.4 Event Filtering
+                    .Enrich.WithProperty(
+                        "Environment",
+                        context.HostingEnvironment.EnvironmentName)
                     .Filter.ByExcluding(logEvent =>
-                        logEvent.Properties.ContainsKey("RequestPath") &&
-                        logEvent.Properties["RequestPath"].ToString().Contains("/health"))
-
-                    // 2.6 File Sink 1: General Human-Readable Daily Rolling File
-                    .WriteTo.File(
-                        path: "Logs/app-.log",
-                        restrictedToMinimumLevel: LogEventLevel.Information,
-                        rollingInterval: RollingInterval.Day,
-                        retainedFileCountLimit: 14,
-                        fileSizeLimitBytes: 10 * 1024 * 1024, // 10 MB
-                        rollOnFileSizeLimit: true,
-                        shared: true,
-                        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] ({SourceContext}) {Message:lj} {Properties:j}{NewLine}{Exception}")
-
-                    // 2.7 File Sink 2: Errors Only (Dedicated JSON File)
-                    .WriteTo.File(
-                        formatter: new CompactJsonFormatter(),
-                        path: "Logs/errors-.json",
-                        restrictedToMinimumLevel: LogEventLevel.Error,
-                        rollingInterval: RollingInterval.Month,
-                        retainedFileCountLimit: 6);
+                        logEvent.Properties.TryGetValue("RequestPath", out var requestPath) &&
+                        requestPath.ToString().Contains(
+                            "/health",
+                            StringComparison.OrdinalIgnoreCase));
             });
 
-            // Add services to the container.
             builder.Services.AddControllersWithViews()
                 .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix);
 
+            var connectionString = builder.Configuration.GetConnectionString("DefConnection");
+
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException(
+                    "Connection string 'DefConnection' is not configured for "
+                    + $"the {builder.Environment.EnvironmentName} environment.");
+            }
+
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefConnection"));
+                options.UseSqlServer(connectionString);
             });
 
+            builder.Services.AddHttpContextAccessor();
+
             builder.Services
-                   .AddRepositories()
-                   .AddServiceClasses()
-                   .AddScoped<IUnitOfWork, UnitOfWork>()
-                   .AddProfiles()
-                   .AddValidations()
-                   .AddLocalizationServices()
-                   .AddEntities();
+                .AddRepositories()
+                .AddServiceClasses()
+                .AddScoped<IUnitOfWork, UnitOfWork>()
+                .AddProfiles()
+                .AddValidations()
+                .AddLocalizationServices()
+                .AddEntities();
 
             builder.Services.AddTransient<ViewAwareStringLocalizer>();
 
@@ -91,13 +82,12 @@ public class Program
             app.UseSerilogRequestLogging();
 
             app.AddLocalizationPipeline();
+
             await app.SeedingData();
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -108,13 +98,13 @@ public class Program
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
             app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Account}/{action=Login}/{id?}")
+                    name: "default",
+                    pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
-            app.Run();
-
+            await app.RunAsync();
         }
         catch (Exception ex)
         {
@@ -123,7 +113,7 @@ public class Program
         finally
         {
             Log.Information("Host shut down complete. Flushing log buffers.");
-            Log.CloseAndFlush();
+            await Log.CloseAndFlushAsync();
         }
     }
 }

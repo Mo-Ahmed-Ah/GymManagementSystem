@@ -12,6 +12,11 @@ public class MemberConfigurations : GymUserConfigurations<Member>
                .HasColumnName("JoinDate")
                .HasDefaultValueSql("GETDATE()");
 
+        builder.HasOne(m => m.ApplicationUser)
+               .WithOne(user => user.Member)
+               .HasForeignKey<Member>(m => m.ApplicationUserId)
+               .OnDelete(DeleteBehavior.NoAction);
+
         base.Configure(builder);
     }
 }

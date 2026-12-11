@@ -1,294 +1,292 @@
 ﻿@model AnalyticsViewModel
 @{
 
-   ViewData["Title"] = SharedLocalizer["Home"].Value;
+    ViewData["Title"] = SharedLocalizer["Home"].Value;
 }
-      <div class="row">
-        <div class="col-md-6 col-lg-7 col-12">
-          <div class="info mt-4">
+<div class="row">
+    <div class="col-md-6 col-lg-7 col-12">
+        <div class="info mt-4">
             <header class="text-black-alternative">
-              <h2 class="fw-bolder display-2 mb-4">
-                @SharedLocalizer["Your body can"]
-                <span class="text-primary-color">@SharedLocalizer["stand almost"]</span> @SharedLocalizer["anything"]
-              </h2>
+                <h2 class="fw-bolder display-2 mb-4">
+                    @SharedLocalizer["Your body can"]
+                    <span class="text-primary-color">@SharedLocalizer["stand almost"]</span> @SharedLocalizer["anything"]
+                </h2>
 
-              <p class="mb-6">@SharedLocalizer["It is your mind that needs convincing. Push past your limits, stay committed, and watch your body transform into a powerhouse of strength and resilience. Start your journey today!"]</p>
+                <p class="mb-6">@SharedLocalizer["It is your mind that needs convincing. Push past your limits, stay committed, and watch your body transform into a powerhouse of strength and resilience. Start your journey today!"]</p>
             </header>
 
             <div class="stats-bar">
-              <div class="row g-0">
-                <div class="col-4">
-                  <div class="stat">
-                    <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalMembers</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Total Members"]</h3>
-                  </div>
-                </div>
-                <div class="col-4">
-                  <div class="stat">
+                <div class="row g-0">
+                    <div class="col-4">
+                        <div class="stat">
+                            <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalMembers</span>
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Total Members"]</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat">
                             <span class="fw-bolder fs-5 d-block mb-1">@Model.ActiveMembers</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Active Members"]</h3>
-                  </div>
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Active Members"]</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat">
+                            <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalTrainers</span>
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Trainers"]</h3>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-4">
-                  <div class="stat">
-                    <span class="fw-bolder fs-5 d-block mb-1">@Model.TotalTrainers</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Trainers"]</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="row g-0">
-                <div class="col-4">
-                  <div class="stat">
+                <div class="row g-0">
+                    <div class="col-4">
+                        <div class="stat">
                             <span class="fw-bolder fs-5 d-block mb-1">@Model.UpcomingSessions</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Upcoming Sessions"]</h3>
-                  </div>
-                </div>
-                <div class="col-4">
-                  <div class="stat">
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Upcoming Sessions"]</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat">
                             <span class="fw-bolder fs-5 d-block mb-1">@Model.OngoingSessions</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Ongoing Sessions"]</h3>
-                  </div>
-                </div>
-                <div class="col-4">
-                  <div class="stat">
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Ongoing Sessions"]</h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat">
                             <span class="fw-bolder fs-5 d-block mb-1">@Model.CompletedSessions</span>
-                    <h3 class="fs-5 fw-normal">@SharedLocalizer["Completed Sessions"]</h3>
-                  </div>
+                            <h3 class="fs-5 fw-normal">@SharedLocalizer["Completed Sessions"]</h3>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
 
             <div class="buttons my-4">
-              <button
-                class="get-started bg-primary-color text-white btn rounded-5 fw-medium px-3 py-2 me-5 border-2 border-primary-color">
-                @SharedLocalizer["Get Started"]
-              </button>
-
-              <button
-                class="explore-more border-primary-color btn rounded-5 fw-medium px-3 py-2 border-2 text-primary-color fw-medium">
-                @SharedLocalizer["Explore More"]
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-1 offset-md-2 col-12 order-first order-md-last">
-          <div class="character d-md-block d-flex justify-content-center">
-            <img src="~/images/Theo Vance.jpg" alt="@SharedLocalizer["Fitness athlete"]" />
-          </div>
-        </div>
-      </div>
-
-      <div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
-        <p class="py-0 my-0 overflow-hidden text-nowrap">
-          @SharedLocalizer["Outdoor and online trainers"]
-          <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-          <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Live classes"]
-          <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal trainers"]
-          <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-        </p>
-      </div>
-
-      <!-- ^ all other section -->
-      <main>
-        <!-- ^ about section -->
-        <section class="about my-5 text-black-alternative">
-          <div class="container">
-            <div class="row g-5 justify-content-center">
-              <div class="col-12 col-lg-6 w-50 w-md-100">
-                <div class="characters position-relative">
-                  <div class="image">
-                    <img class="" src="~/images/about p1.jpg" alt="@SharedLocalizer["Gym member"]" />
-                  </div>
-
-                  <div class="image position-absolute d-none d-lg-block">
-                    <img src="~/images/about p2.jpg" alt="@SharedLocalizer["Gym member"]" />
-                  </div>
-
-                  <div class="image position-absolute d-none d-lg-block">
-                    <img src="~/images/about p3.jpg" alt="@SharedLocalizer["Gym member"]" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-12 col-lg-6">
-                <div class="title d-flex justify-content-start align-items-start gap-2">
-                  <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
-                  <h2 class="text-primary-color fs-5">@SharedLocalizer["About Us"]</h2>
-                </div>
-
-                <header>
-                  <p class="fw-bolder display-6 mb-4">
-                    @SharedLocalizer["Empowering you to achieve"]
-                    <span class="text-primary-color">@SharedLocalizer["your fitness"]</span> @SharedLocalizer["goals"]
-                  </p>
-                  <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
-                </header>
-
-                <div class="features">
-                  <div class="row row-cols-1 row-cols-sm-2 gx-3 gy-5">
-                    @for (var feature = 0; feature < 4; feature++)
-                    {
-                      <div class="feature">
-                        <div class="inner">
-                          <div class="title d-flex gap-2">
-                            <img src="~/images/feature icon.jpg" alt="" />
-                            <h3 class="fw-bold">@SharedLocalizer["Personal Trainer"]</h3>
-                          </div>
-                          <div class="info">
-                            <p>@SharedLocalizer["Achieve your fitness goals with guidance from our certified trainers."]</p>
-                          </div>
-                        </div>
-                      </div>
-                    }
-                  </div>
-                  <button class="btn bg-primary-color rounded-pill text-white fw-medium px-4 py-2 mt-3">
+                <button class="get-started bg-primary-color text-white btn rounded-5 fw-medium px-3 py-2 me-5 border-2 border-primary-color">
                     @SharedLocalizer["Get Started"]
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+                </button>
 
-        <!-- ^ workout section -->
-        <section class="workout">
-          <div class="container">
+                <button class="explore-more border-primary-color btn rounded-5 fw-medium px-3 py-2 border-2 text-primary-color fw-medium">
+                    @SharedLocalizer["Explore More"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-1 offset-md-2 col-12 order-first order-md-last">
+        <div class="character d-md-block d-flex justify-content-center">
+            <img src="~/images/Theo Vance.jpg" alt="@SharedLocalizer["Fitness athlete"]" />
+        </div>
+    </div>
+</div>
+
+<div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
+    <p class="py-0 my-0 overflow-hidden text-nowrap">
+        @SharedLocalizer["Outdoor and online trainers"]
+        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
+        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Live classes"]
+        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal trainers"]
+        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
+    </p>
+</div>
+
+<!-- ^ all other section -->
+<main>
+    <!-- ^ about section -->
+    <section class="about my-5 text-black-alternative">
+        <div class="container">
+            <div class="row g-5 justify-content-center">
+                <div class="col-12 col-lg-6 w-50 w-md-100">
+                    <div class="characters position-relative">
+                        <div class="image">
+                            <img class="" src="~/images/about p1.jpg" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p2.jpg" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p3.jpg" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="title d-flex justify-content-start align-items-start gap-2">
+                        <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
+                        <h2 class="text-primary-color fs-5">@SharedLocalizer["About Us"]</h2>
+                    </div>
+
+                    <header>
+                        <p class="fw-bolder display-6 mb-4">
+                            @SharedLocalizer["Empowering you to achieve"]
+                            <span class="text-primary-color">@SharedLocalizer["your fitness"]</span> @SharedLocalizer["goals"]
+                        </p>
+                        <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
+                    </header>
+
+                    <div class="features">
+                        <div class="row row-cols-1 row-cols-sm-2 gx-3 gy-5">
+                            @for (var feature = 0; feature < 4; feature++)
+                            {
+                                <div class="feature">
+                                    <div class="inner">
+                                        <div class="title d-flex gap-2">
+                                            <img src="~/images/feature icon.jpg" alt="" />
+                                            <h3 class="fw-bold">@SharedLocalizer["Personal Trainer"]</h3>
+                                        </div>
+                                        <div class="info">
+                                            <p>@SharedLocalizer["Achieve your fitness goals with guidance from our certified trainers."]</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn bg-primary-color rounded-pill text-white fw-medium px-4 py-2 mt-3">
+                            @SharedLocalizer["Get Started"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ^ workout section -->
+    <section class="workout">
+        <div class="container">
             <div class="title">
-              <h2>@SharedLocalizer["Workouts"]</h2>
-              <p class="text-white fw-bolder fs-2 mb-4">@SharedLocalizer["Transform your body with our dynamic workouts"]</p>
+                <h2>@SharedLocalizer["Workouts"]</h2>
+                <p class="text-white fw-bolder fs-2 mb-4">@SharedLocalizer["Transform your body with our dynamic workouts"]</p>
             </div>
 
             <div class="row row-cols-md-3 row-cols-12 gy-4 gx-2 gx-md-4">
-              @for (var workout = 1; workout <= 3; workout++)
-              {
-                <div>
-                  <div class="card">
-                    <img src="~/images/workout @(workout).jpg" class="card-img-top" alt="@SharedLocalizer["Group workout"]" />
-                    <footer class="card-footer bg-white">
-                      <h5 class="card-title text-black-alternative text-uppercase fw-bolder">@SharedLocalizer["Group workout"]</h5>
-                      <a href="#" class="">@SharedLocalizer["Explore"]</a>
-                    </footer>
-                  </div>
-                </div>
-              }
+                @for (var workout = 1; workout <= 3; workout++)
+                {
+                    <div>
+                        <div class="card">
+                            <img src="~/images/workout @(workout).jpg" class="card-img-top" alt="@SharedLocalizer["Group workout"]" />
+                            <footer class="card-footer bg-white">
+                                <h5 class="card-title text-black-alternative text-uppercase fw-bolder">@SharedLocalizer["Group workout"]</h5>
+                                <a href="#" class="">@SharedLocalizer["Explore"]</a>
+                            </footer>
+                        </div>
+                    </div>
+                }
             </div>
 
             <div class="indicators">
-              <div class="indicator"></div>
-              <div class="indicator active"></div>
-              <div class="indicator"></div>
-              <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
             </div>
-          </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- ^ why-us section -->
-        <section class="why-us my-5">
-          <div class="container">
+    <!-- ^ why-us section -->
+    <section class="why-us my-5">
+        <div class="container">
             <div class="row row-cols-1 row-cols-lg-2">
-              <div class="info">
-                <div>
-                  <div class="title d-flex justify-content-start align-items-start gap-2">
-                    <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
-                    <h2 class="text-primary-color fs-5">@SharedLocalizer["Why Us"]</h2>
-                  </div>
-
-                  <header>
-                    <p class="fw-bolder display-5 mb-4">
-                      @SharedLocalizer["Elevate your fitness"]<br />
-                      <span class="text-primary-color">@SharedLocalizer["the best"]</span> @SharedLocalizer["way possible"]
-                    </p>
-                    <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
-                  </header>
-
-                  <ul class="featutes list-unstyled mt-6">
-                    @for (var benefit = 0; benefit < 3; benefit++)
-                    {
-                      <li class="feature d-flex gap-4 align-items-center mb-4">
-                        <div class="count">@((benefit + 1).ToString("D2"))</div>
-                        <div class="text">
-                          <h3 class="text-capitalize fw-bold">@SharedLocalizer["Personalized fitness plans"]</h3>
-                          <p class="fs-18">@SharedLocalizer["We tailor every workout to your goals and fitness level so you can make the most progress."]</p>
+                <div class="info">
+                    <div>
+                        <div class="title d-flex justify-content-start align-items-start gap-2">
+                            <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
+                            <h2 class="text-primary-color fs-5">@SharedLocalizer["Why Us"]</h2>
                         </div>
-                      </li>
-                    }
-                  </ul>
-                </div>
-              </div>
 
-              <div class="characters d-none d-lg-block">
-                <div class="images">
-                  <img class="" src="~/images/why us images.svg" alt="@SharedLocalizer["Fitness community"]" />
+                        <header>
+                            <p class="fw-bolder display-5 mb-4">
+                                @SharedLocalizer["Elevate your fitness"]<br />
+                                <span class="text-primary-color">@SharedLocalizer["the best"]</span> @SharedLocalizer["way possible"]
+                            </p>
+                            <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
+                        </header>
+
+                        <ul class="featutes list-unstyled mt-6">
+                            @for (var benefit = 0; benefit < 3; benefit++)
+                            {
+                                <li class="feature d-flex gap-4 align-items-center mb-4">
+                                    <div class="count">@((benefit + 1).ToString("D2"))</div>
+                                    <div class="text">
+                                        <h3 class="text-capitalize fw-bold">@SharedLocalizer["Personalized fitness plans"]</h3>
+                                        <p class="fs-18">@SharedLocalizer["We tailor every workout to your goals and fitness level so you can make the most progress."]</p>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
                 </div>
-              </div>
+
+                <div class="characters d-none d-lg-block">
+                    <div class="images">
+                        <img class="" src="~/images/why us images.svg" alt="@SharedLocalizer["Fitness community"]" />
+                    </div>
+                </div>
             </div>
-          </div>
-        </section>
-      </main>
-      <footer class="mt-5">
-        <div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
-          <p class="py-0 my-0 overflow-hidden text-nowrap">
+        </div>
+    </section>
+</main>
+<footer class="mt-5">
+    <div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
+        <p class="py-0 my-0 overflow-hidden text-nowrap">
             @SharedLocalizer["Outdoor and online trainers"]
             <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
             <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Live classes"]
             <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal trainers"]
             <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-          </p>
-        </div>
+        </p>
+    </div>
 
-        <div class="footer-content my-5">
-          <div class="container">
+    <div class="footer-content my-5">
+        <div class="container">
             <div class="row row-cols-2 row-cols-md-4 g-5">
-              <div class="logo">
-                <div class="inner">
-                  <div class="image">
-                    <img src="~/images/logo.jpg" alt="@SharedLocalizer["Gym Management System"]" />
-                  </div>
-                  <p class="fs-18 mt-2">
-                    @SharedLocalizer["Push harder and go further. Your fitness journey starts today!"]
-                  </p>
+                <div class="logo">
+                    <div class="inner">
+                        <div class="image">
+                            <img src="~/images/logo.jpg" alt="@SharedLocalizer["Gym Management System"]" />
+                        </div>
+                        <p class="fs-18 mt-2">
+                            @SharedLocalizer["Push harder and go further. Your fitness journey starts today!"]
+                        </p>
+                    </div>
                 </div>
-              </div>
 
-              <div class="contact">
-                <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Contact Us"]</h4>
+                <div class="contact">
+                    <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Contact Us"]</h4>
 
-                <ul>
-                  <li class="d-flex align-items-center gap-2">
-                    <div class="icon">
-                      <img src="~/images/phone icon.jpg" alt="@SharedLocalizer["Phone"]" />
-                    </div>
-                    <p>+91 123 456 789</p>
-                  </li>
+                    <ul>
+                        <li class="d-flex align-items-center gap-2">
+                            <div class="icon">
+                                <img src="~/images/phone icon.jpg" alt="@SharedLocalizer["Phone"]" />
+                            </div>
+                            <p>+91 123 456 789</p>
+                        </li>
 
-                  <li class="d-flex align-items-center gap-2">
-                    <div class="icon">
-                      <img src="~/images/message icon.jpg" alt="@SharedLocalizer["Email"]" />
-                    </div>
-                    <p>info@gmail.com</p>
-                  </li>
-                </ul>
-              </div>
+                        <li class="d-flex align-items-center gap-2">
+                            <div class="icon">
+                                <img src="~/images/message icon.jpg" alt="@SharedLocalizer["Email"]" />
+                            </div>
+                            <p>info@gmail.com</p>
+                        </li>
+                    </ul>
+                </div>
 
-              <div class="time">
-                <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Gym Hours"]</h4>
+                <div class="time">
+                    <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Gym Hours"]</h4>
 
-                <p>
-                  @SharedLocalizer["Monday - Friday"]: 08:00 AM - 10:00 PM <br />@SharedLocalizer["Saturday - Sunday"]: 08:00 AM - 09:00 PM
-                </p>
-              </div>
+                    <p>
+                        @SharedLocalizer["Monday - Friday"]: 08:00 AM - 10:00 PM <br />@SharedLocalizer["Saturday - Sunday"]: 08:00 AM - 09:00 PM
+                    </p>
+                </div>
 
-              <div class="location">
-                <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Our Location"]</h4>
+                <div class="location">
+                    <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Our Location"]</h4>
 
-                <p>
-                  2715 Ash Dr. San Jose, South <br />
-                  Dakota 83475
-                </p>
-              </div>
+                    <p>
+                        2715 Ash Dr. San Jose, South <br />
+                        Dakota 83475
+                    </p>
+                </div>
             </div>
-          </div>
         </div>
-      </footer>
+    </div>
+</footer>
 

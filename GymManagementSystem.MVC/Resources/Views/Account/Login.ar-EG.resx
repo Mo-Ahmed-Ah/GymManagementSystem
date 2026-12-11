@@ -144,6 +144,15 @@
   <data name="WelcomeBack" xml:space="preserve">
     <value>مرحبًا بعودتك! سجّل الدخول للمتابعة إلى حسابك.</value>
   </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="RegistrationSuccess" xml:space="preserve">
+    <value>تم إنشاء حساب العضوية بنجاح. يمكنك تسجيل الدخول الآن.</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>اللغة</value>
   </data>

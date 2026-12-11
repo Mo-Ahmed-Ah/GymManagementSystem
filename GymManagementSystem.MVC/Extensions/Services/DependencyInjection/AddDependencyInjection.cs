@@ -88,7 +88,7 @@ public static class AddDependencyInjection
     {
         services.AddValidatorsFromAssembly(typeof(CreateMemberValidator).Assembly);
         //services.AddFluentValidationAutoValidation();
-        services.AddFluentValidationClientsideAdapters();
+        // ASP.NET form validation is handled by native HTML and JavaScript.
         return services;
     }
     public static IServiceCollection AddLocalizationServices(this IServiceCollection services)

@@ -12,6 +12,11 @@ public class TrainerConfigurations : GymUserConfigurations<Trainer>
                .HasColumnName("HiringDate")
                .HasDefaultValueSql("GETDATE()");
 
+        builder.HasOne(t => t.ApplicationUser)
+               .WithOne(user => user.Trainer)
+               .HasForeignKey<Trainer>(t => t.ApplicationUserId)
+               .OnDelete(DeleteBehavior.NoAction);
+
         base.Configure(builder);
     }
 }

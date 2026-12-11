@@ -8,5 +8,7 @@ public class Member : GymUser
     public HealthRecord HealthRecord { get; set; } = default!;
     public ICollection<MemberShip> MemberShips { get; set; } = default!;
     public ICollection<MemberSession> MemberSessions { get; set; } = default!;
+    public string? ApplicationUserId { get; set; }
+    public ApplicationUser? ApplicationUser { get; set; }
     #endregion
 }

@@ -388,21 +388,22 @@
         </div>
     </div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
 
     <partial name="_ValidationScriptsPartial" />
 
     <script>
-        $(function() {
-            $('#floatingEmail').focus();
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('floatingEmail')?.focus();
 
-            $('#loginForm').on('submit', function () {
-                if ($(this).valid()) {
+            document.getElementById('loginForm')?.addEventListener('submit', function (event) {
+                if (this.checkValidity()) {
                     const btn = document.getElementById('loginBtn');
                     btn.classList.add('loading');
                     btn.disabled = true;
+                } else {
+                    event.preventDefault();
+                    this.reportValidity();
                 }
             });
         });
