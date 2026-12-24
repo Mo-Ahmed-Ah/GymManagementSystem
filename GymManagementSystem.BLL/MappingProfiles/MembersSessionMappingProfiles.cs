@@ -11,7 +11,7 @@ public class MembersSessionMappingProfiles : Profile
     {
         CreateMap<MemberSession, MemberSessionViewModel>()
             .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
-            .ForMember(dest => dest.BookingDate, opt => opt.MapFrom(src => src.CreatedAt.ToString("yyyy-mm-dd HH:mm")));
+            .ForMember(dest => dest.BookingDate, opt => opt.MapFrom(src => src.CreatedAt.ToString("yyyy-MM-dd HH:mm")));
         CreateMap<CreateSessionBookingViewModel, MemberSession>();
     }
 }
