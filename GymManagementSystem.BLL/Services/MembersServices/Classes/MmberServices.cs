@@ -1,5 +1,6 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
+using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.MemberViewModels;
@@ -15,12 +16,15 @@ public class MemberServices : IMemberServices
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly IAttachmentServices _attachmentServices;
+    private readonly IAccountProvisioningService _accountProvisioningService;
 
-    public MemberServices(IUnitOfWork unitOfWork, IMapper mapper, IAttachmentServices attachmentServices)
+    public MemberServices(IUnitOfWork unitOfWork, IMapper mapper, IAttachmentServices attachmentServices,
+        IAccountProvisioningService accountProvisioningService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _attachmentServices = attachmentServices;
+        _accountProvisioningService = accountProvisioningService;
     }
     public async Task<Result<IEnumerable<MemberViewModel>>> GetMemoriesAsync()
     {
@@ -30,7 +34,7 @@ public class MemberServices : IMemberServices
 
     }
 
-    public async Task<Result> AddMemberAsync(CreateMemberViewModel viewModel)
+    public async Task<Result<int>> AddMemberAsync(CreateMemberViewModel viewModel)
     {
         try
         {
@@ -45,14 +49,14 @@ public class MemberServices : IMemberServices
             await _unitOfWork.GetRepository<Member>().AddAsync(model);
             var result = await _unitOfWork.SaveChangesAsync() > 0;
             if (result)
-                return Result.Ok();
+                return Result<int>.Ok(model.Id);
             await _attachmentServices.DeleteAsync(PhotoName, "MemberPhotos");
-            return Result.Fail("Member Is Not Added");
+            return Result<int>.Fail("Member Is Not Added");
         }
         catch
         {
             await _attachmentServices.DeleteAsync(viewModel.PhotoFile.FileName, "MemberPhotos");
-            return Result.Fail("Internal Server Error");
+            return Result<int>.Fail("Internal Server Error");
         }
     }
 
@@ -81,6 +85,7 @@ public class MemberServices : IMemberServices
 
         //};
         var model = _mapper.Map<MemberDetailsViewModel>(member);
+        model.HasLogin = !string.IsNullOrWhiteSpace(member.ApplicationUserId);
         //var model = _mapper.Map<Member , MemberDetailsViewModel>(member);
 
         var memberShips = await _unitOfWork.GetRepository<MemberShip>().GetAllAsync();
@@ -178,7 +183,11 @@ public class MemberServices : IMemberServices
             await _unitOfWork.GetRepository<Member>().DeleteAsync(member);
             var result = await _unitOfWork.SaveChangesAsync() > 0;
             if (result)
+            {
+                // The linked login must stop working too, otherwise a deleted member can still sign in.
+                await _accountProvisioningService.DeactivateLinkedAccountAsync(member.ApplicationUserId);
                 return Result.Ok();
+            }
             else
                 return Result.Fail("Member Can Not Be Deleted");
         }
