@@ -11,6 +11,8 @@ using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
 using GymManagementSystem.BLL.Services.CategoriesServices.Classes;
 using GymManagementSystem.BLL.Services.CategoriesServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembershipServices.Classes;
+using GymManagementSystem.BLL.Services.RecycleBinServices.Classes;
+using GymManagementSystem.BLL.Services.RecycleBinServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembershipServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Classes;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
@@ -30,6 +32,7 @@ using GymManagementSystem.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc;
 using System.Globalization;
 
 namespace GymManagementSystem.PL.Extensions.Services.DependencyInjection;
@@ -70,6 +73,8 @@ public static class AddDependencyInjection
         services.AddScoped<IHealthRecordRepository, HealthRecordRepository>();
         services.AddScoped<IMembershipRepository, MembershipRepository>();
         services.AddScoped<ISessionMembersRepository, SessionMembersRepository>();
+        services.AddScoped<IRecycleBinRepository, RecycleBinRepository>();
+        services.AddScoped<IRecycleBinService, RecycleBinService>();
         return services;
     }
     public static IServiceCollection AddEntities(this IServiceCollection services)
@@ -97,7 +102,10 @@ public static class AddDependencyInjection
             options => options.ResourcesPath = "Resources"
             );
         services.AddControllersWithViews(options =>
-                options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true)
+            {
+                options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            })
                 .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
                 .AddDataAnnotationsLocalization(options =>
                 {
