@@ -5,7 +5,7 @@ namespace GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
 
 public interface ISessionsServices
 {
-    public Task<Result<IEnumerable<SessionViewModel>?>> GetSessionsAsync();
+    public Task<Result<IEnumerable<SessionViewModel>?>> GetSessionsAsync(bool includeDeletedTrainerSessions = false);
     public Task<Result> CreateSeassionAsync(CreateSessionViewModel model);
     public Task<Result<SessionViewModel>> GetSessionDetailsAsync(int? sessionId);
     public Task<Result<UpdateSessionViewModel>> GetSessionToUpdateAsync(int? sessionId);
