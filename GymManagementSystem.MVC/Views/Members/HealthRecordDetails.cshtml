@@ -14,6 +14,10 @@
                     <div class="card shadow">
                         <div class="card-header bg-primary-color text-white text-center py-4">
                             <h3 class="mb-1">@SharedLocalizer["Health Record"]</h3>
+                            @if (!string.IsNullOrWhiteSpace(Model.MemberName))
+                            {
+                                <p class="mb-0">@SharedLocalizer["Member"]: @Model.MemberName</p>
+                            }
                         </div>
 
                         <div class="card-body p-4">
