@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
 	<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -226,9 +226,9 @@
   <data name="Street" xml:space="preserve"><value>الشارع</value></data>
   <data name="Switching to the Development environment displays more details about the error." xml:space="preserve"><value>يؤدي التبديل إلى بيئة التطوير إلى عرض تفاصيل إضافية عن الخطأ.</value></data>
   <data name="the best" xml:space="preserve"><value>أفضل</value></data>
-  <data name="This action cannot be undone. All member data will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات العضو نهائيًا.</value></data>
-  <data name="This action cannot be undone. All session data and bookings will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات الحصة والحجوزات نهائيًا.</value></data>
-  <data name="This action cannot be undone. All trainer data will be permanently deleted." xml:space="preserve"><value>لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع بيانات المدرب نهائيًا.</value></data>
+  <data name="This action cannot be undone. All member data will be permanently deleted." xml:space="preserve"><value>هيتشال العضو من القوايم. السجل هيفضل محفوظ في قاعدة البيانات وممكن الأدمن يرجعه.</value></data>
+  <data name="This action cannot be undone. All session data and bookings will be permanently deleted." xml:space="preserve"><value>هيتشال السيشن من القوايم. السجل هيفضل محفوظ في قاعدة البيانات وممكن الأدمن يرجعه.</value></data>
+  <data name="This action cannot be undone. All trainer data will be permanently deleted." xml:space="preserve"><value>هيتشال المدرب من القوايم. السجل هيفضل محفوظ في قاعدة البيانات وممكن الأدمن يرجعه.</value></data>
   <data name="Time" xml:space="preserve"><value>الوقت</value></data>
   <data name="Toggle navigation" xml:space="preserve"><value>فتح أو إغلاق التنقل</value></data>
   <data name="Total Members" xml:space="preserve"><value>إجمالي الأعضاء</value></data>
@@ -285,4 +285,28 @@
   <data name="Username" xml:space="preserve"><value>اسم المستخدم</value></data>
   <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
   <data name="Confirm Password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="Plan Name (Arabic)" xml:space="preserve"><value>اسم الخطة (بالعربية)</value></data>
+  <data name="Description (Arabic)" xml:space="preserve"><value>الوصف (بالعربية)</value></data>
+  <data name="Edit Profile" xml:space="preserve"><value>تعديل الملف الشخصي</value></data>
+  <data name="Delete Account" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="First Name" xml:space="preserve"><value>الاسم الأول</value></data>
+  <data name="Last Name" xml:space="preserve"><value>الاسم الأخير</value></data>
+  <data name="Your account will be deactivated and you will be signed out. Your records are kept but hidden from the lists." xml:space="preserve"><value>حسابك هيتوقف وهتخرج من النظام. بياناتك هتفضل محفوظة بس مش هتظهر في القوايم.</value></data>
+  <data name="Recycle Bin" xml:space="preserve"><value>سلة المحذوفات</value></data>
+  <data name="Deleted records are kept in the database. Restore them here." xml:space="preserve"><value>السجلات المحذوفة محفوظة في قاعدة البيانات. رجّعها من هنا.</value></data>
+  <data name="Restore" xml:space="preserve"><value>استرجاع</value></data>
+  <data name="Deleted At" xml:space="preserve"><value>تاريخ الحذف</value></data>
+  <data name="Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Accounts" xml:space="preserve"><value>الحسابات</value></data>
+  <data name="No deleted accounts." xml:space="preserve"><value>مفيش حسابات محذوفة.</value></data>
+  <data name="No deleted members." xml:space="preserve"><value>مفيش أعضاء محذوفين.</value></data>
+  <data name="No deleted trainers." xml:space="preserve"><value>مفيش مدربين محذوفين.</value></data>
+  <data name="No deleted sessions." xml:space="preserve"><value>مفيش سيشنات محذوفة.</value></data>
+  <data name="No deleted plans." xml:space="preserve"><value>مفيش خطط محذوفة.</value></data>
+  <data name="No deleted memberships." xml:space="preserve"><value>مفيش عضويات محذوفة.</value></data>
+  <data name="No deleted bookings." xml:space="preserve"><value>مفيش حجوزات محذوفة.</value></data>
+  <data name="Trainer deleted" xml:space="preserve"><value>المدرب محذوف</value></data>
+  <data name="Read only: the trainer of this session is deleted." xml:space="preserve"><value>للعرض فقط: مدرب السيشن محذوف.</value></data>
 </root>
