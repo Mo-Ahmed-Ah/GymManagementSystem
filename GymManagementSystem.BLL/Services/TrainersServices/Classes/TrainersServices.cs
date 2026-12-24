@@ -1,5 +1,6 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
+using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
 using GymManagementSystem.DAL.Models;
@@ -11,12 +12,14 @@ public class TrainersServices : ITrainersServices
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
-    public TrainersServices(IUnitOfWork unitOfWork, IMapper mapper)
+    private readonly IAccountProvisioningService _accountProvisioningService;
+    public TrainersServices(IUnitOfWork unitOfWork, IMapper mapper, IAccountProvisioningService accountProvisioningService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _accountProvisioningService = accountProvisioningService;
     }
-    public async Task<Result> AddTrainerAsync(CreateTrainerViewModel model)
+    public async Task<Result<int>> AddTrainerAsync(CreateTrainerViewModel model)
     {
         try
         {
@@ -29,12 +32,15 @@ public class TrainersServices : ITrainersServices
             //    Phone = model.Phone,
             //    Address = new() { BuildingNumber = model.BuildingNumber, City = model.City, Street = model.Street },
             //});
-            await _unitOfWork.GetRepository<Trainer>().AddAsync(_mapper.Map<Trainer>(model));
-            return await _unitOfWork.SaveChangesAsync() > 0 ? Result.Ok() : Result.Fail("Trainer Is Not Added");
+            var trainer = _mapper.Map<Trainer>(model);
+            await _unitOfWork.GetRepository<Trainer>().AddAsync(trainer);
+            return await _unitOfWork.SaveChangesAsync() > 0
+                ? Result<int>.Ok(trainer.Id)
+                : Result<int>.Fail("Trainer Is Not Added");
         }
         catch
         {
-            return Result.Fail("Internal Server Error");
+            return Result<int>.Fail("Internal Server Error");
         }
     }
     public async Task<Result> DeleteTrainerAsync(int? id)
@@ -50,7 +56,12 @@ public class TrainersServices : ITrainersServices
             if (Sessions.Any(s => s.TrainerId == id && s.EndDate > DateTime.Now))
                 return Result.Validation($"The {trainer.Name} Trainer Can Not Deleted Becouse It Has Got Active Session");
             await _unitOfWork.GetRepository<Trainer>().DeleteAsync(trainer);
-            return await _unitOfWork.SaveChangesAsync() > 0 ? Result.Ok() : Result.Fail($"The {trainer.Name} Trainer Is Not Updated");
+            var saved = await _unitOfWork.SaveChangesAsync() > 0;
+            if (!saved)
+                return Result.Fail($"The {trainer.Name} Trainer Is Not Updated");
+            // The linked login must stop working too, otherwise a deleted trainer can still sign in.
+            await _accountProvisioningService.DeactivateLinkedAccountAsync(trainer.ApplicationUserId);
+            return Result.Ok();
         }
         catch
         {
@@ -64,7 +75,10 @@ public class TrainersServices : ITrainersServices
         var trainer = await _unitOfWork.GetRepository<Trainer>().GetByIdAsync(id.Value);
         if (trainer == null)
             return Result<TrainerDetailsViewModel?>.NotFound($"Can Not Found Trainer With Id : {id}");
-        return Result<TrainerDetailsViewModel>.Ok(_mapper.Map<TrainerDetailsViewModel>(trainer))!;
+        var model = _mapper.Map<TrainerDetailsViewModel>(trainer);
+        model.Id = trainer.Id;
+        model.HasLogin = !string.IsNullOrWhiteSpace(trainer.ApplicationUserId);
+        return Result<TrainerDetailsViewModel>.Ok(model)!;
     }
     public async Task<Result<IEnumerable<TrainerViewModel>>> GetTrainersAsync()
     {

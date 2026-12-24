@@ -1,4 +1,4 @@
-﻿@model IEnumerable<TrainerViewModel>
+@model IEnumerable<TrainerViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Trainers"].Value;
 }
@@ -20,6 +20,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
+    <partial name="_NewLoginAlert" />
     <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
         <div>
             <h2 class="text-primary-color mb-0">@SharedLocalizer["Our Trainers"]</h2>
@@ -52,7 +53,13 @@
                     @foreach (var trainer in Model)
                     {
                         <tr>
-                            <td><span class="fw-bold">@trainer.Name</span></td>
+                            <td>
+                                <span class="fw-bold">@trainer.Name</span>
+                                @if (!trainer.HasLogin)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">@SharedLocalizer["No login"]</span>
+                                }
+                            </td>
                             <td><span>@trainer.Email</span></td>
                             <td><span>@trainer.Phone</span></td>
                             <td>

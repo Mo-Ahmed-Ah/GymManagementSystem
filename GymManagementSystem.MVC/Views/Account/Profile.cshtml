@@ -1,4 +1,4 @@
-﻿@model ProfileViewModel
+@model ProfileViewModel
 @{
     ViewData["Title"] = SharedLocalizer["My Profile"].Value;
 }
@@ -32,6 +32,9 @@
                     <div class="d-flex justify-content-between gap-3">
                         <a asp-action="EditProfile" class="btn btn-fill flex-fill">
                             <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit Profile"]
+                        </a>
+                        <a asp-action="ChangePassword" class="btn btn-fill flex-fill">
+                            <i class="bi bi-key me-1"></i>@SharedLocalizer["Change Password"]
                         </a>
                         <a asp-action="DeleteAccount" class="btn btn-fill bg-danger border-danger flex-fill">
                             <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete Account"]

@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.BLL.Common;
+using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.DAL.Models;
 
@@ -11,5 +11,6 @@ public interface IAccountServices
     public Task<IEnumerable<string>> GetRolesAsync(ApplicationUser user);
     public Task<Result> UpdateProfileAsync(string userId, EditProfileViewModel model);
     public Task<Result> DeleteAccountAsync(string userId);
+    public Task<Result> ChangePasswordAsync(string userId, ChangePasswordViewModel model);
     public Task LogoutAsync();
 }

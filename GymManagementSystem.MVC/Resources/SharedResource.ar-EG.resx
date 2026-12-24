@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
 	<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -309,4 +309,19 @@
   <data name="No deleted bookings." xml:space="preserve"><value>مفيش حجوزات محذوفة.</value></data>
   <data name="Trainer deleted" xml:space="preserve"><value>المدرب محذوف</value></data>
   <data name="Read only: the trainer of this session is deleted." xml:space="preserve"><value>للعرض فقط: مدرب السيشن محذوف.</value></data>
+  <data name="Login created" xml:space="preserve"><value>تم إنشاء تسجيل الدخول</value></data>
+  <data name="Existing account linked" xml:space="preserve"><value>تم ربط حساب موجود</value></data>
+  <data name="Temporary password" xml:space="preserve"><value>كلمة مرور مؤقتة</value></data>
+  <data name="Give this password to the person now. It is stored hashed and cannot be shown again. They can change it from their profile page after signing in." xml:space="preserve"><value>سلّم كلمة المرور هذه للشخص الآن. هي محفوظة مشفّرة ولا يمكن عرضها مرة أخرى. يستطيع تغييرها من صفحة ملفه الشخصي بعد تسجيل الدخول.</value></data>
+  <data name="This person already had an account with that email, so it was linked to the record. Their password did not change." xml:space="preserve"><value>هذا الشخص لديه حساب بالفعل بهذا البريد، فتم ربطه بالسجل. لم تتغير كلمة مروره.</value></data>
+  <data name="This member has no login yet, so they cannot sign in." xml:space="preserve"><value>هذا المتدرب ليس لديه تسجيل دخول بعد، لذلك لا يستطيع الدخول.</value></data>
+  <data name="This trainer has no login yet, so they cannot sign in." xml:space="preserve"><value>هذا المدرب ليس لديه تسجيل دخول بعد، لذلك لا يستطيع الدخول.</value></data>
+  <data name="Create login for this member" xml:space="preserve"><value>إنشاء تسجيل دخول لهذا المتدرب</value></data>
+  <data name="Create login for this trainer" xml:space="preserve"><value>إنشاء تسجيل دخول لهذا المدرب</value></data>
+  <data name="Change Password" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Current Password" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="New Password" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Confirm New Password" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve"><value>استخدم 6 أحرف على الأقل مع حرف كبير وحرف صغير ورقم ورمز.</value></data>
+  <data name="No login" xml:space="preserve"><value>بدون تسجيل دخول</value></data>
 </root>
