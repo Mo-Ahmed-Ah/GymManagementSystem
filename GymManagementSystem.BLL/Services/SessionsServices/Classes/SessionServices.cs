@@ -19,9 +19,10 @@ public class SessionServices : ISessionsServices
         _mapper = mapper;
     }
 
-    public async Task<Result<IEnumerable<SessionViewModel>?>> GetSessionsAsync()
+    public async Task<Result<IEnumerable<SessionViewModel>?>> GetSessionsAsync(bool includeDeletedTrainerSessions = false)
     {
-        var sessions = await _unitOfWork.SessionRepository.GetAllSessiosWithTrainerAndCategoryAsync();
+        var sessions = await _unitOfWork.SessionRepository
+            .GetAllSessiosWithTrainerAndCategoryAsync(includeDeletedTrainers: includeDeletedTrainerSessions);
 
         var MapedSession = _mapper.Map<IEnumerable<SessionViewModel>>(sessions);
         foreach (var session in MapedSession)
@@ -81,6 +82,8 @@ public class SessionServices : ISessionsServices
         var session = await _unitOfWork.SessionRepository.GetByIdAsync(sessionId.Value);
         if (session == null)
             return Result<UpdateSessionViewModel>.NotFound($"Can Not Found Session With Id {sessionId}");
+        if (await _unitOfWork.SessionRepository.IsTrainerDeletedAsync(session.Id))
+            return Result<UpdateSessionViewModel>.Fail("This session is read only because its trainer is deleted.", ResultKind.Conflict);
         if (session.StartDate <= DateTime.Now && session.EndDate >= DateTime.Now)
             return Result<UpdateSessionViewModel>.Fail($"Can Not Edit Ongoing Session", ResultKind.Conflict);
         if (session.EndDate <= DateTime.Now)
@@ -94,14 +97,16 @@ public class SessionServices : ISessionsServices
         {
             if (model == null)
                 return Result.Validation("The Model Is Null");
-            var session = await _unitOfWork.SessionRepository.FristOrDefaultAsync(s => s.Id == model.Id);
+            var session = await _unitOfWork.SessionRepository.FristOrDefaultAsync(s => s.Id == model.Id, tracking: true);
             if (session == null)
                 return Result.NotFound($"Can Not Found Session With Id {model.Id}");
+            if (await _unitOfWork.SessionRepository.IsTrainerDeletedAsync(session.Id))
+                return Result.Fail("This session is read only because its trainer is deleted.", ResultKind.Conflict);
             if (session.StartDate <= DateTime.Now && session.EndDate >= DateTime.Now)
                 return Result.Fail($"Can Not Edit Ongoing Session", ResultKind.Conflict);
             if (session.EndDate <= DateTime.Now)
                 return Result.Fail($"Can Not Edit Completed Session", ResultKind.Conflict);
-            await _unitOfWork.SessionRepository.UpdateAsync(_mapper.Map(model, session));
+            _mapper.Map(model, session);
             var result = await _unitOfWork.SaveChangesAsync() > 0;
             if (result)
                 return Result.Ok();
@@ -125,6 +130,8 @@ public class SessionServices : ISessionsServices
             var session = await _unitOfWork.SessionRepository.GetByIdAsync(sessionId.Value);
             if (session == null)
                 return Result.NotFound($"Can Not Found Session With Id {sessionId}");
+            if (await _unitOfWork.SessionRepository.IsTrainerDeletedAsync(session.Id))
+                return Result.Fail("This session is read only because its trainer is deleted.", ResultKind.Conflict);
             if (session.StartDate <= DateTime.Now && session.EndDate >= DateTime.Now)
                 return Result.Fail($"Can Not Delete Ongoing", ResultKind.Conflict);
             await _unitOfWork.SessionRepository.DeleteAsync(session);
