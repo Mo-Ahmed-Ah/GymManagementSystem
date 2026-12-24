@@ -58,6 +58,10 @@ else if (TempData["ErrorMessage"] != null)
                                 <div class="info-item mb-2">
                                     <i class="bi bi-person-circle text-primary-color me-2"></i>
                                     <strong>@SharedLocalizer["Trainer"]:</strong> @session.TrainerName
+                                    @if (session.TrainerIsDeleted)
+                                    {
+                                        <span class="badge bg-secondary ms-1">@SharedLocalizer["Trainer deleted"]</span>
+                                    }
                                 </div>
                                 <div class="info-item mb-2">
                                     <i class="bi bi-calendar3 text-primary-color me-2"></i>
@@ -82,7 +86,13 @@ else if (TempData["ErrorMessage"] != null)
                                 <a asp-action="Details" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
                                     <i class="bi bi-eye me-1"></i>@SharedLocalizer["View Details"]
                                 </a>
-                                @if (session.Status == "Upcoming" && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
+                                @if (session.TrainerIsDeleted)
+                                {
+                                    <p class="text-muted small mb-0">
+                                        <i class="bi bi-lock me-1"></i>@SharedLocalizer["Read only: the trainer of this session is deleted."]
+                                    </p>
+                                }
+                                else if (session.Status == "Upcoming" && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
                                 {
                                     <div class="d-flex gap-2">
                                         <a asp-action="Edit" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm flex-fill">
