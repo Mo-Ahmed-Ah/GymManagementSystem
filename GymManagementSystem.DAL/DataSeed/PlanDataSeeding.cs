@@ -2,6 +2,7 @@
 using GymManagementSystem.DAL.Data.Contexts;
 using Microsoft.Extensions.Logging;
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.DAL.DataSeed;
 
@@ -18,6 +19,31 @@ public static class PlanDataSeeding
                 var plans = LoadDataFromJsonFile<Plan>(seedFolderPath, "plans.json");
                 await gymDbContext.Plans.AddRangeAsync(plans);
                 logger.LogInformation($"Plans Seeded With Count = {plans.Count}");
+            }
+            else
+            {
+                // Plans seeded before the Arabic columns existed: fill the Arabic text without touching prices or names.
+                var seedPlans = LoadDataFromJsonFile<Plan>(seedFolderPath, "plans.json");
+                var existingPlans = await gymDbContext.Plans.ToListAsync();
+                var updated = 0;
+                foreach (var existing in existingPlans)
+                {
+                    var seed = seedPlans.FirstOrDefault(p => p.Name == existing.Name);
+                    if (seed is null)
+                        continue;
+                    if (string.IsNullOrWhiteSpace(existing.NameAr) && !string.IsNullOrWhiteSpace(seed.NameAr))
+                    {
+                        existing.NameAr = seed.NameAr;
+                        updated++;
+                    }
+                    if (string.IsNullOrWhiteSpace(existing.DescriptionAr) && !string.IsNullOrWhiteSpace(seed.DescriptionAr))
+                    {
+                        existing.DescriptionAr = seed.DescriptionAr;
+                        updated++;
+                    }
+                }
+                if (updated > 0)
+                    logger.LogInformation($"Arabic plan text backfilled for {updated} field(s)");
             }
             if (gymDbContext.ChangeTracker.HasChanges())
                 await gymDbContext.SaveChangesAsync();
