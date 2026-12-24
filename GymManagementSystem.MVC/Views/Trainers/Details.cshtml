@@ -1,8 +1,9 @@
-﻿@model TrainerDetailsViewModel
+@model TrainerDetailsViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Trainer Details"].Value;
 }
 <div class="container mt-5">
+    <partial name="_NewLoginAlert" />
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-lg border-0">
@@ -62,6 +63,19 @@
                         <div class="d-flex justify-content-between gap-2 px-3 pb-3">
                             <a asp-controller="Trainers" asp-action="Index" class="btn btn-fill flex-fill">@SharedLocalizer["Back to List"]</a>
                         </div>
+                        @if (!Model.HasLogin && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
+                        {
+                            <div class="px-3 pb-3">
+                                <div class="alert alert-secondary mb-2 py-2">
+                                    <i class="bi bi-info-circle me-1"></i>@SharedLocalizer["This trainer has no login yet, so they cannot sign in."]
+                                </div>
+                                <form asp-controller="Trainers" asp-action="CreateLogin" asp-route-id="@Model.Id" method="post">
+                                    <button type="submit" class="btn btn-fill w-100">
+                                        <i class="bi bi-person-plus me-1"></i>@SharedLocalizer["Create login for this trainer"]
+                                    </button>
+                                </form>
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
