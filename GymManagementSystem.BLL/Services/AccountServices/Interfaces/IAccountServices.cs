@@ -7,5 +7,9 @@ namespace GymManagementSystem.BLL.Services.AccountServices.Interfaces;
 public interface IAccountServices
 {
     public Task<Result<ApplicationUser>> Login(LoginViewModel model);
+    public Task<Result<ApplicationUser>> GetUserAsync(string userId);
+    public Task<IEnumerable<string>> GetRolesAsync(ApplicationUser user);
+    public Task<Result> UpdateProfileAsync(string userId, EditProfileViewModel model);
+    public Task<Result> DeleteAccountAsync(string userId);
     public Task LogoutAsync();
 }
