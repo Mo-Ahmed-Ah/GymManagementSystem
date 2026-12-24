@@ -12,6 +12,7 @@ public interface IRepository<TEntity> where TEntity : BaseEntity, new()
     public Task AddAsync(TEntity entity);
     public Task UpdateAsync(TEntity entity);
     public Task DeleteAsync(TEntity entity);
+    public Task HardDeleteAsync(TEntity entity);
     public Task<int> CountAsync(Expression<Func<TEntity, bool>>? condition = null);
     public Task<bool> AnyAsync(Expression<Func<TEntity, bool>>? expession = null);
 
