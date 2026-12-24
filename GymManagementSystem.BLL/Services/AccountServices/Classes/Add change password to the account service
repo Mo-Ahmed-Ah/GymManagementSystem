@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.BLL.Common;
+using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.DAL.Models;
@@ -100,6 +100,21 @@ public class AccountServices : IAccountServices
         if (!result.Succeeded)
             return Result.Fail(string.Join(" ", result.Errors.Select(e => e.Description)));
 
+        return Result.Ok();
+    }
+
+    public async Task<Result> ChangePasswordAsync(string userId, ChangePasswordViewModel model)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return Result.NotFound("User Not Found");
+
+        var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (!result.Succeeded)
+            return Result.Validation(string.Join(" ", result.Errors.Select(e => e.Description)));
+
+        // Keep the current session valid after the password change.
+        await _signInManager.RefreshSignInAsync(user);
         return Result.Ok();
     }
 
