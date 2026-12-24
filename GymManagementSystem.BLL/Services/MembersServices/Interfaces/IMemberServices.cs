@@ -12,5 +12,6 @@ public interface IMemberServices
     public Task<Result<MemberToUpdateViewModel?>> GetMemberToUpdateAsync(int? id);
     public Task<Result> UpdateMemberAsync(MemberToUpdateViewModel member);
     public Task<Result> DeleteMemberAsync(int? id);
+    public Task<bool> IsMemberOwnedByUserAsync(int memberId, string userId);
     public Task<IEnumerable<MemberForDropDownListViewModel>> GetMembersForDropDownListAsync();
 }

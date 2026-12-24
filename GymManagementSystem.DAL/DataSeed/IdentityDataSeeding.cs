@@ -9,7 +9,7 @@ public static class IdentityDataSeeding
 {
     public static async Task SeedIdentityDataAsync(RoleManager<IdentityRole> roleManager, UserManager<ApplicationUser> userManager, ILogger logger)
     {
-        var hasUsers = await userManager.Users.AnyAsync();
+        var hasUsers = await userManager.Users.IgnoreQueryFilters().AnyAsync();
         var hasRoles = await roleManager.Roles.AnyAsync();
 
         if (hasUsers && hasRoles)

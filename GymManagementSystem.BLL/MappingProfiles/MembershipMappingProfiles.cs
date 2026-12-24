@@ -19,6 +19,7 @@ public class MembershipMappingProfiles : Profile
         CreateMap<MemberShip, MembershipViewModel>()
             .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
             .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+            .ForMember(dest => dest.PlanNameAr, opt => opt.MapFrom(src => src.Plan.NameAr))
             .ForMember(dest => dest.StartDate, opt => opt.MapFrom(src => src.CreatedAt));
 
     }

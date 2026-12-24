@@ -75,9 +75,17 @@
 
                             <li class="nav-item">
                                 <a class="nav-link @(currentController == "Booking" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Booking" asp-action="Index">
-                                    @SharedLocalizer["Sessions Schedule"]
+                                    @SharedLocalizer["Bookings"]
                                 </a>
                             </li>
+                            @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(currentController == "RecycleBin" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="RecycleBin" asp-action="Index">
+                                        @SharedLocalizer["Recycle Bin"]
+                                    </a>
+                                </li>
+                            }
                             <li class="nav-item d-flex align-items-center px-3 py-2">
                                 <partial name="_LanguageSelector" />
                             </li>

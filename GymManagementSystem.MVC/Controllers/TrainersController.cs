@@ -4,6 +4,7 @@ using GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using GymManagementSystem.MVC.Models;
 
 namespace GymManagementSystem.PL.Controllers;
 
@@ -67,7 +68,7 @@ public class TrainersController : Controller
         TempData["ErrorMessage"] = result.error;
         return View(model);
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
+    [Authorize(Roles = "SuperAdmin , Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         var result = await _trainerServices.GetTrainerToUpdateAsync(id);
@@ -79,7 +80,7 @@ public class TrainersController : Controller
 
         return View(result.Value);
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
+    [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> Edit(TrainerToUpdateViewModel model)
     {
@@ -101,12 +102,27 @@ public class TrainersController : Controller
         TempData["ErrorMessage"] = result.error;
         return View(model);
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
-    public IActionResult Delete(int? id)
+    [Authorize(Roles = "SuperAdmin , Admin")]
+    public async Task<IActionResult> Delete(int? id)
     {
-        return View(id);
+        if (id == null || id == 0)
+            return RedirectToAction(nameof(Index));
+
+        var result = await _trainerServices.GetTrainerDetailsAsync(id);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(new DeleteConfirmationViewModel
+        {
+            Id = id.Value,
+            Title = result.Value.Name,
+            Subtitle = result.Value.Email
+        });
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
+    [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
@@ -117,6 +133,6 @@ public class TrainersController : Controller
             return RedirectToAction(nameof(Index));
         }
         TempData["ErrorMessage"] = result.error;
-        return View(id);
+        return RedirectToAction(nameof(Index));
     }
 }

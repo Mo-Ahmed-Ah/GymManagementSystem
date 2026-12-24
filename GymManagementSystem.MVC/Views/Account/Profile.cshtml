@@ -1,0 +1,44 @@
+﻿@model ProfileViewModel
+@{
+    ViewData["Title"] = SharedLocalizer["My Profile"].Value;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <h3 class="mb-0">@SharedLocalizer["My Profile"]</h3>
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">@SharedLocalizer["Name"]</dt>
+                        <dd class="col-sm-8">@Model.FullName</dd>
+
+                        <dt class="col-sm-4">@SharedLocalizer["Username"]</dt>
+                        <dd class="col-sm-8">@Model.UserName</dd>
+
+                        <dt class="col-sm-4">@SharedLocalizer["Email"]</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4">@SharedLocalizer["Phone"]</dt>
+                        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "-" : Model.PhoneNumber)</dd>
+
+                        <dt class="col-sm-4">@SharedLocalizer["Role"]</dt>
+                        <dd class="col-sm-8">@string.Join(", ", Model.Roles)</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white border-0 p-4">
+                    <div class="d-flex justify-content-between gap-3">
+                        <a asp-action="EditProfile" class="btn btn-fill flex-fill">
+                            <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit Profile"]
+                        </a>
+                        <a asp-action="DeleteAccount" class="btn btn-fill bg-danger border-danger flex-fill">
+                            <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete Account"]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

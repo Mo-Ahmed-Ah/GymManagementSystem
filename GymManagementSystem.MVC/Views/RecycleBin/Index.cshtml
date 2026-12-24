@@ -1,0 +1,86 @@
+@model RecycleBinViewModel
+@{
+    ViewData["Title"] = SharedLocalizer["Recycle Bin"].Value;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["ErrorMessage"] != null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container">
+    <header class="d-flex justify-content-between mt-5 mb-4 align-items-center">
+        <div>
+            <h2 class="text-primary-color mb-0">@SharedLocalizer["Recycle Bin"]</h2>
+            <p class="text-muted">@SharedLocalizer["Deleted records are kept in the database. Restore them here."]</p>
+        </div>
+    </header>
+
+    @foreach (var group in Model.Groups)
+    {
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white border-0 py-3">
+                <h5 class="mb-0 text-primary-color">
+                    @SharedLocalizer[group.Heading]
+                    <span class="badge bg-secondary ms-2">@group.Items.Count</span>
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                @if (group.Items.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">@SharedLocalizer["Name"]</th>
+                                    <th>@SharedLocalizer["Details"]</th>
+                                    <th>@SharedLocalizer["Deleted At"]</th>
+                                    <th class="text-end pe-4">@SharedLocalizer["Action"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in group.Items)
+                                {
+                                    <tr>
+                                        <td class="ps-4 fw-semibold">@item.Title</td>
+                                        <td class="text-muted">@item.Subtitle</td>
+                                        <td class="text-muted">@(item.DeletedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                                        <td class="text-end pe-4">
+                                            <form asp-action="Restore" method="post" class="d-inline">
+                                                <input type="hidden" name="type" value="@group.Type" />
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-fill btn-sm">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore"]
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0 p-4">@SharedLocalizer[group.EmptyText]</p>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_Alert" />
+}

@@ -164,6 +164,23 @@
     <partial name="_Alert.cshtml" />
 
     <script>
+        // If a required field lives in a hidden tab, show that tab instead of failing silently.
+        (function () {
+            var form = document.querySelector('form');
+            if (!form) return;
+            form.addEventListener('invalid', function (e) {
+                var pane = e.target.closest('.tab-pane');
+                if (!pane || pane.classList.contains('active')) return;
+                var trigger = document.querySelector('[data-bs-target="#' + pane.id + '"]');
+                if (trigger && window.bootstrap) {
+                    new bootstrap.Tab(trigger).show();
+                } else {
+                    pane.classList.add('show', 'active');
+                }
+                e.target.focus();
+            }, true);
+        })();
+
         // Preview photo before upload
         document.getElementById('photoInput').addEventListener('change', function (e) {
             var file = e.target.files[0];

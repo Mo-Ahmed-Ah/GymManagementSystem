@@ -1,0 +1,39 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = SharedLocalizer["Delete Account"].Value;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 text-center">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-exclamation-triangle-fill text-warning display-1"></i>
+                    </div>
+
+                    <h3 class="text-primary-color mb-3">@SharedLocalizer["Delete Account"]</h3>
+
+                    <div class="alert alert-warning text-start mb-4">
+                        <strong><i class="bi bi-info-circle me-2"></i>@SharedLocalizer["Warning"]:</strong>
+                        @SharedLocalizer["Your account will be deactivated and you will be signed out. Your records are kept but hidden from the lists."]
+                    </div>
+
+                    <p class="mb-1 fw-bold">@Model.FullName</p>
+                    <p class="text-muted mb-4">@Model.Email</p>
+
+                    <form asp-action="DeleteAccountConfirmed" method="post">
+                        <div class="d-flex justify-content-between gap-3">
+                            <a asp-action="Profile" class="btn btn-outline flex-fill">
+                                <i class="bi bi-x-lg me-1"></i>@SharedLocalizer["Cancel"]
+                            </a>
+                            <button type="submit" class="btn btn-fill bg-danger border-danger flex-fill">
+                                <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete"]
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

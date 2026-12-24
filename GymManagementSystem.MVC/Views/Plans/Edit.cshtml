@@ -23,6 +23,16 @@
                             </div>
 
                             <div class="col-md-6">
+                                <label asp-for="NameAr" class="form-label fw-semibold">@SharedLocalizer["Plan Name (Arabic)"]</label>
+                                <input asp-for="NameAr" class="form-control" dir="rtl" maxlength="50" />
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="DescriptionAr" class="form-label fw-semibold">@SharedLocalizer["Description (Arabic)"]</label>
+                                <textarea asp-for="DescriptionAr" class="form-control" dir="rtl" rows="4"></textarea>
+                            </div>
+
+                            <div class="col-md-6">
                                 <label asp-for="DurationDays" class="form-label fw-semibold">
                                     @SharedLocalizer["Duration (Days)"] <span class="text-danger">*</span>
                                 </label>

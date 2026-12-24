@@ -8,6 +8,10 @@ public class PlanToCreateViewModel
     public string Name { get; set; } = null!;
     [Display(Name = "Description")]
     public string Description { get; set; } = null!;
+    [Display(Name = "Plan Name (Arabic)")]
+    public string? NameAr { get; set; }
+    [Display(Name = "Description (Arabic)")]
+    public string? DescriptionAr { get; set; }
     [Display(Name = "Duration (Days)")]
     public int DurationDays { get; set; }
     [Display(Name = "Price")]

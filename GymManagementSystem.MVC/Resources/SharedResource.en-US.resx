@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -70,4 +70,33 @@
   <data name="Username" xml:space="preserve"><value>Username</value></data>
   <data name="Password" xml:space="preserve"><value>Password</value></data>
   <data name="Confirm Password" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="Bookings" xml:space="preserve"><value>Bookings</value></data>
+  <data name="Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Plan Name (Arabic)" xml:space="preserve"><value>Plan Name (Arabic)</value></data>
+  <data name="Description (Arabic)" xml:space="preserve"><value>Description (Arabic)</value></data>
+  <data name="Edit Profile" xml:space="preserve"><value>Edit Profile</value></data>
+  <data name="Delete Account" xml:space="preserve"><value>Delete Account</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="First Name" xml:space="preserve"><value>First Name</value></data>
+  <data name="Last Name" xml:space="preserve"><value>Last Name</value></data>
+  <data name="Your account will be deactivated and you will be signed out. Your records are kept but hidden from the lists." xml:space="preserve"><value>Your account will be deactivated and you will be signed out. Your records are kept but hidden from the lists.</value></data>
+  <data name="This action cannot be undone. All member data will be permanently deleted." xml:space="preserve"><value>This member will be removed from the lists. The record is kept in the database and can be restored by an administrator.</value></data>
+  <data name="This action cannot be undone. All trainer data will be permanently deleted." xml:space="preserve"><value>This trainer will be removed from the lists. The record is kept in the database and can be restored by an administrator.</value></data>
+  <data name="This action cannot be undone. All session data and bookings will be permanently deleted." xml:space="preserve"><value>This session will be removed from the lists. The record is kept in the database and can be restored by an administrator.</value></data>
+  <data name="Recycle Bin" xml:space="preserve"><value>Recycle Bin</value></data>
+  <data name="Deleted records are kept in the database. Restore them here." xml:space="preserve"><value>Deleted records are kept in the database. Restore them here.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Deleted At" xml:space="preserve"><value>Deleted At</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Accounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Memberships" xml:space="preserve"><value>Memberships</value></data>
+  <data name="No deleted accounts." xml:space="preserve"><value>No deleted accounts.</value></data>
+  <data name="No deleted members." xml:space="preserve"><value>No deleted members.</value></data>
+  <data name="No deleted trainers." xml:space="preserve"><value>No deleted trainers.</value></data>
+  <data name="No deleted sessions." xml:space="preserve"><value>No deleted sessions.</value></data>
+  <data name="No deleted plans." xml:space="preserve"><value>No deleted plans.</value></data>
+  <data name="No deleted memberships." xml:space="preserve"><value>No deleted memberships.</value></data>
+  <data name="No deleted bookings." xml:space="preserve"><value>No deleted bookings.</value></data>
+  <data name="Trainer deleted" xml:space="preserve"><value>Trainer deleted</value></data>
+  <data name="Read only: the trainer of this session is deleted." xml:space="preserve"><value>Read only: the trainer of this session is deleted.</value></data>
 </root>

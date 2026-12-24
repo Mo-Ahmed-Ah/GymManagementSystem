@@ -33,7 +33,7 @@ public class UpdateSessionValidator : LocalizedAbstractValidator<UpdateSessionVi
     private async Task<bool> SessionAndTrainerAreValid(UpdateSessionViewModel model, CancellationToken ct)
     {
         if (model.Id <= 0 || model.TrainerId <= 0) return true;
-        var session = await _unitOfWork.SessionRepository.GetByIdAsync(model.Id);
+        var session = await _unitOfWork.SessionRepository.FristOrDefaultAsync(s => s.Id == model.Id, tracking: false);
         var trainer = await _unitOfWork.GetRepository<Trainer>().GetByIdAsync(model.TrainerId);
         if (session is null || trainer is null) return false;
         var category = await _unitOfWork.GetRepository<Category>().GetByIdAsync(session.CategoryId);

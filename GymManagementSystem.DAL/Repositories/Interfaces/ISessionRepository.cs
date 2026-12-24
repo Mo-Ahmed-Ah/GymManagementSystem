@@ -5,7 +5,8 @@ namespace GymManagementSystem.DAL.Repositories.Interfaces;
 
 public interface ISessionRepository : IRepository<Session>
 {
-    public Task<IEnumerable<Session>> GetAllSessiosWithTrainerAndCategoryAsync(Expression<Func<Session, bool>> expression = null!);
+    public Task<IEnumerable<Session>> GetAllSessiosWithTrainerAndCategoryAsync(Expression<Func<Session, bool>> expression = null!, bool includeDeletedTrainers = false);
+    public Task<bool> IsTrainerDeletedAsync(int sessionId);
     public Task<int> GetCountOfBookedSlotsAsync(int sessionId);
     public Task<Session> GetSessionByIdWithTrainerAndCategoryAsync(int sessionId);
 }

@@ -12,7 +12,7 @@
 
                 <div class="card-header text-white text-center py-5 @(Model.IsActive ? "bg-primary-color" : "bg-secondary")">
                     <i class="bi bi-award display-4 mb-3"></i>
-                    <h2 class="mb-0">@Model.Name</h2>
+                    <h2 class="mb-0">@Model.DisplayName</h2>
                 </div>
                 <div class="card-body p-4">
                     <div class="text-center mb-4 py-3 bg-light rounded">
@@ -40,7 +40,7 @@
                                 </div>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-2 text-muted">@SharedLocalizer["Description"]</h6>
-                                    <p class="mb-0">@Model.Description</p>
+                                    <p class="mb-0">@Model.DisplayDescription</p>
                                 </div>
                             </div>
                         </div>

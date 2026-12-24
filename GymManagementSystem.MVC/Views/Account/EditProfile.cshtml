@@ -1,0 +1,53 @@
+@model EditProfileViewModel
+@{
+    ViewData["Title"] = SharedLocalizer["Edit Profile"].Value;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <h3 class="mb-0">@SharedLocalizer["Edit Profile"]</h3>
+                </div>
+                <form asp-action="EditProfile" method="post">
+                    <div class="card-body p-4">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold">@SharedLocalizer["First Name"] <span class="text-danger">*</span></label>
+                                <input asp-for="FirstName" class="form-control" maxlength="50" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label fw-semibold">@SharedLocalizer["Last Name"] <span class="text-danger">*</span></label>
+                                <input asp-for="LastName" class="form-control" maxlength="50" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
+                                <input asp-for="Email" class="form-control" type="email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label fw-semibold">@SharedLocalizer["Phone"]</label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 p-4">
+                        <div class="d-flex justify-content-between gap-3">
+                            <a asp-action="Profile" class="btn btn-outline flex-fill">@SharedLocalizer["Cancel"]</a>
+                            <button type="submit" class="btn btn-fill flex-fill">@SharedLocalizer["Save"]</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial.cshtml" />
+}

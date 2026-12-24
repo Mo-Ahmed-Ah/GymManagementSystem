@@ -6,6 +6,7 @@ using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.DAl.Models;
 using GymManagementSystem.DAL.Models;
 using GymManagementSystem.DAL.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.BLL.Services.MembersServices.Classes;
 
@@ -104,9 +105,13 @@ public class MemberServices : IMemberServices
     {
         if (id == null || id == 0)
             return Result<HealthRecordViewModel>.Fail("Id Not Found")!;
-        var healthRecord = await _unitOfWork.GetRepository<HealthRecord>().GetByIdAsync(id.Value);
-        if (healthRecord == null)
-            return Result<HealthRecordViewModel>.Fail("Health Record Not Found")!;
+        var member = await _unitOfWork.MemberRepository.GetMemberWithRelatedData(id.Value)
+            .AsNoTracking()
+            .FirstOrDefaultAsync();
+        if (member == null)
+            return Result<HealthRecordViewModel>.NotFound("Member Not Found")!;
+        if (member.HealthRecord == null)
+            return Result<HealthRecordViewModel>.NotFound("This Member Has No Health Record")!;
         //return new HealthRecordViewModel()
         //{
         //    Height = healthRecord.Height,
@@ -114,7 +119,9 @@ public class MemberServices : IMemberServices
         //    BloodType = healthRecord.BloodType,
         //    Note = healthRecord.Note
         //};
-        return Result<HealthRecordViewModel>.Ok(_mapper.Map<HealthRecordViewModel>(healthRecord))!;
+        var model = _mapper.Map<HealthRecordViewModel>(member.HealthRecord);
+        model.MemberName = member.Name;
+        return Result<HealthRecordViewModel>.Ok(model)!;
     }
 
     public async Task<Result<MemberToUpdateViewModel?>> GetMemberToUpdateAsync(int? id)
@@ -167,8 +174,7 @@ public class MemberServices : IMemberServices
 
             if (member == null)
                 return Result.NotFound("Member Not Found")!;
-            if (!string.IsNullOrWhiteSpace(member.Photo))
-                await _attachmentServices.DeleteAsync(member.Photo, "MemberPhotos");
+            // Soft delete: the row and its photo are kept so the member can be restored.
             await _unitOfWork.GetRepository<Member>().DeleteAsync(member);
             var result = await _unitOfWork.SaveChangesAsync() > 0;
             if (result)
@@ -180,6 +186,13 @@ public class MemberServices : IMemberServices
         {
             return Result.Fail("Internal Server Error");
         }
+    }
+
+    public async Task<bool> IsMemberOwnedByUserAsync(int memberId, string userId)
+    {
+        var member = await _unitOfWork.GetRepository<Member>().GetByIdAsync(memberId);
+        return member?.ApplicationUserId != null
+               && string.Equals(member.ApplicationUserId, userId, StringComparison.Ordinal);
     }
 
     public async Task<IEnumerable<MemberForDropDownListViewModel>> GetMembersForDropDownListAsync()

@@ -10,6 +10,7 @@ public class SessionViewModel
     public string TrainerName { get; set; } = default!;
     public string CategoryName { get; set; } = default!;
     public int AvailableSlots { get; set; }
+    public bool TrainerIsDeleted { get; set; }
 
     // Computed properties
     public string DateDisplay => $"{StartDate:MMM dd , yyyy}";
