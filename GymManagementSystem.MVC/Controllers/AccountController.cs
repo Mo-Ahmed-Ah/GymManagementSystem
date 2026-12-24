@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+using FluentValidation;
+using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.MVC.Controllers;
@@ -15,11 +16,13 @@ public class AccountController : Controller
 {
     private readonly IValidator<LoginViewModel> _loginValidator;
     private readonly IAccountServices _accountServices;
+    private readonly IAccountProvisioningService _accountProvisioningService;
     private readonly ILogger<AccountController> _logger;
 
-    public AccountController(IAccountServices accountServices, ILogger<AccountController> logger, IValidator<LoginViewModel> loginValidator)
+    public AccountController(IAccountServices accountServices, IAccountProvisioningService accountProvisioningService, ILogger<AccountController> logger, IValidator<LoginViewModel> loginValidator)
     {
         _accountServices = accountServices;
+        _accountProvisioningService = accountProvisioningService;
         _logger = logger;
         _loginValidator = loginValidator;
     }
@@ -157,7 +160,38 @@ public class AccountController : Controller
             return View(model);
         }
 
+        var sync = await _accountProvisioningService.SyncRecordEmailFromAccountAsync(userId, model.Email);
         TempData["SuccessMessage"] = "Your profile was updated.";
+        if (!sync.Success)
+            TempData["ErrorMessage"] = sync.error;
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize]
+    public IActionResult ChangePassword()
+    {
+        return View(new ChangePasswordViewModel());
+    }
+
+    [Authorize]
+    [HttpPost]
+    public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.ChangePasswordAsync(userId, model);
+        if (!result.Success)
+        {
+            ModelState.AddModelError(string.Empty, result.error ?? "The password could not be changed.");
+            return View(model);
+        }
+
+        TempData["SuccessMessage"] = "Your password was changed.";
         return RedirectToAction(nameof(Profile));
     }
 
