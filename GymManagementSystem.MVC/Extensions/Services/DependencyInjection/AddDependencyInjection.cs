@@ -1,7 +1,9 @@
-﻿using FluentValidation;
+using FluentValidation;
 using FluentValidation.AspNetCore;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.MappingProfiles;
+using GymManagementSystem.BLL.Services.AccountProvisioningServices.Classes;
+using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AccountServices.Classes;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
 using GymManagementSystem.BLL.Services.AnalyticsServices.Classes;
@@ -49,6 +51,7 @@ public static class AddDependencyInjection
         services.AddScoped<IAttachmentServices, AttachmentServices>();
         services.AddScoped<IAnalyticsServices, AnalyticsServices>();
         services.AddScoped<IAccountServices, AccountServices>();
+        services.AddScoped<IAccountProvisioningService, AccountProvisioningService>();
         services.AddScoped<IMembershipServices, MembershipServices>();
         services.AddScoped<IMembersSessionBookingServices, MembersSessionBookingServices>();
         return services;
