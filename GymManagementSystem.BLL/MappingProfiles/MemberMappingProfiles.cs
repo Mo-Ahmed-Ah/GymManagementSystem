@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.DAL.Models;
 
@@ -14,7 +14,8 @@ public class MemberMappingProfiles : Profile
             .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToString("d/M/yyyy")));
 
         CreateMap<Member, MemberViewModel>()
-            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()));
+            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+            .ForMember(dest => dest.HasLogin, opt => opt.MapFrom(src => src.ApplicationUserId != null));
 
 
         CreateMap<Member, MemberToUpdateViewModel>()

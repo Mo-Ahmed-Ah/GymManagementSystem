@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
 using GymManagementSystem.DAL.Models;
 
@@ -21,7 +21,8 @@ public class TrainerMappingProfiles : Profile
             .ForMember(dest => dest.Specialties, opt => opt.MapFrom(t => t.Specialty.ToString()));
 
         CreateMap<Trainer, TrainerViewModel>()
-            .ForMember(dest => dest.Specialties, opt => opt.MapFrom(t => t.Specialty.ToString()));
+            .ForMember(dest => dest.Specialties, opt => opt.MapFrom(t => t.Specialty.ToString()))
+            .ForMember(dest => dest.HasLogin, opt => opt.MapFrom(t => t.ApplicationUserId != null));
 
         CreateMap<Trainer, TrainerToUpdateViewModel>()
             .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(t => t.Address.BuildingNumber))
