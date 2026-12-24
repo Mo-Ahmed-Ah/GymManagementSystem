@@ -7,6 +7,7 @@ using GymManagementSystem.BLL.ViewModels.SessionViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using GymManagementSystem.MVC.Models;
 
 namespace GymManagementSystem.PL.Controllers;
 
@@ -67,7 +68,8 @@ public class SessionsController : Controller
     }
     public async Task<IActionResult> Index()
     {
-        var result = await _sessionServices.GetSessionsAsync();
+        var includeDeletedTrainerSessions = User.IsInRole("SuperAdmin") || User.IsInRole("Admin");
+        var result = await _sessionServices.GetSessionsAsync(includeDeletedTrainerSessions);
         return View(result.Value);
     }
     public async Task<IActionResult> Details(int? sessionId)
@@ -113,10 +115,25 @@ public class SessionsController : Controller
     [Authorize(Roles = "SuperAdmin , Admin")]
     public async Task<IActionResult> Delete(int? sessionId)
     {
-        if (sessionId != null)
-            return View(sessionId);
-        TempData["ErrorMessage"] = "You Can Not Delete Session With Null Id";
-        return RedirectToAction(nameof(Index));
+        if (sessionId == null || sessionId == 0)
+        {
+            TempData["ErrorMessage"] = "You Can Not Delete Session With Null Id";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var result = await _sessionServices.GetSessionDetailsAsync(sessionId);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(new DeleteConfirmationViewModel
+        {
+            Id = sessionId.Value,
+            Title = result.Value.Description,
+            Subtitle = $"{result.Value.CategoryName} - {result.Value.TrainerName}"
+        });
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
@@ -125,7 +142,7 @@ public class SessionsController : Controller
         var result = await _sessionServices.DeleteSessionAsync(sessionId);
         if (result.Success)
         {
-            TempData["SuccessMessage"] = "Session Created successfully.";
+            TempData["SuccessMessage"] = "Session deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
         if (result.Kind == ResultKind.Conflict)

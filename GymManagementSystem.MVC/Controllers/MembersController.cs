@@ -5,6 +5,8 @@ using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.MVC.Controllers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using GymManagementSystem.MVC.Models;
 
 namespace GymManagementSystem.PL.Controllers;
 
@@ -60,6 +62,9 @@ public class MembersController : Controller
     [Authorize(Roles = "SuperAdmin , Admin , Member , Trainer")]
     public async Task<IActionResult> Details(int? id)
     {
+        if (!await CanManageMemberAsync(id))
+            return Forbid();
+
         var result = await _memberServices.GetMemberDetailsAsync(id);
         if (!result.Success)
         {
@@ -83,6 +88,9 @@ public class MembersController : Controller
     [Authorize(Roles = "SuperAdmin , Admin , Member , Trainer")]
     public async Task<IActionResult> HealthRecordDetails(int? id)
     {
+        if (!await CanManageMemberAsync(id))
+            return Forbid();
+
         var result = await _memberServices.GetHealthRecordDetailsAsync(id);
         if (!result.Success)
         {
@@ -94,6 +102,9 @@ public class MembersController : Controller
     [Authorize(Roles = "SuperAdmin , Admin , Member")]
     public async Task<IActionResult> Edit(int? id)
     {
+        if (!await CanManageMemberAsync(id))
+            return Forbid();
+
         var result = await _memberServices.GetMemberToUpdateAsync(id);
         if (!result.Success)
         {
@@ -107,6 +118,9 @@ public class MembersController : Controller
     [HttpPost]
     public async Task<IActionResult> Edit(MemberToUpdateViewModel model)
     {
+        if (!await CanManageMemberAsync(model.Id))
+            return Forbid();
+
         var validationResult = await this.validationResultUpdate.ValidateAsync(model);
         if (!validationResult.IsValid)
         {
@@ -127,12 +141,27 @@ public class MembersController : Controller
         TempData["ErrorMessage"] = result.error;
         return View(model);
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Member")]
+    [Authorize(Roles = "SuperAdmin , Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
-        return View(id);
+        if (id == null || id == 0)
+            return RedirectToAction(nameof(Index));
+
+        var result = await _memberServices.GetMemberDetailsAsync(id);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(new DeleteConfirmationViewModel
+        {
+            Id = id.Value,
+            Title = result.Value.Name,
+            Subtitle = result.Value.Email
+        });
     }
-    [Authorize(Roles = "SuperAdmin , Admin , Member")]
+    [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
@@ -144,7 +173,17 @@ public class MembersController : Controller
             return RedirectToAction(nameof(Index));
         }
         TempData["ErrorMessage"] = result.error;
-        return View(id);
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task<bool> CanManageMemberAsync(int? memberId)
+    {
+        if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+            return true;
+        if (memberId == null || memberId == 0 || !User.IsInRole("Member"))
+            return false;
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return userId != null && await _memberServices.IsMemberOwnedByUserAsync(memberId.Value, userId);
     }
 
 }

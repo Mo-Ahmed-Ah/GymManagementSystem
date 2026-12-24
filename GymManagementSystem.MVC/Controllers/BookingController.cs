@@ -4,9 +4,11 @@ using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.SessionBookingViewModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace GymManagementSystem.PL.Controllers;
 
+[Authorize]
 public class BookingController : Controller
 {
     private readonly IValidator<CreateSessionBookingViewModel> _createSessionBookingValidator;
@@ -74,6 +76,7 @@ public class BookingController : Controller
         TempData["SuccessMassage"] = "Booking Created Successflly";
         return RedirectToAction(nameof(GetMembersForUpcomingSession), new { sessionId = model.SessionId });
     }
+    [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> Cancel(int? memberId, int? sessionId)
     {
@@ -84,6 +87,7 @@ public class BookingController : Controller
             TempData["SuccessMassage"] = "Booking Canceled Successflly";
         return RedirectToAction(nameof(GetMembersForUpcomingSession), new { id = sessionId });
     }
+    [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> Attended(int? memberId, int? sessionId)
     {

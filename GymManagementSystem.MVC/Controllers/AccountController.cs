@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
+using System.Security.Claims;
+using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 
 namespace GymManagementSystem.PL.Controllers;
 
@@ -88,6 +90,120 @@ public class AccountController : Controller
         return RedirectToAction(nameof(Login));
     }
     public IActionResult AccessDenied() => View();
+
+    [Authorize]
+    public async Task<IActionResult> Profile()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.GetUserAsync(userId);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Login));
+        }
+
+        var roles = await _accountServices.GetRolesAsync(result.Value);
+        return View(new ProfileViewModel
+        {
+            FullName = $"{result.Value.FristName} {result.Value.LastName}".Trim(),
+            UserName = result.Value.UserName ?? string.Empty,
+            Email = result.Value.Email ?? string.Empty,
+            PhoneNumber = result.Value.PhoneNumber,
+            Roles = roles.ToList()
+        });
+    }
+
+    [Authorize]
+    public async Task<IActionResult> EditProfile()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.GetUserAsync(userId);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Profile));
+        }
+
+        return View(new EditProfileViewModel
+        {
+            FirstName = result.Value.FristName,
+            LastName = result.Value.LastName,
+            Email = result.Value.Email ?? string.Empty,
+            PhoneNumber = result.Value.PhoneNumber
+        });
+    }
+
+    [Authorize]
+    [HttpPost]
+    public async Task<IActionResult> EditProfile(EditProfileViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.UpdateProfileAsync(userId, model);
+        if (!result.Success)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return View(model);
+        }
+
+        TempData["SuccessMessage"] = "Your profile was updated.";
+        return RedirectToAction(nameof(Profile));
+    }
+
+    [Authorize]
+    public async Task<IActionResult> DeleteAccount()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.GetUserAsync(userId);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Profile));
+        }
+
+        return View(new ProfileViewModel
+        {
+            FullName = $"{result.Value.FristName} {result.Value.LastName}".Trim(),
+            UserName = result.Value.UserName ?? string.Empty,
+            Email = result.Value.Email ?? string.Empty,
+            PhoneNumber = result.Value.PhoneNumber,
+            Roles = (await _accountServices.GetRolesAsync(result.Value)).ToList()
+        });
+    }
+
+    [Authorize]
+    [HttpPost]
+    public async Task<IActionResult> DeleteAccountConfirmed()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var result = await _accountServices.DeleteAccountAsync(userId);
+        if (!result.Success)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(DeleteAccount));
+        }
+
+        await _accountServices.LogoutAsync();
+        TempData["SuccessMessage"] = "Your account was deleted.";
+        return RedirectToAction(nameof(Login));
+    }
 
     private static string RemoveCultureQueryParameters(string returnUrl)
     {

@@ -31,7 +31,7 @@ public class MembershipsController : Controller
     }
     public async Task<IActionResult> Create()
     {
-        ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "Name");
+        ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "DisplayName");
         ViewBag.Members = new SelectList(await _memberServices.GetMembersForDropDownListAsync(), "Id", "Name");
         return View();
     }
@@ -45,7 +45,7 @@ public class MembershipsController : Controller
             {
                 ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
             }
-            ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "Name");
+            ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "DisplayName");
             ViewBag.Members = new SelectList(await _memberServices.GetMembersForDropDownListAsync(), "Id", "Name");
             return View(model);
         }
@@ -55,7 +55,7 @@ public class MembershipsController : Controller
             TempData["SuccessMessage"] = "Membership Create Successfully";
             return RedirectToAction(nameof(Index));
         }
-        ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "Name");
+        ViewBag.plans = new SelectList(await _planServices.GetPlansForDropDownListAsync(), "Id", "DisplayName");
         ViewBag.Members = new SelectList(await _memberServices.GetMembersForDropDownListAsync(), "Id", "Name");
         TempData["ErrorMessage"] = result.error;
         return View();
