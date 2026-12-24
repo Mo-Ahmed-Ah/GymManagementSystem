@@ -1,4 +1,4 @@
-﻿namespace GymManagementSystem.BLL.ViewModels.MemberViewModels;
+namespace GymManagementSystem.BLL.ViewModels.MemberViewModels;
 
 public class MemberDetailsViewModel
 {
@@ -14,5 +14,8 @@ public class MemberDetailsViewModel
     public string? DateOfBirth { get; set; }
 
     public string Address { get; set; } = default!;
+
+    /// <summary>True when this member already has a login account linked to the record.</summary>
+    public bool HasLogin { get; set; }
 
 }
