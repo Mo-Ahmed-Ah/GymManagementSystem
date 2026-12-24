@@ -26,9 +26,19 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : BaseEnti
     public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? condition = null)
         => condition == null ? await _set.AsNoTracking().CountAsync() : await _set.AsNoTracking().CountAsync(condition);
 
-    public async Task DeleteAsync(TEntity plan)
+    public Task DeleteAsync(TEntity entity)
     {
-        _set.Remove(plan);
+        // Soft delete: keep the row, mark it, and let the global query filter hide it.
+        entity.IsDeleted = true;
+        entity.DeletedAt = DateTime.Now;
+        _set.Update(entity);
+        return Task.CompletedTask;
+    }
+
+    public Task HardDeleteAsync(TEntity entity)
+    {
+        _set.Remove(entity);
+        return Task.CompletedTask;
     }
 
     public async Task<TEntity?> FristOrDefaultAsync(Expression<Func<TEntity, bool>>? condition = null, CancellationToken cancellationToken = default, bool tracking = false)
