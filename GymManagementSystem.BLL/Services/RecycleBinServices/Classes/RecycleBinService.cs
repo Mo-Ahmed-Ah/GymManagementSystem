@@ -165,6 +165,10 @@ public class RecycleBinService : IRecycleBinService
             healthRecord.DeletedAt = null;
         }
 
+        // Deleting a member also disables the login linked to it, so restoring the member
+        // has to switch that login back on, otherwise the person still cannot sign in.
+        await ReactivateLinkedAccountAsync(member.ApplicationUserId);
+
         await _recycleBin.SaveChangesAsync();
         return Result.Ok();
     }
@@ -180,8 +184,28 @@ public class RecycleBinService : IRecycleBinService
 
         trainer.IsDeleted = false;
         trainer.DeletedAt = null;
+
+        // Deleting a trainer also disables the login linked to it, so restoring the trainer
+        // has to switch that login back on, otherwise the person still cannot sign in.
+        await ReactivateLinkedAccountAsync(trainer.ApplicationUserId);
+
         await _recycleBin.SaveChangesAsync();
         return Result.Ok();
+    }
+
+    private async Task ReactivateLinkedAccountAsync(string? userId)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return;
+
+        var user = await _recycleBin.All<ApplicationUser>()
+            .FirstOrDefaultAsync(u => u.Id == userId);
+        if (user is null)
+            return;
+
+        user.IsDeleted = false;
+        user.DeletedAt = null;
+        user.LockoutEnd = null;
     }
 
     private async Task<Result> RestoreSessionAsync(string id)
