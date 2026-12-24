@@ -23,7 +23,7 @@ Built with ASP.NET Core MVC on .NET 10, Entity Framework Core with SQL Server, a
 | SuperAdmin | Everything below, plus manage members, trainers, plans, memberships, sessions and bookings, and use the recycle bin. |
 | Admin | Same management permissions as SuperAdmin: members, trainers, plans, memberships, sessions, bookings, and the recycle bin. |
 | Trainer | View the dashboard, members (details and health record), trainers, sessions, plans and bookings. Cannot create, edit or delete members, trainers, plans, memberships or sessions, and cannot cancel or mark attendance on bookings. |
-| Member | View the dashboard, their own member record (details and health record, when the record is linked to their account), trainers, sessions, plans and bookings. Cannot view other members' records, and cannot create, edit or delete members, trainers, plans, memberships or sessions. Can edit and delete their own account from the profile page. |
+| Member | View the dashboard, their own member record (details and health record), trainers, sessions, plans and bookings. Cannot view other members' records, and cannot create, edit or delete members, trainers, plans, memberships or sessions. Can edit and delete their own account from the profile page. |
 
 Anonymous visitors can only reach the login page.
 
@@ -31,8 +31,23 @@ Anonymous visitors can only reach the login page.
 
 Every signed-in user has a profile page (`Account/Profile`) that shows their name, username, email, phone and roles. From there they can:
 
-- **Edit** their own details: first name, last name, email and phone. Email changes go through ASP.NET Identity, so an address that belongs to another account is refused.
+- **Edit** their own details: first name, last name, email and phone. Email changes go through ASP.NET Identity, so an address that belongs to another account is refused. If the account is linked to a member or trainer record, the record's email is updated with it.
+- **Change** their own password: current password, new password, confirmation. A password changed here replaces the temporary password the staff handed over.
 - **Delete** their own account. This is a soft delete: the account is deactivated, the user is signed out immediately, the security stamp is rotated so any other open session stops working, and the account can no longer sign in. The last remaining SuperAdmin cannot delete itself.
+
+## Member and trainer logins
+
+Creating a member or a trainer also creates their login, so the person can sign in with the email stored on their record.
+
+**How the account is created.** `AccountProvisioningService` runs right after the record is saved. It creates an ASP.NET Identity user with the record's email as both username and email, copies the name and phone, gives it the `Member` or `Trainer` role, and writes the user id into `Member.ApplicationUserId` or `Trainer.ApplicationUserId`. The link column is what the rest of the app uses: a member can only open their own member record through it.
+
+**The password.** The app generates a random temporary password that satisfies the Identity policy (upper case, lower case, digit, symbol) and shows it once, on the page the staff member lands on after saving, in a highlighted box with the email. It is not stored anywhere in readable form and cannot be shown again. Staff hand it to the person, who signs in and changes it from **Profile → Change Password**. If the box is missed, the account can be reset by deleting the record and creating it again, or by changing the password from the database tooling.
+
+**An email that already has an account.** If a user account with that email already exists and is not linked to another member or trainer, it is linked to the record and its password is left alone; the page says so instead of showing a password. If the email is already linked to another member or trainer record, the record is still saved but no login is created, and the page shows why. Fix the email on the record and use **Create login** on its details page.
+
+**Records that already existed without an account.** Open the member or trainer: the details page shows "This member has no login yet" and a **Create login for this member / trainer** button, which runs the same flow. The members and trainers lists mark every record without a login with a **No login** badge, so they are easy to find.
+
+**Deleting and restoring.** Deleting a member or trainer also disables the linked login (soft delete, security stamp rotated, lockout until the end of time), so a deleted person cannot sign in. Restoring the record from the recycle bin re-enables the login.
 
 ## Soft delete
 
@@ -156,15 +171,15 @@ These accounts are created by `IdentityDataSeeding` on first run, and they are t
 
 ## What works today
 
-Everything listed under "What it does" above is implemented and works: authentication, the four roles and their permissions, member and trainer management with photos and health records, plans with activation, memberships with the single-active-plan rule, sessions with capacity and category/trainer matching, bookings with membership, duplicate and capacity checks, attendance, the dashboard counts, and the English/Arabic switch with right-to-left layout.
+Everything listed under "What it does" above is implemented and works: authentication, the four roles and their permissions, member and trainer logins created with the record, member and trainer management with photos and health records, plans with activation, memberships with the single-active-plan rule, sessions with capacity and category/trainer matching, bookings with membership, duplicate and capacity checks, attendance, the dashboard counts, and the English/Arabic switch with right-to-left layout.
 
 ## Limitations
 
-- No self-registration, password change or password reset screens; accounts are created by the seed or by an administrator directly in the database. Users can edit their name, email and phone, but not their password.
+- No self-registration and no "forgot password" flow: a forgotten password has to be reset by an administrator. Signed-in users can change their own password from the profile page.
+- A temporary password is shown only once, on the page after the record is saved. Nothing in the app can show it again; there is no "reset this person's password" button yet.
 - The recycle bin lists deleted records by type only; there is no search, no paging and no audit trail of who deleted what.
 - A soft-deleted account keeps its email and username reserved, because the row still exists and Identity still enforces uniqueness on it. Re-registering with the same email needs the row cleaned up or the address changed in the database.
 - No email sending.
-- A member can only edit their own member record when that record has been linked to their account (`Member.ApplicationUserId`); nothing in the UI creates that link yet.
 - Plan names and descriptions are entered in English and Arabic; if the Arabic fields are empty the English text is shown in both languages.
 - Photos are stored on disk under `MemberPhotos/`, not in a blob store, so they do not survive a redeploy that wipes the file system.
 - No automated tests in the solution.
