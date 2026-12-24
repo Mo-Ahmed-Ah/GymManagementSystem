@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -99,4 +99,19 @@
   <data name="No deleted bookings." xml:space="preserve"><value>No deleted bookings.</value></data>
   <data name="Trainer deleted" xml:space="preserve"><value>Trainer deleted</value></data>
   <data name="Read only: the trainer of this session is deleted." xml:space="preserve"><value>Read only: the trainer of this session is deleted.</value></data>
+  <data name="Login created" xml:space="preserve"><value>Login created</value></data>
+  <data name="Existing account linked" xml:space="preserve"><value>Existing account linked</value></data>
+  <data name="Temporary password" xml:space="preserve"><value>Temporary password</value></data>
+  <data name="Give this password to the person now. It is stored hashed and cannot be shown again. They can change it from their profile page after signing in." xml:space="preserve"><value>Give this password to the person now. It is stored hashed and cannot be shown again. They can change it from their profile page after signing in.</value></data>
+  <data name="This person already had an account with that email, so it was linked to the record. Their password did not change." xml:space="preserve"><value>This person already had an account with that email, so it was linked to the record. Their password did not change.</value></data>
+  <data name="This member has no login yet, so they cannot sign in." xml:space="preserve"><value>This member has no login yet, so they cannot sign in.</value></data>
+  <data name="This trainer has no login yet, so they cannot sign in." xml:space="preserve"><value>This trainer has no login yet, so they cannot sign in.</value></data>
+  <data name="Create login for this member" xml:space="preserve"><value>Create login for this member</value></data>
+  <data name="Create login for this trainer" xml:space="preserve"><value>Create login for this trainer</value></data>
+  <data name="Change Password" xml:space="preserve"><value>Change Password</value></data>
+  <data name="Current Password" xml:space="preserve"><value>Current Password</value></data>
+  <data name="New Password" xml:space="preserve"><value>New Password</value></data>
+  <data name="Confirm New Password" xml:space="preserve"><value>Confirm New Password</value></data>
+  <data name="Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve"><value>Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol.</value></data>
+  <data name="No login" xml:space="preserve"><value>No login</value></data>
 </root>
