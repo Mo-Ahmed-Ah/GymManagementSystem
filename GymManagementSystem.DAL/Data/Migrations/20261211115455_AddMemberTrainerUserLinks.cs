@@ -10,45 +10,39 @@ namespace GymManagementSystem.DAL.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "ApplicationUserId",
-                table: "Trainers",
-                type: "nvarchar(450)",
-                nullable: true);
+            // Guarded so this migration also applies to a database that already has these
+            // columns, indexes or keys (for example a database whose schema was created
+            // before this migration existed, or one restored without its history rows).
+            // On a clean database the guards are no-ops and the statements run as written.
+            migrationBuilder.Sql(@"
+IF COL_LENGTH('Trainers','ApplicationUserId') IS NULL
+    ALTER TABLE [Trainers] ADD [ApplicationUserId] nvarchar(450) NULL;
+");
 
-            migrationBuilder.AddColumn<string>(
-                name: "ApplicationUserId",
-                table: "Members",
-                type: "nvarchar(450)",
-                nullable: true);
+            migrationBuilder.Sql(@"
+IF COL_LENGTH('Members','ApplicationUserId') IS NULL
+    ALTER TABLE [Members] ADD [ApplicationUserId] nvarchar(450) NULL;
+");
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Trainers_ApplicationUserId",
-                table: "Trainers",
-                column: "ApplicationUserId",
-                unique: true,
-                filter: "[ApplicationUserId] IS NOT NULL");
+            migrationBuilder.Sql(@"
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Trainers_ApplicationUserId' AND object_id = OBJECT_ID('Trainers'))
+    CREATE UNIQUE INDEX [IX_Trainers_ApplicationUserId] ON [Trainers] ([ApplicationUserId]) WHERE [ApplicationUserId] IS NOT NULL;
+");
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Members_ApplicationUserId",
-                table: "Members",
-                column: "ApplicationUserId",
-                unique: true,
-                filter: "[ApplicationUserId] IS NOT NULL");
+            migrationBuilder.Sql(@"
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Members_ApplicationUserId' AND object_id = OBJECT_ID('Members'))
+    CREATE UNIQUE INDEX [IX_Members_ApplicationUserId] ON [Members] ([ApplicationUserId]) WHERE [ApplicationUserId] IS NOT NULL;
+");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Members_AspNetUsers_ApplicationUserId",
-                table: "Members",
-                column: "ApplicationUserId",
-                principalTable: "AspNetUsers",
-                principalColumn: "Id");
+            migrationBuilder.Sql(@"
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Members_AspNetUsers_ApplicationUserId')
+    ALTER TABLE [Members] ADD CONSTRAINT [FK_Members_AspNetUsers_ApplicationUserId] FOREIGN KEY ([ApplicationUserId]) REFERENCES [AspNetUsers] ([Id]);
+");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Trainers_AspNetUsers_ApplicationUserId",
-                table: "Trainers",
-                column: "ApplicationUserId",
-                principalTable: "AspNetUsers",
-                principalColumn: "Id");
+            migrationBuilder.Sql(@"
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Trainers_AspNetUsers_ApplicationUserId')
+    ALTER TABLE [Trainers] ADD CONSTRAINT [FK_Trainers_AspNetUsers_ApplicationUserId] FOREIGN KEY ([ApplicationUserId]) REFERENCES [AspNetUsers] ([Id]);
+");
         }
 
         /// <inheritdoc />
