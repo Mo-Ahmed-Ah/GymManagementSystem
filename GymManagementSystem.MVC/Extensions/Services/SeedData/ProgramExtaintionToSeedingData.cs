@@ -22,6 +22,7 @@ public static class ProgramExtaintionToSeedingData
         var seedFolderPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "SeedData", "PlanModel");
 
         await PlanDataSeeding.SeedAsync(dbContext, seedFolderPath, logger);
-        await IdentityDataSeeding.SeedIdentityDataAsync(roleManager, userManager, logger);
+        await IdentityDataSeeding.SeedIdentityDataAsync(roleManager, logger);
+        await DefaultAccountDataSeeding.SeedAsync(roleManager, userManager, dbContext, logger);
     }
 }
