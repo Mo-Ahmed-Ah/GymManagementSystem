@@ -111,13 +111,22 @@ public class MembersController : Controller
     public async Task<IActionResult> GetPicture(int? id)
     {
         var result = await _memberServices.GetMemberDetailsAsync(id);
-        if (!result.Success)
-            return NotFound();
+        if (result.Success && result.Value is not null && !string.IsNullOrWhiteSpace(result.Value.Photo))
+        {
+            var file = _attachmentServices.GetAsync(result.Value.Photo, "MemberPhotos");
+            if (file != null)
+                return File(file.Value.stream, file.Value.contentType);
+        }
 
-        var file = _attachmentServices.GetAsync(result.Value!.Photo!, "MemberPhotos");
-        if (file == null)
+        return DefaultAvatar();
+    }
+
+    private IActionResult DefaultAvatar()
+    {
+        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "default-avatar.svg");
+        if (!System.IO.File.Exists(path))
             return NotFound();
-        return File(file.Value.stream, file.Value.contentType);
+        return File(System.IO.File.ReadAllBytes(path), "image/svg+xml");
     }
     [Authorize(Roles = "SuperAdmin , Admin , Member , Trainer")]
     public async Task<IActionResult> HealthRecordDetails(int? id)

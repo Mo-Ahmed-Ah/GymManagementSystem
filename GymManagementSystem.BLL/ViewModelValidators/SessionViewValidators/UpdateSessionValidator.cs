@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.SessionViewModels;
 using GymManagementSystem.DAL.Models;
@@ -26,6 +26,8 @@ public class UpdateSessionValidator : LocalizedAbstractValidator<UpdateSessionVi
             .Must((model, end) => end > DateTime.Now && end > model.StartDate)
             .WithMessage(ValidationMessage("EndDateAfterStart"));
         RuleFor(s => s.TrainerId).GreaterThan(0).WithMessage(ValidationMessage("TrainerRequired"));
+        RuleFor(s => s.CategoryId).GreaterThan(0).WithMessage(ValidationMessage("CategoryRequired"));
+        RuleFor(s => s.Capacity).GreaterThan(0).WithMessage(ValidationMessage("CapacityRequired"));
         RuleFor(s => s).MustAsync(SessionAndTrainerAreValid)
             .WithName("TrainerId").WithMessage(ValidationMessage("SessionTrainerInvalid"));
     }
@@ -36,7 +38,7 @@ public class UpdateSessionValidator : LocalizedAbstractValidator<UpdateSessionVi
         var session = await _unitOfWork.SessionRepository.FristOrDefaultAsync(s => s.Id == model.Id, tracking: false);
         var trainer = await _unitOfWork.GetRepository<Trainer>().GetByIdAsync(model.TrainerId);
         if (session is null || trainer is null) return false;
-        var category = await _unitOfWork.GetRepository<Category>().GetByIdAsync(session.CategoryId);
+        var category = await _unitOfWork.GetRepository<Category>().GetByIdAsync(model.CategoryId > 0 ? model.CategoryId : session.CategoryId);
         return category is not null
                && Enum.TryParse<Specialty>(category.CategoryName, true, out var specialty)
                && trainer.Specialty == specialty;

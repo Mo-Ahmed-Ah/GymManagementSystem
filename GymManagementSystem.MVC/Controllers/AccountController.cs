@@ -92,7 +92,11 @@ public class AccountController : Controller
         await _accountServices.LogoutAsync();
         return RedirectToAction(nameof(Login));
     }
-    public IActionResult AccessDenied() => View();
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View();
+    }
 
     [Authorize]
     public async Task<IActionResult> Profile()

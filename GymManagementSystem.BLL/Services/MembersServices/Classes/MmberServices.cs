@@ -36,26 +36,32 @@ public class MemberServices : IMemberServices
 
     public async Task<Result<int>> AddMemberAsync(CreateMemberViewModel viewModel)
     {
+        string? photoName = null;
         try
         {
-            var PhotoName = await _attachmentServices.UploadFile(
-                viewModel.PhotoFile.OpenReadStream(),
-                viewModel.PhotoFile.FileName,
-                "MemberPhotos"
-                );
+            if (viewModel.PhotoFile is not null && viewModel.PhotoFile.Length > 0)
+            {
+                photoName = await _attachmentServices.UploadFile(
+                    viewModel.PhotoFile.OpenReadStream(),
+                    viewModel.PhotoFile.FileName,
+                    "MemberPhotos"
+                    );
+            }
 
-            viewModel.Photo = PhotoName;
+            viewModel.Photo = photoName;
             var model = _mapper.Map<Member>(viewModel);
             await _unitOfWork.GetRepository<Member>().AddAsync(model);
             var result = await _unitOfWork.SaveChangesAsync() > 0;
             if (result)
                 return Result<int>.Ok(model.Id);
-            await _attachmentServices.DeleteAsync(PhotoName, "MemberPhotos");
+            if (photoName is not null)
+                await _attachmentServices.DeleteAsync(photoName, "MemberPhotos");
             return Result<int>.Fail("Member Is Not Added");
         }
         catch
         {
-            await _attachmentServices.DeleteAsync(viewModel.PhotoFile.FileName, "MemberPhotos");
+            if (photoName is not null)
+                await _attachmentServices.DeleteAsync(photoName, "MemberPhotos");
             return Result<int>.Fail("Internal Server Error");
         }
     }

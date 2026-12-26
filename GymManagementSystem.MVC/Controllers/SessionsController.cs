@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.CategoriesServices.Interfaces;
 using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
@@ -33,7 +33,7 @@ public class SessionsController : Controller
         var result = await _sessionServices.GetSessionToUpdateAsync(sessionId);
         if (result.Success)
         {
-            await LodaingTrainersAndCategoriesForSelectedListAsync();
+            await LodaingTrainersAndCategoriesForSelectedListAsync(result.Value.TrainerId, result.Value.CategoryId);
             return View(result.Value);
         }
         TempData["ErrorMessage"] = result.error;
@@ -117,7 +117,7 @@ public class SessionsController : Controller
     {
         if (sessionId == null || sessionId == 0)
         {
-            TempData["ErrorMessage"] = "You Can Not Delete Session With Null Id";
+            TempData["ErrorMessage"] = "No session was selected. Open a session from the list and use its delete button.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -156,10 +156,10 @@ public class SessionsController : Controller
     }
     #region Helper Methods
     [Authorize(Roles = "SuperAdmin , Admin")]
-    private async Task LodaingTrainersAndCategoriesForSelectedListAsync()
+    private async Task LodaingTrainersAndCategoriesForSelectedListAsync(int? trainerId = null, int? categoryId = null)
     {
-        ViewBag.Trainers = new SelectList((await _trainerServices.GetTrainersForDropDownListAsync()).Value, "Id", "Name");
-        ViewBag.Categories = new SelectList((await _categoryServices.GetCategoriesForDropDownListAsync()).Value, "Id", "CategoryName");
+        ViewBag.Trainers = new SelectList((await _trainerServices.GetTrainersForDropDownListAsync()).Value, "Id", "Name", trainerId);
+        ViewBag.Categories = new SelectList((await _categoryServices.GetCategoriesForDropDownListAsync()).Value, "Id", "CategoryName", categoryId);
     }
     #endregion
 }

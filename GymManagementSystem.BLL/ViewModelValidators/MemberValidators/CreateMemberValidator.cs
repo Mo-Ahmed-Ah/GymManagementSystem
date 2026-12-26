@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModelValidators.HealthRecordValidators;
 using GymManagementSystem.DAL.Repositories.Interfaces;
@@ -62,9 +62,12 @@ public class CreateMemberValidator : LocalizedAbstractValidator<CreateMemberView
             .NotNull().WithMessage(ValidationMessage("HealthRecordRequired"))
             .SetValidator(new HealthRecordValidator(localizerFactory));
 
-        RuleFor(m => m.PhotoFile)
-            .NotNull().WithMessage(ValidationMessage("PhotoRequired"))
-            .WithName(ValidationMessage("ProfilePhoto"));
+        When(m => m.PhotoFile is not null, () =>
+        {
+            RuleFor(m => m.PhotoFile!)
+                .Must(f => f!.Length > 0).WithMessage("The profile photo file is empty.")
+                .Must(f => f!.Length <= 5 * 1024 * 1024).WithMessage("The profile photo must be 5 MB or smaller.");
+        });
     }
 
     private async Task<bool> EmailIsUnique(string email, CancellationToken cancellationToken)

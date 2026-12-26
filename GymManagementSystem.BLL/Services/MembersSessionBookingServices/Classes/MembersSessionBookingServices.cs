@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.MembersSessionBookingServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.MemberSessionViewModel;
@@ -95,14 +95,16 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
             return Result.Ok();
         return Result.Fail("Internal Server Error");
     }
-    public async Task<Result<IEnumerable<MemberForDropDownListViewModel>>> GetMembersForBookingSession(int? sessionId)
+    public async Task<Result<IEnumerable<MemberForDropDownListViewModel>>> GetMembersForBookingSession(int? sessionId, string? restrictToUserId = null)
     {
-        if (sessionId == null)
-            return Result<IEnumerable<MemberForDropDownListViewModel>>.Fail("The Session Id Is Null", ResultKind.ValidationFailed);
+        if (sessionId == null || sessionId == 0)
+            return Result<IEnumerable<MemberForDropDownListViewModel>>.Fail("Choose a session first, then pick the member to book into it.", ResultKind.ValidationFailed);
         var bookedSessionMembers = await _unitOfWork.SessionMembersRepository.GetAllAsync(s => s.SessionId == sessionId);
         var bookedMemberIds = bookedSessionMembers.Select(s => s.MemberId).ToList();
 
         var availableMembers = await _unitOfWork.GetRepository<Member>().GetAllAsync(m => !bookedMemberIds.Contains(m.Id));
+        if (!string.IsNullOrWhiteSpace(restrictToUserId))
+            availableMembers = availableMembers.Where(m => string.Equals(m.ApplicationUserId, restrictToUserId, StringComparison.Ordinal));
         return Result<IEnumerable<MemberForDropDownListViewModel>>.Ok(_mapper.Map<IEnumerable<MemberForDropDownListViewModel>>(availableMembers));
     }
 }

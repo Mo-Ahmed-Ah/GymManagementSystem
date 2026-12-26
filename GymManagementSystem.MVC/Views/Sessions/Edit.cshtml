@@ -1,4 +1,4 @@
-﻿@model UpdateSessionViewModel
+@model UpdateSessionViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Edit Session"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -32,6 +32,24 @@
                                     <option value="">@SharedLocalizer["Select Trainer"]</option>
                                 </select>
                                 <span asp-validation-for="TrainerId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="CategoryId" class="form-label fw-semibold">
+                                    @SharedLocalizer["Category"] <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                                    <option value="">@SharedLocalizer["Select Category"]</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Capacity" class="form-label fw-semibold">
+                                    @SharedLocalizer["Capacity"] <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Capacity" type="number" min="1" class="form-control" />
+                                <span asp-validation-for="Capacity" class="text-danger"></span>
                             </div>
 
                             <div class="col-12">

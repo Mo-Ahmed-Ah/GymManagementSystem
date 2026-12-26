@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
 using Microsoft.Extensions.Localization;
@@ -18,7 +18,7 @@ public class PlanToCreateValidator : LocalizedAbstractValidator<PlanToCreateView
         RuleFor(x => x.Description)
             .Cascade(CascadeMode.Stop)
             .NotEmpty().WithMessage(ValidationMessage("DescriptionRequired"))
-            .Length(10, 200).WithMessage(ValidationMessage("DescriptionLength10To200"));
+            .MaximumLength(200).WithMessage("Description must be 200 characters or fewer.");
 
         RuleFor(x => x.DurationDays)
             .InclusiveBetween(1, 365).WithMessage(ValidationMessage("DurationDaysRange"));

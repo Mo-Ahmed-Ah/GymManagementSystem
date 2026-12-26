@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Models.Enums;
+using GymManagementSystem.DAL.Models.Enums;
 using Microsoft.AspNetCore.Http;
 
 public class CreateMemberViewModel
@@ -12,7 +12,7 @@ public class CreateMemberViewModel
     public string City { get; set; } = default!;
     public string Street { get; set; } = default!;
     public HealthRecordViewModel HealthRecordViewModel { get; set; } = default!;
-    public IFormFile PhotoFile { get; set; } = default!;
+    public IFormFile? PhotoFile { get; set; }
     public string? Photo { get; set; }
 
 }
