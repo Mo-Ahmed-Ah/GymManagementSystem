@@ -91,6 +91,12 @@
     color: var(--app-muted);
 }
 
+/* Bootstrap floating labels use the label in place of the placeholder, so the
+   placeholder has to stay invisible even when the dark theme colours it. */
+[data-bs-theme="dark"] .form-floating > .form-control::placeholder {
+    color: transparent;
+}
+
 [data-bs-theme="dark"] .btn-outline,
 [data-bs-theme="dark"] .btn-outline-primary,
 [data-bs-theme="dark"] .btn-light {
