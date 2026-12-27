@@ -51,6 +51,8 @@ public class MembersController : Controller
             foreach (var error in validationResult.Errors)
             {
                 ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                if (error.ErrorCode == "DuplicateDeleted")
+                    ViewData["RestoreHint"] = true;
             }
             return View(model);
         }
@@ -170,6 +172,8 @@ public class MembersController : Controller
             foreach (var error in validationResult.Errors)
             {
                 ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
+                if (error.ErrorCode == "DuplicateDeleted")
+                    ViewData["RestoreHint"] = true;
             }
             return View(model);
         }

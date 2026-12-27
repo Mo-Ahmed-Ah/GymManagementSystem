@@ -1,6 +1,7 @@
 using AutoMapper;
 using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.DAL.Models;
+using GymManagementSystem.DAL.Models.Enums;
 
 namespace GymManagementSystem.BLL.MappingProfiles;
 
@@ -19,19 +20,34 @@ public class MemberMappingProfiles : Profile
 
 
         CreateMap<Member, MemberToUpdateViewModel>()
-            .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
-            .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
-            .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
+            .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address == null ? 0 : src.Address.BuildingNumber))
+            .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address == null ? "" : src.Address.City))
+            .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address == null ? "" : src.Address.Street))
+            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+            .ForMember(dest => dest.Height, opt => opt.MapFrom(src => src.HealthRecord == null ? 0 : src.HealthRecord.Height))
+            .ForMember(dest => dest.Weight, opt => opt.MapFrom(src => src.HealthRecord == null ? 0 : src.HealthRecord.Weight))
+            .ForMember(dest => dest.BloodType, opt => opt.MapFrom(src => src.HealthRecord == null ? null : src.HealthRecord.BloodType))
+            .ForMember(dest => dest.Note, opt => opt.MapFrom(src => src.HealthRecord == null ? null : src.HealthRecord.Note));
 
         CreateMap<MemberToUpdateViewModel, Member>()
-            .ForMember(dest => dest.Name, opt => opt.Ignore())
             .ForMember(dest => dest.Photo, opt => opt.Ignore())
-            .ForMember(dest => dest.Gender, opt => opt.Ignore())
+            .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => ParseGender(src.Gender)))
             .AfterMap((src, dest) =>
             {
+                if (dest.Address == null)
+                    dest.Address = new Address();
                 dest.Address.BuildingNumber = src.BuildingNumber;
                 dest.Address.City = src.City;
                 dest.Address.Street = src.Street;
+
+                if (dest.HealthRecord != null)
+                {
+                    dest.HealthRecord.Height = src.Height;
+                    dest.HealthRecord.Weight = src.Weight;
+                    if (!string.IsNullOrWhiteSpace(src.BloodType))
+                        dest.HealthRecord.BloodType = src.BloodType!;
+                    dest.HealthRecord.Note = src.Note;
+                }
             });
 
         CreateMap<CreateMemberViewModel, Member>()
@@ -47,4 +63,7 @@ public class MemberMappingProfiles : Profile
 
     }
 
+
+    private static Gender ParseGender(string? value)
+        => Enum.TryParse<Gender>(value, true, out var parsed) ? parsed : Gender.Male;
 }

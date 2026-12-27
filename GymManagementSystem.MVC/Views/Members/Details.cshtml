@@ -1,100 +1,135 @@
 @model MemberDetailsViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Member Details"].Value;
-}
+    var hasPhoto = !string.IsNullOrWhiteSpace(Model.Photo);
+    var avatarSrc = hasPhoto
+        ? Url.Action("GetPicture", "Members", new { id = Model.Id })
+        : Url.Content($"~/images/{(Model.Gender == "Female" ? "fm-profile.png" : "m-profile.png")}");
 
+    // Every date on this page is shown the same way, and follows the page language.
+    string ShowDate(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "-";
+        if (DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed))
+            return parsed.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+        return value!;
+    }
+}
 <div class="container">
     <main role="main" class="pb-3">
         <partial name="_NewLoginAlert" />
-        <div class="container mt-5">
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <div class="card card-details border-0 p-2 shadow">
-                        <div class="text-center mt-3">
-                            @if (string.IsNullOrWhiteSpace(Model.Photo))
-                            {
-                                <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="" class="rounded-circle"
-                                 style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
-                            }
-                            else
-                            {
-                                <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="" class="rounded-circle"
-                                 style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
-                            }
-                                
-                        </div>
-                        <div class="card-body text-center">
-                            <h2 class="mb-1 text-primary-color">@Model.Name</h2>
-                            <h4 class="mb-2 pb-1 border-bottom d-block">@(Model.PlanName ?? SharedLocalizer["No Plan"].Value) </h4>
-                            <div class="mt-4 text-start">
-                                <div class="row g-3">
-                                    <div class="col-12">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Email"]</small>
-                                            <strong>@Model.Email</strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Phone"]</small>
-                                            <strong>@Model.Phone</strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Gender"]</small>
-                                            <strong>@SharedLocalizer[Model.Gender]</strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Date of Birth"]</small>
-                                            <strong>@Model.DateOfBirth</strong>
-                                        </div>
-                                    </div>
+        <div class="container mt-4">
+            <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h3 class="text-primary-color mb-0">@SharedLocalizer["Member Details"]</h3>
+                    <p class="text-muted mb-0">@SharedLocalizer["Profile, plan and health data."]</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-controller="Members" asp-action="Index" class="btn btn-muted-cancel">
+                        <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Back to List"]
+                    </a>
+                    @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Member"))
+                    {
+                        <a asp-controller="Members" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-fill">
+                            <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit"]
+                        </a>
+                    }
+                </div>
+            </header>
 
-                                    <div class="col-6">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Membership Start Date"]</small>
-                                            <strong>@Model.MembershipStartDate</strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Membership End Date"]</small>
-                                            <strong>@Model.MembershipEndDate</strong>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="p-3 bg-light rounded">
-                                            <small class="text-muted d-block mb-1">@SharedLocalizer["Address"]</small>
-                                            <strong>@Model.Address</strong>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="d-flex justify-content-between gap-2 px-3 pb-3">
-                            <a asp-controller="Members" asp-action="Index"  class="btn btn-fill flex-fill">@SharedLocalizer["Back to List"]</a>
-                        </div>
-                        @if (!Model.HasLogin && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
-                        {
-                            <div class="px-3 pb-3">
-                                <div class="alert alert-secondary mb-2 py-2">
-                                    <i class="bi bi-info-circle me-1"></i>@SharedLocalizer["This member has no login yet, so they cannot sign in."]
-                                </div>
-                                <form asp-controller="Members" asp-action="CreateLogin" asp-route-id="@Model.Id" method="post">
-                                    <button type="submit" class="btn btn-fill w-100">
-                                        <i class="bi bi-person-plus me-1"></i>@SharedLocalizer["Create login for this member"]
-                                    </button>
-                                </form>
-                            </div>
-                        }
+            <div class="card border-0 shadow-sm overflow-hidden profile-card">
+                <div class="profile-card__hero">
+                    <img src="@avatarSrc" alt="@SharedLocalizer["Member photo"]" class="profile-card__avatar" />
+                    <div class="profile-card__identity">
+                        <h2 class="mb-1">@Model.Name</h2>
+                        <span class="profile-card__plan">
+                            <i class="bi bi-patch-check me-1"></i>@(Model.PlanName ?? SharedLocalizer["No Plan"].Value)
+                        </span>
                     </div>
                 </div>
-            </div>
-        </div>
 
+                <div class="card-body p-4">
+                    <h5 class="fw-bold text-primary-color mb-3">@SharedLocalizer["Contact"]</h5>
+                    <div class="profile-grid mb-4">
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Email"]</span>
+                            <span class="profile-grid__value" dir="ltr">@Model.Email</span>
+                        </div>
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Phone"]</span>
+                            <span class="profile-grid__value" dir="ltr">@(string.IsNullOrWhiteSpace(Model.Phone) ? "-" : Model.Phone)</span>
+                        </div>
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Address"]</span>
+                            <span class="profile-grid__value">@Model.Address</span>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-primary-color mb-3">@SharedLocalizer["Personal Information"]</h5>
+                    <div class="profile-grid mb-4">
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Gender"]</span>
+                            <span class="profile-grid__value">@SharedLocalizer[Model.Gender]</span>
+                        </div>
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Date of Birth"]</span>
+                            <span class="profile-grid__value">@ShowDate(Model.DateOfBirth)</span>
+                        </div>
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Login"]</span>
+                            <span class="profile-grid__value">
+                                @if (Model.HasLogin)
+                                {
+                                    <span class="badge bg-success">@SharedLocalizer["Active"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@SharedLocalizer["No login yet"]</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-primary-color mb-3">@SharedLocalizer["Membership"]</h5>
+                    <div class="profile-grid mb-4">
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Membership Start Date"]</span>
+                            <span class="profile-grid__value">@ShowDate(Model.MembershipStartDate)</span>
+                        </div>
+                        <div class="profile-grid__item">
+                            <span class="profile-grid__label">@SharedLocalizer["Membership End Date"]</span>
+                            <span class="profile-grid__value">@ShowDate(Model.MembershipEndDate)</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold text-primary-color mb-0">@SharedLocalizer["Health Data"]</h5>
+                        <a asp-controller="Members" asp-action="HealthRecordDetails" asp-route-id="@Model.Id" class="btn btn-sm btn-outline">
+                            <i class="bi bi-heart-pulse me-1"></i>@SharedLocalizer["Open the health record"]
+                        </a>
+                    </div>
+                    <p class="text-muted small mb-0">
+                        @SharedLocalizer["Height, weight, blood type and notes are edited on the member's edit screen."]
+                    </p>
+                </div>
+            </div>
+
+            @if (!Model.HasLogin && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
+            {
+                <div class="card border-0 shadow-sm mt-3">
+                    <div class="card-body">
+                        <div class="alert alert-secondary mb-2 py-2">
+                            <i class="bi bi-info-circle me-1"></i>@SharedLocalizer["This member has no login yet, so they cannot sign in."]
+                        </div>
+                        <form asp-controller="Members" asp-action="CreateLogin" asp-route-id="@Model.Id" method="post">
+                            <button type="submit" class="btn btn-fill w-100">
+                                <i class="bi bi-person-plus me-1"></i>@SharedLocalizer["Create login for this member"]
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
     </main>
 </div>

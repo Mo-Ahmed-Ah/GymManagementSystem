@@ -90,4 +90,14 @@
 	<data name="BookingNotAllowed" xml:space="preserve"><value>لا يمكن إتمام الحجز. تحقق من وجود العضو والحصة، وسريان عضوية العضو، وأن الحصة لم تبدأ وبها أماكن متاحة، وأن العضو لم يحجزها مسبقًا.</value></data>
 	<data name="MembershipStartDatePast" xml:space="preserve"><value>لا يمكن أن يكون تاريخ بدء العضوية في الماضي.</value></data>
 	<data name="MembershipNotAllowed" xml:space="preserve"><value>لا يمكن إنشاء العضوية. تحقق من وجود العضو والخطة ونشاط الخطة، ومن عدم وجود عضوية سارية للعضو.</value></data>
+	<data name="PlanNameArRequired" xml:space="preserve"><value>اسم الخطة بالعربية مطلوب.</value></data>
+	<data name="PlanNameArLength3To50" xml:space="preserve"><value>يجب أن يتراوح طول اسم الخطة بالعربية بين 3 و50 حرفًا.</value></data>
+	<data name="PlanDescriptionArRequired" xml:space="preserve"><value>الوصف بالعربية مطلوب.</value></data>
+	<data name="PlanDescriptionArMaxLength" xml:space="preserve"><value>يجب ألا يزيد الوصف بالعربية عن 200 حرف.</value></data>
+	<data name="EmailTakenByDeleted" xml:space="preserve"><value>هذا البريد الإلكتروني مسجل في سجل محذوف. استعد السجل من سلة المحذوفات بدل إضافة سجل جديد.</value></data>
+	<data name="PhoneTakenByDeleted" xml:space="preserve"><value>رقم الهاتف هذا مسجل في سجل محذوف. استعد السجل من سلة المحذوفات بدل إضافة سجل جديد.</value></data>
+	<data name="HeightRange" xml:space="preserve"><value>يجب أن يكون الطول بين 30 و300 سم.</value></data>
+	<data name="WeightRange" xml:space="preserve"><value>يجب أن يكون الوزن بين 20 و500 كجم.</value></data>
+	<data name="BloodTypeLength" xml:space="preserve"><value>يجب ألا تزيد فصيلة الدم عن 5 أحرف.</value></data>
+	<data name="NoteLength" xml:space="preserve"><value>يجب ألا تزيد الملاحظة عن 500 حرف.</value></data>
 </root>

@@ -21,7 +21,8 @@
         <h3 class="text-primary-color">@SharedLocalizer["Add New Trainer"]</h3>
     </header>
 
-    <form asp-controller="Trainers" method="post" asp-action="Create"> 
+    <form asp-controller="Trainers" method="post" asp-action="Create">
+            <partial name="_RestoreHint" /> 
 
         <!-- Trainer Info -->
         <div class="section-header mb-3">

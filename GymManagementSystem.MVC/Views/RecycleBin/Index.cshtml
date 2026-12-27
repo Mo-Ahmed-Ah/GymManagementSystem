@@ -58,7 +58,13 @@ else if (TempData["ErrorMessage"] != null)
                                         <td class="text-muted"><span class="cell-label">@SharedLocalizer["Details"]</span>@item.Subtitle</td>
                                         <td class="text-muted"><span class="cell-label">@SharedLocalizer["Deleted At"]</span>@(item.DeletedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
                                         <td class="text-end pe-4 cell-actions"><span class="cell-label">@SharedLocalizer["Action"]</span>
-                                            <form asp-action="Restore" method="post" class="d-inline">
+                                            <form asp-action="Restore" method="post" class="d-inline"
+                                                  data-confirm-title="@SharedLocalizer["Restore this record?"]"
+                                                  data-confirm-details="@item.Title|@item.Subtitle"
+                                                  data-confirm-body="@SharedLocalizer["The record and its data become active again, and it reappears in the lists."]"
+                                                  data-confirm-ok="@SharedLocalizer["Restore"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Cancel"]"
+                                                  data-confirm-danger="false">
                                                 <input type="hidden" name="type" value="@group.Type" />
                                                 <input type="hidden" name="id" value="@item.Id" />
                                                 <button type="submit" class="btn btn-fill btn-sm">

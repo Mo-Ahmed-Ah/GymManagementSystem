@@ -140,7 +140,7 @@ public class MemberServices : IMemberServices
         if (id == null || id == 0)
             return Result<MemberToUpdateViewModel>.Fail("Id Not Found")!;
 
-        var member = await _unitOfWork.GetRepository<Member>().GetByIdAsync(id.Value);
+        var member = await _unitOfWork.MemberRepository.GetMemberWithRelatedData(id.Value).FirstOrDefaultAsync();
 
         if (member == null)
             return Result<MemberToUpdateViewModel>.Fail("Member Not Found")!;
@@ -150,28 +150,80 @@ public class MemberServices : IMemberServices
 
     public async Task<Result> UpdateMemberAsync(MemberToUpdateViewModel model)
     {
+        if (model == null)
+            return Result.Fail("Model is null")!;
+
+        var member = await _unitOfWork.MemberRepository.GetMemberWithRelatedData(model.Id).FirstOrDefaultAsync();
+        if (member == null)
+            return Result.Fail("Member Not Found")!;
+
+        // The picture is validated here as well as in the browser, because the browser check can be skipped.
+        var photoError = ValidatePhoto(model.PhotoFile);
+        if (photoError is not null)
+            return Result.Validation(photoError);
+
+        string? uploadedPhoto = null;
+        var previousPhoto = member.Photo;
         try
         {
-            if (model == null)
-                return Result.Fail("Model is null")!;
-
-            var member = await _unitOfWork.GetRepository<Member>().GetByIdAsync(model.Id);
-
-            if (member == null)
-                return Result.Fail("Member Not Found")!;
+            if (model.PhotoFile is not null && model.PhotoFile.Length > 0)
+            {
+                uploadedPhoto = await _attachmentServices.UploadFile(
+                    model.PhotoFile.OpenReadStream(),
+                    model.PhotoFile.FileName,
+                    "MemberPhotos");
+            }
 
             var mappedmember = _mapper.Map(model, member);
+            if (!string.IsNullOrWhiteSpace(uploadedPhoto))
+                mappedmember.Photo = uploadedPhoto;
+            else if (model.RemovePhoto)
+                mappedmember.Photo = null;
+
             await _unitOfWork.GetRepository<Member>().UpdateAsync(mappedmember);
-            var result = await _unitOfWork.SaveChangesAsync() > 0;
-            if (result)
-                return Result.Ok();
-            else
+            var saved = await _unitOfWork.SaveChangesAsync() > 0;
+            if (!saved)
+            {
+                if (uploadedPhoto is not null)
+                    await _attachmentServices.DeleteAsync(uploadedPhoto, "MemberPhotos");
                 return Result.Fail("Member can not be updated");
+            }
+
+            if ((uploadedPhoto is not null || model.RemovePhoto) && !string.IsNullOrWhiteSpace(previousPhoto))
+                await _attachmentServices.DeleteAsync(previousPhoto, "MemberPhotos");
+
+            return Result.Ok();
+        }
+        catch (DbUpdateException)
+        {
+            if (uploadedPhoto is not null)
+                await _attachmentServices.DeleteAsync(uploadedPhoto, "MemberPhotos");
+            return Result.Validation("That email or phone number is already used by another record.");
         }
         catch
         {
+            if (uploadedPhoto is not null)
+                await _attachmentServices.DeleteAsync(uploadedPhoto, "MemberPhotos");
             return Result.Fail("Internal Server Error");
         }
+    }
+
+    /// <summary>
+    /// Checks the picture before it is stored: a friendly message instead of a crash.
+    /// </summary>
+    private static string? ValidatePhoto(Microsoft.AspNetCore.Http.IFormFile? file)
+    {
+        if (file is null || file.Length == 0)
+            return null;
+
+        if (file.Length > 5 * 1024 * 1024)
+            return "The picture is larger than 5 MB. Choose a smaller one.";
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (extension is not (".jpg" or ".jpeg" or ".png" or ".gif"))
+            return "Only JPG, PNG or GIF pictures can be used.";
+
+        return null;
     }
 
     public async Task<Result> DeleteMemberAsync(int? id)

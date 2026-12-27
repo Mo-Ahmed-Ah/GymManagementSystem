@@ -164,8 +164,144 @@
         start();
     }
 
+
+    /* ---------- confirmation modal: replaces window.confirm ---------- */
+    var modalResolve = null;
+
+    function buildModal(options) {
+        var backdrop = document.createElement('div');
+        backdrop.className = 'gms-modal-backdrop';
+
+        var dialog = document.createElement('div');
+        dialog.className = 'gms-modal' + (options.danger ? ' gms-modal--danger' : '');
+        dialog.setAttribute('role', 'dialog');
+        dialog.setAttribute('aria-modal', 'true');
+
+        var icon = document.createElement('div');
+        icon.className = 'gms-modal__icon';
+        var iconInner = document.createElement('i');
+        iconInner.className = options.danger ? 'bi bi-exclamation-triangle-fill' : 'bi bi-question-circle-fill';
+        icon.appendChild(iconInner);
+
+        var title = document.createElement('h3');
+        title.className = 'gms-modal__title';
+        title.textContent = options.title || '';
+
+        var body = document.createElement('p');
+        body.className = 'gms-modal__body';
+        body.textContent = options.body || '';
+
+        dialog.appendChild(icon);
+        dialog.appendChild(title);
+
+        if (options.details) {
+            var details = document.createElement('div');
+            details.className = 'gms-modal__details';
+            String(options.details).split('|').forEach(function (line) {
+                var row = document.createElement('div');
+                row.className = 'gms-modal__detail';
+                row.textContent = line;
+                details.appendChild(row);
+            });
+            dialog.appendChild(details);
+        }
+
+        dialog.appendChild(body);
+
+        var actions = document.createElement('div');
+        actions.className = 'gms-modal__actions';
+
+        var cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'btn gms-modal__cancel';
+        cancel.textContent = options.cancelLabel || 'Cancel';
+
+        var ok = document.createElement('button');
+        ok.type = 'button';
+        ok.className = 'btn gms-modal__ok' + (options.danger ? ' gms-modal__ok--danger' : '');
+        ok.textContent = options.okLabel || 'Confirm';
+
+        actions.appendChild(cancel);
+        actions.appendChild(ok);
+        dialog.appendChild(actions);
+        backdrop.appendChild(dialog);
+
+        return { backdrop: backdrop, cancel: cancel, ok: ok };
+    }
+
+    function askConfirm(options) {
+        return new Promise(function (resolve) {
+            var parts = buildModal(options);
+            var done = false;
+
+            function finish(result) {
+                if (done) return;
+                done = true;
+                document.removeEventListener('keydown', onKey);
+                parts.backdrop.classList.remove('is-open');
+                window.setTimeout(function () {
+                    if (parts.backdrop.parentNode) parts.backdrop.parentNode.removeChild(parts.backdrop);
+                }, 160);
+                resolve(result);
+            }
+
+            function onKey(event) {
+                if (event.key === 'Escape') finish(false);
+                if (event.key === 'Enter') finish(true);
+            }
+
+            parts.cancel.addEventListener('click', function () { finish(false); });
+            parts.ok.addEventListener('click', function () { finish(true); });
+            parts.backdrop.addEventListener('click', function (event) {
+                if (event.target === parts.backdrop) finish(false);
+            });
+            document.addEventListener('keydown', onKey);
+
+            document.body.appendChild(parts.backdrop);
+            window.requestAnimationFrame(function () { parts.backdrop.classList.add('is-open'); });
+            parts.ok.focus();
+        });
+    }
+
+    window.gmsConfirm = askConfirm;
+
+    function optionsFrom(element) {
+        return {
+            title: element.getAttribute('data-confirm-title') || '',
+            body: element.getAttribute('data-confirm-body') || '',
+            details: element.getAttribute('data-confirm-details') || '',
+            okLabel: element.getAttribute('data-confirm-ok') || '',
+            cancelLabel: element.getAttribute('data-confirm-cancel') || '',
+            danger: element.getAttribute('data-confirm-danger') !== 'false'
+        };
+    }
+
+    function initConfirm() {
+        document.addEventListener('submit', function (event) {
+            var form = event.target;
+            if (!form || !form.hasAttribute || !form.hasAttribute('data-confirm-title')) return;
+            if (form.getAttribute('data-confirmed') === '1') return;
+            event.preventDefault();
+            askConfirm(optionsFrom(form)).then(function (ok) {
+                if (!ok) return;
+                form.setAttribute('data-confirmed', '1');
+                form.submit();
+            });
+        }, true);
+
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest ? event.target.closest('a[data-confirm-title]') : null;
+            if (!link) return;
+            event.preventDefault();
+            askConfirm(optionsFrom(link)).then(function (ok) {
+                if (ok && link.href) window.location.href = link.href;
+            });
+        });
+    }
+
     function init() {
         initHeader();
+        initConfirm();
         Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), initCarousel);
     }
 

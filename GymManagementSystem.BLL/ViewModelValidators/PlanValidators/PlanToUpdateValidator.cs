@@ -23,6 +23,16 @@ public class PlanToUpdateValidator : LocalizedAbstractValidator<PlanToUpdateView
             .NotEmpty().WithMessage(ValidationMessage("DescriptionRequired"))
             .MaximumLength(200).WithMessage("Description must be 200 characters or fewer.");
 
+        RuleFor(x => x.NameAr)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage(ValidationMessage("PlanNameArRequired"))
+            .Length(3, 50).WithMessage(ValidationMessage("PlanNameArLength3To50"));
+
+        RuleFor(x => x.DescriptionAr)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage(ValidationMessage("PlanDescriptionArRequired"))
+            .MaximumLength(200).WithMessage(ValidationMessage("PlanDescriptionArMaxLength"));
+
         RuleFor(x => x.DurationDays)
             .InclusiveBetween(1, 365).WithMessage(ValidationMessage("DurationDaysRange"));
 

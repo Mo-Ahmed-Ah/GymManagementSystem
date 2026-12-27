@@ -93,4 +93,14 @@
 	<data name="BookingNotAllowed" xml:space="preserve"><value>Booking is not allowed: check that the member and session exist, the member has an active membership, the session is upcoming and has capacity, and the member has not already booked it.</value></data>
 	<data name="MembershipStartDatePast" xml:space="preserve"><value>Membership start date cannot be in the past.</value></data>
 	<data name="MembershipNotAllowed" xml:space="preserve"><value>Membership cannot be created: check that the member exists, the plan exists and is active, and the member has no active membership.</value></data>
+	<data name="PlanNameArRequired" xml:space="preserve"><value>Arabic plan name is required.</value></data>
+	<data name="PlanNameArLength3To50" xml:space="preserve"><value>Arabic plan name must be between 3 and 50 characters.</value></data>
+	<data name="PlanDescriptionArRequired" xml:space="preserve"><value>Arabic description is required.</value></data>
+	<data name="PlanDescriptionArMaxLength" xml:space="preserve"><value>Arabic description must be 200 characters or fewer.</value></data>
+	<data name="EmailTakenByDeleted" xml:space="preserve"><value>This email belongs to a deleted record. Restore that record from the Recycle Bin instead of adding a new one.</value></data>
+	<data name="PhoneTakenByDeleted" xml:space="preserve"><value>This phone number belongs to a deleted record. Restore that record from the Recycle Bin instead of adding a new one.</value></data>
+	<data name="HeightRange" xml:space="preserve"><value>Height must be between 30 and 300 cm.</value></data>
+	<data name="WeightRange" xml:space="preserve"><value>Weight must be between 20 and 500 kg.</value></data>
+	<data name="BloodTypeLength" xml:space="preserve"><value>Blood type must be 5 characters or fewer.</value></data>
+	<data name="NoteLength" xml:space="preserve"><value>Note must be 500 characters or fewer.</value></data>
 </root>

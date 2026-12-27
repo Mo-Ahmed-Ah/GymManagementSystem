@@ -113,8 +113,11 @@ public class TrainersServices : ITrainersServices
             if (trainer == null)
                 return Result.NotFound("We Can Not Found Any Trainer Like This Trainer");
 
+            trainer.Name = model.Name;
             trainer.Email = model.Email;
             trainer.Phone = model.Phone;
+            trainer.DateOfBirth = model.DateOfBirth;
+            trainer.Gender = model.Gender;
             trainer.Address.BuildingNumber = model.BuildingNumber;
             trainer.Address.Street = model.Street;
             trainer.Address.City = model.City;

@@ -1,95 +1,189 @@
-﻿@model MemberToUpdateViewModel
+@model MemberToUpdateViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Edit Member"].Value;
+    var hasPhoto = !string.IsNullOrWhiteSpace(Model.Photo);
+    var avatarSrc = hasPhoto
+        ? Url.Action("GetPicture", "Members", new { id = Model.Id })
+        : Url.Content($"~/images/{(Model.Gender == "Female" ? "fm-profile.png" : "m-profile.png")}");
+    var genders = new[] { "Male", "Female" };
 }
 <div class="container">
     <main role="main" class="pb-3">
+        <div class="container mt-4">
+            <header class="mb-4">
+                <h3 class="text-primary-color mb-0">@SharedLocalizer["Edit Member"]</h3>
+                <p class="text-muted mb-0">@SharedLocalizer["Correct the member's details and picture."]</p>
+            </header>
 
+            <partial name="_RestoreHint" />
 
-        <div class="container mt-5">
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <div class="card card-details border-0 p-2 shadow">
-                        <div class="card-body text-center">
-                            <div class="text-center mt-3">
-                                @if (string.IsNullOrWhiteSpace(Model.Photo))
-                                {
-                                    <img src="~/images/@(Model.Gender == "Male" ? "m-profile.png" : "fm-profile.png")" alt="" class="rounded-circle"
-                                         style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
-                                }
-                                else
-                                {
-                                    <img src="@Url.Action("GetPicture", "Members", new { id = Model.Id })" alt="" class="rounded-circle"
-                                         style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #fff; margin-top: -60px;" />
-                                }
-                            </div>
+            <form asp-controller="Members" asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Photo" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
                             <div class="card-body text-center">
-                                <h2 class="mb-1 text-primary-color">@Model.Name</h2>
-                                <form asp-controller="Members" asp-action="Edit" method="post"> 
-                                    <input hidden="hidden" asp-for="Id" value="@Model.Id" />
-                                    <div class="mt-4 text-start">
-                                        <div class="row g-3">
-                                            <div class="col-12">
-                                                <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Email"]</small>
-                                                    <input asp-for="Email" class="form-control" />
-                                                    <span asp-validation-for="Email" class="text-danger"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Phone"]</small>
-                                                    <input asp-for="Phone" class="form-control" />
-                                                    <span asp-validation-for="Phone" class="text-danger"></span>
-                                                </div>
-                                            </div>
+                                <label for="photoInput" class="avatar-picker" title="@SharedLocalizer["Change picture"]">
+                                    <img id="photoPreview" src="@avatarSrc" alt="@SharedLocalizer["Member photo"]" class="avatar-picker__img" />
+                                    <span class="avatar-picker__hint">
+                                        <i class="bi bi-camera"></i>
+                                    </span>
+                                </label>
+                                <p class="mt-3 mb-1 fw-bold">@Model.Name</p>
+                                <p class="text-muted small mb-3">@Model.Email</p>
 
-                                            <div class="col-6">
-                                                <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Building Number"]</small>
-                                                    <input asp-for="BuildingNumber" class="form-control" />
-                                                    <span asp-validation-for="BuildingNumber"
-                                                          class="text-danger"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["City"]</small>
-                                                    <input asp-for="City" class="form-control" />
-                                                    <span asp-validation-for="City" class="text-danger"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="p-3 bg-light rounded">
-                                                    <small class="text-muted d-block mb-1">@SharedLocalizer["Street"]</small>
-                                                    <input asp-for="Street" class="form-control" />
-                                                    <span asp-validation-for="Street" class="text-danger"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-                                    <div class="d-flex justify-content-between gap-2 mt-3 px-3 pb-3">
-                                        <a asp-controller="Members" asp-action="Index" class="btn btn-fill ">
-                                            @SharedLocalizer["Back to List"]
-                                        </a>
-                                        <button type="submit" class="btn btn-fill ">@SharedLocalizer["Done"]</button>
-                                    </div>
-                                </form>
+                                <input asp-for="PhotoFile" type="file" class="form-control form-control-sm" accept="image/png,image/jpeg,image/gif" id="photoInput" />
+                                <span asp-validation-for="PhotoFile" class="text-danger d-block small"></span>
+                                <small class="text-muted d-block mt-2">
+                                    @SharedLocalizer["JPG, PNG or GIF up to 5 MB. Leave it empty to keep the current picture."]
+                                </small>
+                                @if (hasPhoto)
+                                {
+                                    <button type="button" class="btn btn-sm btn-muted-cancel mt-3" id="removePhoto">
+                                        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Use the default avatar"]
+                                    </button>
+                                    <input type="hidden" name="RemovePhoto" id="removePhotoFlag" value="false" />
+                                }
                             </div>
                         </div>
+                    </div>
 
+                    <div class="col-12 col-lg-8">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-primary-color mb-3">@SharedLocalizer["Personal Information"]</h5>
+
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Name" class="form-label">@SharedLocalizer["Name"] <span class="text-danger">*</span></label>
+                                        <input asp-for="Name" class="form-control" />
+                                        <span asp-validation-for="Name" class="text-danger d-block"></span>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="DateOfBirth" class="form-label">@SharedLocalizer["Date of Birth"] <span class="text-danger">*</span></label>
+                                        <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                        <span asp-validation-for="DateOfBirth" class="text-danger d-block"></span>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Gender" class="form-label">@SharedLocalizer["Gender"] <span class="text-danger">*</span></label>
+                                        <select asp-for="Gender" class="form-select">
+                                            <option value="">@SharedLocalizer["-- Select Gender --"]</option>
+                                            @foreach (var gender in genders)
+                                            {
+                                                <option value="@gender">@SharedLocalizer[gender]</option>
+                                            }
+                                        </select>
+                                        <span asp-validation-for="Gender" class="text-danger d-block"></span>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Email" class="form-label">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
+                                        <input asp-for="Email" type="email" class="form-control" />
+                                        <span asp-validation-for="Email" class="text-danger d-block"></span>
+                                    </div>
+
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Phone" class="form-label">@SharedLocalizer["Phone"] <span class="text-danger">*</span></label>
+                                        <input asp-for="Phone" type="tel" class="form-control" />
+                                        <span asp-validation-for="Phone" class="text-danger d-block"></span>
+                                    </div>
+                                </div>
+
+                                <h5 class="fw-bold text-primary-color mt-4 mb-3">@SharedLocalizer["Address Information"]</h5>
+
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-4">
+                                        <label asp-for="BuildingNumber" class="form-label">@SharedLocalizer["Building Number"]</label>
+                                        <input asp-for="BuildingNumber" class="form-control" />
+                                        <span asp-validation-for="BuildingNumber" class="text-danger d-block"></span>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label asp-for="Street" class="form-label">@SharedLocalizer["Street"]</label>
+                                        <input asp-for="Street" class="form-control" />
+                                        <span asp-validation-for="Street" class="text-danger d-block"></span>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label asp-for="City" class="form-label">@SharedLocalizer["City"]</label>
+                                        <input asp-for="City" class="form-control" />
+                                        <span asp-validation-for="City" class="text-danger d-block"></span>
+                                    </div>
+                                </div>
+
+                                <h5 class="fw-bold text-primary-color mt-4 mb-3">@SharedLocalizer["Health Data"]</h5>
+
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Height" class="form-label">@SharedLocalizer["Height (cm)"]</label>
+                                        <input asp-for="Height" type="number" step="0.1" class="form-control" />
+                                        <span asp-validation-for="Height" class="text-danger d-block"></span>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="Weight" class="form-label">@SharedLocalizer["Weight (kg)"]</label>
+                                        <input asp-for="Weight" type="number" step="0.1" class="form-control" />
+                                        <span asp-validation-for="Weight" class="text-danger d-block"></span>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label asp-for="BloodType" class="form-label">@SharedLocalizer["Blood Type"]</label>
+                                        <input asp-for="BloodType" class="form-control" maxlength="5" />
+                                        <span asp-validation-for="BloodType" class="text-danger d-block"></span>
+                                    </div>
+                                    <div class="col-12">
+                                        <label asp-for="Note" class="form-label">@SharedLocalizer["Note"]</label>
+                                        <textarea asp-for="Note" class="form-control" rows="3" maxlength="500"></textarea>
+                                        <span asp-validation-for="Note" class="text-danger d-block"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+                <div class="d-flex justify-content-between gap-2 mt-4">
+                    <a asp-controller="Members" asp-action="Index" class="btn btn-muted-cancel flex-fill">
+                        <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Back to List"]
+                    </a>
+                    <button type="submit" class="btn btn-fill flex-fill">@SharedLocalizer["Save changes"]</button>
+                </div>
+            </form>
         </div>
-
-
-
     </main>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            var input = document.getElementById('photoInput');
+            var preview = document.getElementById('photoPreview');
+            var removeButton = document.getElementById('removePhoto');
+            var removeFlag = document.getElementById('removePhotoFlag');
+            var original = preview ? preview.getAttribute('src') : '';
+            var defaultAvatar = '@Url.Content($"~/images/{(Model.Gender == "Female" ? "fm-profile.png" : "m-profile.png")}")';
+
+            if (input && preview) {
+                input.addEventListener('change', function () {
+                    var file = input.files && input.files[0];
+                    if (!file) { preview.src = original; return; }
+                    if (!file.type.startsWith('image/')) { input.value = ''; return; }
+                    var reader = new FileReader();
+                    reader.onload = function (event) { preview.src = event.target.result; };
+                    reader.readAsDataURL(file);
+                    if (removeFlag) removeFlag.value = 'false';
+                });
+            }
+
+            if (removeButton && preview) {
+                removeButton.addEventListener('click', function () {
+                    preview.src = defaultAvatar;
+                    if (input) input.value = '';
+                    if (removeFlag) removeFlag.value = 'true';
+                });
+            }
+        })();
+    </script>
 }

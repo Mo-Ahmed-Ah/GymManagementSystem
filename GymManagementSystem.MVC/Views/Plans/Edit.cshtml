@@ -1,4 +1,4 @@
-﻿@model PlanToUpdateViewModel
+@model PlanToUpdateViewModel
 
 @{
     ViewData["Title"] = SharedLocalizer["Edit Plan"].Value;
@@ -10,28 +10,47 @@
         <p class="text-muted">@SharedLocalizer["Update plan details"]</p>
     </header>
     <div class="row justify-content-center">
-        <div class="col-md-8">
+        <div class="col-md-10 col-lg-9">
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4">
                     <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                         <div class="row g-3">
-                            <div class="col-12">
+                            @* names side by side: English then Arabic *@
+                            <div class="col-md-6">
                                 <label asp-for="Name" class="form-label fw-semibold">
                                     @SharedLocalizer["Plan Name"] <span class="text-danger">*</span>
                                 </label>
-                                <input asp-for="Name" class="form-control" readonly />
+                                <input asp-for="Name" class="form-control" maxlength="50" />
+                                <span asp-validation-for="Name" class="text-danger d-block"></span>
                             </div>
 
                             <div class="col-md-6">
-                                <label asp-for="NameAr" class="form-label fw-semibold">@SharedLocalizer["Plan Name (Arabic)"]</label>
+                                <label asp-for="NameAr" class="form-label fw-semibold">
+                                    @SharedLocalizer["Plan Name (Arabic)"] <span class="text-danger">*</span>
+                                </label>
                                 <input asp-for="NameAr" class="form-control" dir="rtl" maxlength="50" />
+                                <span asp-validation-for="NameAr" class="text-danger d-block"></span>
+                            </div>
+
+                            @* descriptions one under the other: Arabic then English *@
+                            <div class="col-12">
+                                <label asp-for="DescriptionAr" class="form-label fw-semibold">
+                                    @SharedLocalizer["Description (Arabic)"] <span class="text-danger">*</span>
+                                </label>
+                                <textarea asp-for="DescriptionAr" class="form-control" dir="rtl" rows="3"></textarea>
+                                <span asp-validation-for="DescriptionAr" class="text-danger d-block"></span>
                             </div>
 
                             <div class="col-12">
-                                <label asp-for="DescriptionAr" class="form-label fw-semibold">@SharedLocalizer["Description (Arabic)"]</label>
-                                <textarea asp-for="DescriptionAr" class="form-control" dir="rtl" rows="4"></textarea>
+                                <label asp-for="Description" class="form-label fw-semibold">
+                                    @SharedLocalizer["Description"] <span class="text-danger">*</span>
+                                </label>
+                                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Description" class="text-danger d-block"></span>
                             </div>
 
+                            @* days and price side by side *@
                             <div class="col-md-6">
                                 <label asp-for="DurationDays" class="form-label fw-semibold">
                                     @SharedLocalizer["Duration (Days)"] <span class="text-danger">*</span>
@@ -46,15 +65,7 @@
                                     @SharedLocalizer["Price (EGP)"] <span class="text-danger">*</span>
                                 </label>
                                 <input asp-for="Price" type="number" step="0.01" class="form-control" />
-                                <span asp-validation-for="Price" class="text-danger"></span>
-                            </div>
-
-                            <div class="col-12">
-                                <label asp-for="Description" class="form-label fw-semibold">
-                                    @SharedLocalizer["Description"] <span class="text-danger">*</span>
-                                </label>
-                                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-                                <span asp-validation-for="Description" class="text-danger"></span>
+                                <span asp-validation-for="Price" class="text-danger d-block"></span>
                             </div>
                         </div>
                         <div class="d-flex justify-content-between mt-4 pt-3 border-top">

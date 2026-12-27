@@ -1,0 +1,70 @@
+@model SessionViewModel
+@{
+    var headerClass = Model.Status == "Ongoing" ? "bg-success" : Model.Status == "Upcoming" ? "bg-primary" : "bg-secondary";
+}
+<div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0 session-card">
+        <div class="card-header text-white py-3 @headerClass">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-calendar-event me-2"></i>@SharedLocalizer[Model.CategoryName]
+                </h5>
+                <span class="badge bg-light text-dark">@SharedLocalizer[Model.Status]</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-3">@Model.Description</p>
+
+            <div class="session-info mb-3">
+                <div class="info-item mb-2">
+                    <i class="bi bi-person-circle text-primary-color me-2"></i>
+                    <strong>@SharedLocalizer["Trainer"]:</strong> @Model.TrainerName
+                    @if (Model.TrainerIsDeleted)
+                    {
+                        <span class="badge bg-secondary ms-1">@SharedLocalizer["Trainer deleted"]</span>
+                    }
+                </div>
+                <div class="info-item mb-2">
+                    <i class="bi bi-calendar3 text-primary-color me-2"></i>
+                    <strong>@SharedLocalizer["Date"]:</strong> @Model.DateDisplay
+                </div>
+                <div class="info-item mb-2">
+                    <i class="bi bi-clock text-primary-color me-2"></i>
+                    <strong>@SharedLocalizer["Time"]:</strong> @Model.TimeRangeDisplay
+                </div>
+                <div class="info-item mb-2">
+                    <i class="bi bi-hourglass-split text-primary-color me-2"></i>
+                    <strong>@SharedLocalizer["Duration"]:</strong> @Model.Duration
+                </div>
+                <div class="info-item">
+                    <i class="bi bi-people text-primary-color me-2"></i>
+                    <strong>@SharedLocalizer["Capacity"]:</strong> @Model.AvailableSlots/@Model.Capacity @SharedLocalizer["slots"]
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-white border-0">
+            <div class="d-grid gap-2">
+                <a asp-action="Details" asp-route-sessionId="@Model.Id" class="btn btn-outline btn-sm">
+                    <i class="bi bi-eye me-1"></i>@SharedLocalizer["View Details"]
+                </a>
+                @if (Model.TrainerIsDeleted)
+                {
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-lock me-1"></i>@SharedLocalizer["Read only: the trainer of this session is deleted."]
+                    </p>
+                }
+                else if (Model.Status == "Upcoming" && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
+                {
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-sessionId="@Model.Id" class="btn btn-outline btn-sm flex-fill">
+                            <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit"]
+                        </a>
+                        <a asp-action="Delete" asp-route-sessionId="@Model.Id" class="btn btn-outline text-danger btn-sm flex-fill">
+                            <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete"]
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

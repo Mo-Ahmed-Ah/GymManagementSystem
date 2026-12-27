@@ -21,14 +21,43 @@
                         <small class="text-muted d-block mb-1">@SharedLocalizer["Editing Profile For"]</small>
                         <h4 class="mb-0 text-black">@Model.Name</h4>
                     </div>
+                    <partial name="_RestoreHint" />
                     <form asp-action="Edit" method="post">
-                        <input hidden asp-for="Name" />
+                        <input type="hidden" asp-for="Id" />
                         <!-- Personal Information -->
                         <div class="section-header mb-3">
                             <h5 class="text-primary fw-bold">@SharedLocalizer["Personal Information"]</h5>
                             <hr class="mt-2">
                         </div>
                         <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label fw-semibold">
+                                    @SharedLocalizer["Name"] <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label fw-semibold">
+                                    @SharedLocalizer["Date of Birth"] <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label fw-semibold">
+                                    @SharedLocalizer["Gender"] <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">@SharedLocalizer["-- Select Gender --"]</option>
+                                    <option value="Male">@SharedLocalizer["Male"]</option>
+                                    <option value="Female">@SharedLocalizer["Female"]</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger d-block"></span>
+                            </div>
+
                             <div class="col-md-6">
                                 <label asp-for="Email" class="form-label fw-semibold">
                                     @SharedLocalizer["Email Address"] <span class="text-danger">*</span>

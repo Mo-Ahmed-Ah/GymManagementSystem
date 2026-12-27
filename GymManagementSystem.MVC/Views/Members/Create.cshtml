@@ -19,6 +19,7 @@
         </header>
         <form asp-controller="Members" asp-action="Create" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="All" id="formSummary" class="alert alert-danger" role="alert"></div>
+            <partial name="_RestoreHint" />
 
             <!-- Step navigation -->
             <ul class="nav nav-tabs mb-4" id="addMemberTabs" role="tablist">

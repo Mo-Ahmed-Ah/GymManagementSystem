@@ -341,4 +341,40 @@
   <data name="Previous" xml:space="preserve"><value>السابق</value></data>
   <data name="Next" xml:space="preserve"><value>التالي</value></data>
   <data name="Restore account" xml:space="preserve"><value>استعادة الحساب</value></data>
+  <data name="Delete this member?" xml:space="preserve"><value>حذف هذا العضو؟</value></data>
+  <data name="Delete this trainer?" xml:space="preserve"><value>حذف هذا المدرب؟</value></data>
+  <data name="Delete this session?" xml:space="preserve"><value>حذف هذه الحصة؟</value></data>
+  <data name="Delete this account?" xml:space="preserve"><value>حذف هذا الحساب؟</value></data>
+  <data name="Check the record before you delete it." xml:space="preserve"><value>راجع السجل قبل الحذف.</value></data>
+  <data name="Check the account before you delete it." xml:space="preserve"><value>راجع الحساب قبل الحذف.</value></data>
+  <data name="The member is hidden from every list and their login is disabled. You can restore them from the Recycle Bin." xml:space="preserve"><value>سيُخفى العضو من كل القوائم ويُعطَّل حسابه، ويمكنك استعادته من سلة المحذوفات.</value></data>
+  <data name="The trainer is hidden from every list and their login is disabled. You can restore them from the Recycle Bin." xml:space="preserve"><value>سيُخفى المدرب من كل القوائم ويُعطَّل حسابه، ويمكنك استعادته من سلة المحذوفات.</value></data>
+  <data name="The session and its bookings are hidden from every list. You can restore it from the Recycle Bin." xml:space="preserve"><value>ستُخفى الحصة وحجوزاتها من كل القوائم، ويمكنك استعادتها من سلة المحذوفات.</value></data>
+  <data name="Cancel this booking?" xml:space="preserve"><value>إلغاء هذا الحجز؟</value></data>
+  <data name="Booked at" xml:space="preserve"><value>وقت الحجز</value></data>
+  <data name="The member loses the seat and it becomes free for someone else." xml:space="preserve"><value>سيفقد العضو المقعد وسيصبح متاحًا لعضو آخر.</value></data>
+  <data name="Cancel booking" xml:space="preserve"><value>إلغاء الحجز</value></data>
+  <data name="Keep booking" xml:space="preserve"><value>الإبقاء على الحجز</value></data>
+  <data name="Restore this record?" xml:space="preserve"><value>استعادة هذا السجل؟</value></data>
+  <data name="The record and its data become active again, and it reappears in the lists." xml:space="preserve"><value>سيصبح السجل وبياناته نشطًا من جديد وسيظهر في القوائم.</value></data>
+  <data name="Ended" xml:space="preserve"><value>منتهية</value></data>
+  <data name="No sessions in this group." xml:space="preserve"><value>لا توجد حصص في هذا القسم.</value></data>
+  <data name="Correct the member's details and picture." xml:space="preserve"><value>صحّح بيانات العضو وصورته.</value></data>
+  <data name="JPG, PNG or GIF up to 5 MB. Leave it empty to keep the current picture." xml:space="preserve"><value>JPG أو PNG أو GIF بحجم أقصى 5 ميجابايت. اتركه فارغًا للإبقاء على الصورة الحالية.</value></data>
+  <data name="Use the default avatar" xml:space="preserve"><value>استخدام الصورة الافتراضية</value></data>
+  <data name="Save changes" xml:space="preserve"><value>حفظ التعديلات</value></data>
+  <data name="Member photo" xml:space="preserve"><value>صورة العضو</value></data>
+  <data name="Change picture" xml:space="preserve"><value>تغيير الصورة</value></data>
+  <data name="Height (cm)" xml:space="preserve"><value>الطول (سم)</value></data>
+  <data name="Weight (kg)" xml:space="preserve"><value>الوزن (كجم)</value></data>
+  <data name="Profile, plan and health data." xml:space="preserve"><value>الملف الشخصي والاشتراك والبيانات الصحية.</value></data>
+  <data name="Contact" xml:space="preserve"><value>بيانات التواصل</value></data>
+  <data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="No login yet" xml:space="preserve"><value>لا يوجد حساب دخول</value></data>
+  <data name="Membership" xml:space="preserve"><value>الاشتراك</value></data>
+  <data name="Open the health record" xml:space="preserve"><value>فتح السجل الصحي</value></data>
+  <data name="Height, weight, blood type and notes are edited on the member's edit screen." xml:space="preserve"><value>يتم تعديل الطول والوزن وفصيلة الدم والملاحظات من شاشة تعديل العضو.</value></data>
+  <data name="That email or phone belongs to a deleted record." xml:space="preserve"><value>هذا البريد أو الهاتف مسجل في سجل محذوف.</value></data>
+  <data name="Restore the old record from the Recycle Bin instead of adding a second one." xml:space="preserve"><value>استعد السجل القديم من سلة المحذوفات بدل إضافة سجل ثانٍ.</value></data>
+  <data name="Open the Recycle Bin" xml:space="preserve"><value>فتح سلة المحذوفات</value></data>
 </root>

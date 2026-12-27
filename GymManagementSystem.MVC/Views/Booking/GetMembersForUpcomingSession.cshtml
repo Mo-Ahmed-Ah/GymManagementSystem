@@ -63,11 +63,16 @@ else if (TempData["ErrorMessage"] != null)
                                 <div class="d-flex justify-content-center gap-1">
                                     @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
                                     {
-                                    <form method="post" asp-action="Cancel" class="m-0">
+                                    <form method="post" asp-action="Cancel" class="m-0"
+                                          data-confirm-title="@SharedLocalizer["Cancel this booking?"]"
+                                          data-confirm-details="@item.MemberName|@SharedLocalizer["Booked at"]: @item.BookingDate"
+                                          data-confirm-body="@SharedLocalizer["The member loses the seat and it becomes free for someone else."]"
+                                          data-confirm-ok="@SharedLocalizer["Cancel booking"]"
+                                          data-confirm-cancel="@SharedLocalizer["Keep booking"]"
+                                          data-confirm-danger="true">
                                         <input type="hidden" name="MemberId" value="@item.MemberId" readonly />
                                         <input type="hidden" name="SessionId" value="@item.SessionId" readonly />
-                                        <button type="submit" class="btn btn-sm btn-danger"
-                                                onclick="return confirm('@SharedLocalizer["Are you sure you want to cancel this booking?"]');">
+                                        <button type="submit" class="btn btn-sm btn-danger">
                                             <i class="fas fa-times"></i> @SharedLocalizer["Cancel"]
                                         </button>
                                     </form>
