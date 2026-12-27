@@ -48,15 +48,15 @@ else if (TempData["ErrorMessage"] != null)
                         <tr>
                             <td>@item.MemberName</td>
                             <td>
-                                <div class="d-flex justify-content-center gap-1">
+                                <div class="attendance-cell">
                                     @if (item.IsAttned)
                                     {
-                                        <span class="text-success fw-bold">
-                                            <i class="bi bi-check-circle me-1"></i> @SharedLocalizer["Attended"]
+                                        <span class="attendance-badge">
+                                            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>@SharedLocalizer["Attended"]
                                         </span>
                                         @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
                                         {
-                                            <form asp-action="UndoAttendance" method="post" class="d-inline"
+                                            <form asp-action="UndoAttendance" method="post" class="m-0"
                                                   data-confirm-title="@SharedLocalizer["Undo this attendance?"]"
                                                   data-confirm-details="@item.MemberName"
                                                   data-confirm-body="@SharedLocalizer["The member goes back to not attended, so you can mark them again if needed."]"
@@ -65,23 +65,31 @@ else if (TempData["ErrorMessage"] != null)
                                                   data-confirm-danger="false">
                                                 <input type="hidden" name="MemberId" value="@item.MemberId" />
                                                 <input type="hidden" name="SessionId" value="@item.SessionId" />
-                                                <button type="submit" class="btn btn-outline-secondary btn-sm">
-                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> @SharedLocalizer["Undo"]
+                                                <button type="submit" class="attendance-undo">
+                                                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>@SharedLocalizer["Undo"]
                                                 </button>
                                             </form>
                                         }
                                     }
                                     else if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Trainer"))
                                     {
-                                        <form asp-action="Attended" method="post" class="d-inline">
+                                        <span class="attendance-badge attendance-badge--absent">
+                                            <i class="bi bi-dash-circle" aria-hidden="true"></i>@SharedLocalizer["Not attended"]
+                                        </span>
+                                        <form asp-action="Attended" method="post" class="m-0">
                                             <input type="hidden" name="MemberId" value="@item.MemberId" />
                                             <input type="hidden" name="SessionId" value="@item.SessionId" />
-                                            <button type="submit" class="btn btn-outline-success btn-sm">
-                                                <i class="bi bi-check-circle me-1"></i> @SharedLocalizer["Mark as Attended"]
+                                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-check-circle me-1"></i>@SharedLocalizer["Mark as Attended"]
                                             </button>
                                         </form>
                                     }
-
+                                    else
+                                    {
+                                        <span class="attendance-badge attendance-badge--absent">
+                                            <i class="bi bi-dash-circle" aria-hidden="true"></i>@SharedLocalizer["Not attended"]
+                                        </span>
+                                    }
                                 </div>
                             </td>
                         </tr>

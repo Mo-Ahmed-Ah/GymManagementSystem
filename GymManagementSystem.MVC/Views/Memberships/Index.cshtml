@@ -12,8 +12,8 @@
                 <p class="mb-0 text-light opacity-75">@SharedLocalizer["Members with active plans"]</p>
             </div>
             <div class="col text-end">
-                <a asp-action="Create" class="btn btn-light">
-                    <i class="fas fa-plus"></i> @SharedLocalizer["New Membership"]
+                <a asp-action="Create" class="btn btn-fill rounded-pill px-4 py-2">
+                    <i class="bi bi-plus-lg me-1"></i>@SharedLocalizer["New Membership"]
                 </a>
             </div>
         </div>
@@ -61,7 +61,13 @@
                                 <td><span class="cell-label">@SharedLocalizer["End Date"]</span>@item.EndDate.ToString("MMM dd, yyyy")</td>
                                 <td class="cell-actions"><span class="cell-label">@SharedLocalizer["Actions"]</span>
                                     <div class="d-flex gap-1">
-                                        <form method="post" asp-action="Cancel" class="m-0">
+                                        <form method="post" asp-action="Cancel" class="m-0"
+                                              data-confirm-title="@SharedLocalizer["Cancel this membership?"]"
+                                              data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                              data-confirm-body="@SharedLocalizer["The membership ends now and moves to the Recycle Bin, where you can restore it."]"
+                                              data-confirm-ok="@SharedLocalizer["Cancel membership"]"
+                                              data-confirm-cancel="@SharedLocalizer["Keep membership"]"
+                                              data-confirm-danger="true">
                                             <input type="hidden" name="id" value="@item.Id" />
                                             <button type="submit" class="btn btn-sm btn-danger">
                                                 <i class="fas fa-times"></i> @SharedLocalizer["Cancel"]

@@ -33,7 +33,7 @@
                                 <p class="mt-3 mb-1 fw-bold">@Model.Name</p>
                                 <p class="text-muted small mb-3">@Model.Email</p>
 
-                                <input asp-for="PhotoFile" type="file" class="form-control form-control-sm" accept="image/png,image/jpeg,image/gif" id="photoInput" />
+                                <input asp-for="PhotoFile" type="file" class="avatar-file-input" accept="image/png,image/jpeg,image/gif" id="photoInput" tabindex="-1" aria-hidden="true" />
                                 <span asp-validation-for="PhotoFile" class="text-danger d-block small"></span>
                                 <small class="text-muted d-block mt-2">
                                     @SharedLocalizer["JPG, PNG or GIF up to 5 MB. Leave it empty to keep the current picture."]
@@ -135,7 +135,22 @@
                                     </div>
                                     <div class="col-12 col-md-6">
                                         <label asp-for="BloodType" class="form-label">@SharedLocalizer["Blood Type"]</label>
-                                        <input asp-for="BloodType" class="form-control" maxlength="5" />
+                                        @{
+                                            var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
+                                            var currentBloodType = Model.BloodType;
+                                            var isKnown = string.IsNullOrWhiteSpace(currentBloodType) || bloodTypes.Contains(currentBloodType);
+                                        }
+                                        <select asp-for="BloodType" class="form-select">
+                                            <option value="">@SharedLocalizer["Unknown"]</option>
+                                            @foreach (var bloodType in bloodTypes)
+                                            {
+                                                <option value="@bloodType">@bloodType</option>
+                                            }
+                                            @if (!isKnown)
+                                            {
+                                                <option value="@currentBloodType" selected>@currentBloodType</option>
+                                            }
+                                        </select>
                                         <span asp-validation-for="BloodType" class="text-danger d-block"></span>
                                     </div>
                                     <div class="col-12">

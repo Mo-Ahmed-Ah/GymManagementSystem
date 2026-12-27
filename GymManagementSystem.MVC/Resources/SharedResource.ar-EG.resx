@@ -388,4 +388,13 @@
   <data name="Progress tracking" xml:space="preserve"><value>متابعة التقدم</value></data>
   <data name="Weight, measurements and attendance are recorded, so you see the change month by month." xml:space="preserve"><value>يتم تسجيل الوزن والقياسات والحضور، لترى التغير شهرًا بشهر.</value></data>
   <data name="Restore it from the Recycle Bin" xml:space="preserve"><value>استعده من سلة المحذوفات</value></data>
+  <data name="Deactivate this plan?" xml:space="preserve"><value>إيقاف هذه الخطة؟</value></data>
+  <data name="Activate this plan?" xml:space="preserve"><value>تفعيل هذه الخطة؟</value></data>
+  <data name="The plan stops being offered, so it can no longer be chosen for a new membership. Memberships already running keep their end date." xml:space="preserve"><value>تتوقف الخطة عن العرض، فلا يمكن اختيارها لاشتراك جديد، أما الاشتراكات الجارية فتحتفظ بتاريخ انتهائها.</value></data>
+  <data name="The plan becomes available again and can be chosen for new memberships." xml:space="preserve"><value>تصبح الخطة متاحة من جديد ويمكن اختيارها للاشتراكات الجديدة.</value></data>
+  <data name="Cancel this membership?" xml:space="preserve"><value>إلغاء هذا الاشتراك؟</value></data>
+  <data name="The membership ends now and moves to the Recycle Bin, where you can restore it." xml:space="preserve"><value>ينتهي الاشتراك الآن وينتقل إلى سلة المحذوفات، ويمكنك استعادته من هناك.</value></data>
+  <data name="Cancel membership" xml:space="preserve"><value>إلغاء الاشتراك</value></data>
+  <data name="Keep membership" xml:space="preserve"><value>الإبقاء على الاشتراك</value></data>
+  <data name="Not attended" xml:space="preserve"><value>لم يحضر</value></data>
 </root>

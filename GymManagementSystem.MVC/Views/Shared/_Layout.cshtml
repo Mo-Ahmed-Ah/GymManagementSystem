@@ -162,11 +162,6 @@
         </main>
     </div>
 
-    <footer class="gms-site-footer border-top text-muted">
-        <div class="container">
-            &copy; @DateTime.UtcNow.Year - @SharedLocalizer["Gym Management System"] - <a asp-area="" asp-controller="Home" asp-action="Privacy">@SharedLocalizer["Privacy"]</a>
-        </div>
-    </footer>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

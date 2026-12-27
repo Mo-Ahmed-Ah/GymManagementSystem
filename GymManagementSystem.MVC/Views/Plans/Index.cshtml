@@ -82,7 +82,15 @@
                                             <a asp-controller="Plans" asp-action="Edit" asp-route-id="@plan.Id" class="btn btn-outline btn-sm flex-fill">
                                                 <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit"]
                                             </a>
-                                            <form asp-action="UpdateStatus" asp-route-id="@plan.Id" method="post" class="flex-fill">
+                                            <form asp-action="UpdateStatus" asp-route-id="@plan.Id" method="post" class="flex-fill"
+                                                  data-confirm-title="@(plan.IsActive ? SharedLocalizer["Deactivate this plan?"] : SharedLocalizer["Activate this plan?"])"
+                                                  data-confirm-details="@plan.Name"
+                                                  data-confirm-body="@(plan.IsActive
+                                                      ? SharedLocalizer["The plan stops being offered, so it can no longer be chosen for a new membership. Memberships already running keep their end date."]
+                                                      : SharedLocalizer["The plan becomes available again and can be chosen for new memberships."])"
+                                                  data-confirm-ok="@(plan.IsActive ? SharedLocalizer["Deactivate"] : SharedLocalizer["Activate"])"
+                                                  data-confirm-cancel="@SharedLocalizer["Cancel"]"
+                                                  data-confirm-danger="@(plan.IsActive ? "true" : "false")">
                                                 @* If Plan is Active put class text-danger if not text-success *@
                                                 <button type="submit" class="btn btn-outline btn-sm w-100">
                                                     @if (plan.IsActive)

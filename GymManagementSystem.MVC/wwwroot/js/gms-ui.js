@@ -59,6 +59,10 @@
             return getComputedStyle(viewport).direction === 'rtl';
         }
 
+        function isRtl() {
+            return getComputedStyle(viewport).direction === 'rtl';
+        }
+
         function nearestIndex() {
             var box = viewport.getBoundingClientRect();
             var best = 0;
@@ -82,9 +86,14 @@
             });
         }
 
+        // Scroll only the card row. scrollIntoView used to drag the whole page
+        // with it, which is what made the page jump while scrolling.
         function goTo(i, fromUser) {
             index = (i + slides.length) % slides.length;
-            slides[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            var box = viewport.getBoundingClientRect();
+            var rect = slides[index].getBoundingClientRect();
+            var delta = isRtl() ? (rect.right - box.right) : (rect.left - box.left);
+            viewport.scrollTo({ left: viewport.scrollLeft + delta, behavior: 'smooth' });
             paintDots();
             if (fromUser) restart();
         }
@@ -96,7 +105,7 @@
         function start() {
             stop();
             timer = window.setInterval(function () {
-                if (paused || document.hidden) return;
+                if (paused || document.hidden || !inView) return;
                 step(1, false);
             }, interval);
         }
@@ -108,6 +117,13 @@
 
         function restart() {
             start();
+        }
+
+        var inView = true;
+        if (window.IntersectionObserver) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) { inView = entry.isIntersecting; });
+            }, { threshold: 0.15 }).observe(root);
         }
 
         if (prev) prev.addEventListener('click', function () { step(-1, true); });
