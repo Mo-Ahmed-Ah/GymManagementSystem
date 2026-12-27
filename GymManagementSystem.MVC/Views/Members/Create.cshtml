@@ -18,6 +18,7 @@
             <h3 class="text-primary-color">@SharedLocalizer["Add Member"]</h3>
         </header>
         <form asp-controller="Members" asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" id="formSummary" class="alert alert-danger" role="alert"></div>
 
             <!-- Step navigation -->
             <ul class="nav nav-tabs mb-4" id="addMemberTabs" role="tablist">
@@ -168,17 +169,53 @@
         (function () {
             var form = document.querySelector('form');
             if (!form) return;
-            form.addEventListener('invalid', function (e) {
-                var pane = e.target.closest('.tab-pane');
-                if (!pane || pane.classList.contains('active')) return;
+
+            function activatePane(pane) {
                 var trigger = document.querySelector('[data-bs-target="#' + pane.id + '"]');
                 if (trigger && window.bootstrap) {
                     new bootstrap.Tab(trigger).show();
                 } else {
                     pane.classList.add('show', 'active');
                 }
+            }
+
+            // Tab that holds the first visible validation error, if any.
+            function showErrorTab() {
+                var panes = document.querySelectorAll('.tab-pane');
+                for (var i = 0; i < panes.length; i++) {
+                    var pane = panes[i];
+                    if (pane.classList.contains('active')) continue;
+                    if (pane.querySelector('.field-validation-error, .input-validation-error')) {
+                        activatePane(pane);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Native constraint validation (input required/min/max attributes).
+            form.addEventListener('invalid', function (e) {
+                var pane = e.target.closest('.tab-pane');
+                if (!pane || pane.classList.contains('active')) return;
+                activatePane(pane);
                 e.target.focus();
             }, true);
+
+            // jQuery unobtrusive validation and server-rendered errors.
+            form.addEventListener('submit', function () {
+                setTimeout(showErrorTab, 60);
+            }, true);
+
+            // Errors rendered by the server on postback.
+            document.addEventListener('DOMContentLoaded', showErrorTab);
+            showErrorTab();
+
+            // Hide the summary when there is nothing in it.
+            var summary = document.getElementById('formSummary');
+            if (summary) {
+                var list = summary.querySelector('ul');
+                if (!list || !list.children.length) summary.style.display = 'none';
+            }
         })();
 
         // Preview photo before upload

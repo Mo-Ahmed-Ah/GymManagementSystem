@@ -1,0 +1,400 @@
+/* Theme: dark mode + responsive layout.
+   Loaded after style.css so it can override both our rules and Bootstrap defaults. */
+
+:root {
+    color-scheme: light;
+    --app-surface: #ffffff;
+    --app-surface-2: #f6f7fb;
+    --app-text: #1f2233;
+    --app-muted: #6b7280;
+    --app-border: #e6e8f0;
+    --app-shadow: 0 .5rem 1.5rem rgba(16, 20, 60, .08);
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --app-surface: #151a2b;
+    --app-surface-2: #101423;
+    --app-text: #e9ecf5;
+    --app-muted: #a2a9bd;
+    --app-border: #29304a;
+    --app-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .45);
+    --primary-color: #5b62ff;
+    --black-alternative: #e9ecf5;
+}
+
+/* ---------- dark mode surfaces ---------- */
+
+[data-bs-theme="dark"] body {
+    background-color: var(--app-surface-2);
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .bg-white,
+[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .card-details,
+[data-bs-theme="dark"] .modal-content,
+[data-bs-theme="dark"] .dropdown-menu,
+[data-bs-theme="dark"] .list-group-item {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border) !important;
+}
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .card-details {
+    box-shadow: var(--app-shadow);
+}
+
+[data-bs-theme="dark"] .text-dark,
+[data-bs-theme="dark"] .text-black-alternative,
+[data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2, [data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4, [data-bs-theme="dark"] h5, [data-bs-theme="dark"] h6 {
+    color: var(--app-text) !important;
+}
+
+[data-bs-theme="dark"] .text-muted,
+[data-bs-theme="dark"] small.text-muted,
+[data-bs-theme="dark"] .form-text {
+    color: var(--app-muted) !important;
+}
+
+[data-bs-theme="dark"] .table {
+    --bs-table-color: var(--app-text);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--app-border);
+    --bs-table-striped-color: var(--app-text);
+    --bs-table-striped-bg: rgba(255, 255, 255, .03);
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .table thead th {
+    color: var(--app-muted);
+    border-bottom-color: var(--app-border);
+}
+
+[data-bs-theme="dark"] .table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: rgba(255, 255, 255, .05);
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] .input-group-text {
+    background-color: var(--app-surface-2);
+    color: var(--app-text);
+    border-color: var(--app-border);
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: var(--app-muted);
+}
+
+[data-bs-theme="dark"] .btn-outline,
+[data-bs-theme="dark"] .btn-outline-primary,
+[data-bs-theme="dark"] .btn-light {
+    color: var(--app-text);
+    border-color: var(--app-border);
+    background-color: transparent;
+}
+
+[data-bs-theme="dark"] .btn-outline:hover,
+[data-bs-theme="dark"] .btn-outline-primary:hover {
+    background-color: rgba(255, 255, 255, .08);
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .alert-warning {
+    background-color: #3a3320;
+    border-color: #6b5a26;
+    color: #f4e7c3;
+}
+
+[data-bs-theme="dark"] .alert-success {
+    background-color: #16301f;
+    border-color: #2a5c3a;
+    color: #cdebd7;
+}
+
+[data-bs-theme="dark"] .alert-danger {
+    background-color: #351a1d;
+    border-color: #6b2b31;
+    color: #f3cdd1;
+}
+
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .bg-body-tertiary {
+    background-color: var(--app-surface-2) !important;
+    color: var(--app-text) !important;
+}
+
+[data-bs-theme="dark"] footer,
+[data-bs-theme="dark"] .footer {
+    background-color: var(--app-surface) !important;
+    color: var(--app-muted) !important;
+    border-top-color: var(--app-border) !important;
+}
+
+[data-bs-theme="dark"] .dropdown-header,
+[data-bs-theme="dark"] .dropdown-item {
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, .07);
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+    color: var(--app-muted);
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+    border-color: var(--app-border) var(--app-border) var(--app-surface);
+}
+
+[data-bs-theme="dark"] img {
+    color-scheme: dark;
+}
+
+/* ---------- theme toggle ---------- */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+    color: var(--primary-color);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--main-duration, .3s) ease, color var(--main-duration, .3s) ease;
+}
+
+.theme-toggle:hover {
+    background: var(--app-surface-2);
+}
+
+[data-bs-theme="dark"] .theme-toggle {
+    color: #ffd166;
+}
+
+/* ---------- responsive ---------- */
+
+/* nav: let items wrap and stay reachable before Bootstrap collapses them */
+@media (max-width: 1199.98px) {
+    .navbar-nav {
+        flex-wrap: wrap;
+        row-gap: .25rem;
+    }
+
+    .navbar .nav-link {
+        font-size: 1rem !important;
+        padding: .35rem .6rem !important;
+        margin: 0 .1rem !important;
+    }
+}
+
+/* tables scroll instead of overflowing the page */
+@media (max-width: 991.98px) {
+    .table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table > thead,
+    .table > tbody {
+        min-width: 640px;
+    }
+
+    .container > h2,
+    .container > h3,
+    .container .page-title {
+        font-size: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    /* forms: stack the two-column rows */
+    .row.g-3 > [class*="col-md-"],
+    .row.g-3 > [class*="col-lg-"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .container,
+    .container-fluid {
+        padding-left: .85rem;
+        padding-right: .85rem;
+    }
+
+    h1, .h1 { font-size: 1.6rem; }
+    h2, .h2 { font-size: 1.35rem; }
+    h3, .h3 { font-size: 1.15rem; }
+
+    .btn {
+        padding: .5rem .85rem;
+    }
+
+    .btn-fill,
+    .btn-outline {
+        width: 100%;
+        margin-bottom: .5rem;
+    }
+
+    .d-flex.justify-content-between > .btn {
+        width: auto;
+    }
+
+    .table > thead,
+    .table > tbody {
+        min-width: 560px;
+    }
+
+    /* detail cards become full width */
+    .card-details {
+        max-width: 100% !important;
+    }
+
+    .mt-5 { margin-top: 1.5rem !important; }
+    .mt-6 { margin-top: 2rem !important; }
+    .mb-6 { margin-bottom: 2rem !important; }
+}
+
+@media (max-width: 575.98px) {
+    .table > thead,
+    .table > tbody {
+        min-width: 480px;
+    }
+
+    .card-body.p-4 {
+        padding: 1rem !important;
+    }
+
+    .stat-item,
+    .stats-container .stat-item {
+        flex: 0 0 48%;
+    }
+}
+
+/* ---------- login page ---------- */
+
+@media (max-width: 991.98px) {
+    .login-container {
+        flex-direction: column !important;
+        min-height: auto !important;
+    }
+
+    .login-form-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 1.5rem !important;
+    }
+
+    .gym-info-section {
+        width: 100% !important;
+        padding: 1.5rem !important;
+        min-height: auto !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .login-form-section {
+        padding: 1rem !important;
+    }
+
+    .login-title {
+        font-size: 1.4rem !important;
+    }
+
+    .gym-title {
+        font-size: 1.4rem !important;
+    }
+
+    .stats-container {
+        flex-wrap: wrap;
+        gap: .75rem;
+    }
+}
+
+[data-bs-theme="dark"] .login-container {
+    background-color: var(--app-surface-2);
+}
+
+[data-bs-theme="dark"] .login-form-section {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+}
+
+[data-bs-theme="dark"] .login-form-section .form-control {
+    background-color: var(--app-surface-2);
+    color: var(--app-text);
+    border-color: var(--app-border);
+}
+
+[data-bs-theme="dark"] .login-form-section .login-subtitle,
+[data-bs-theme="dark"] .login-form-section .brand-subtitle {
+    color: var(--app-muted);
+}
+
+/* keep the language switch and theme toggle aligned together */
+.language-switch,
+.nav-item .language-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* ---------- images and hero ---------- */
+
+img {
+    max-width: 100%;
+}
+
+.character img {
+    max-height: 520px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 991.98px) {
+    .character img { max-height: 380px; }
+}
+
+@media (max-width: 767.98px) {
+    .character img { max-height: 300px; }
+    .bar { font-size: 22px !important; letter-spacing: 0 !important; }
+    .bar p { font-size: 1rem; }
+}
+
+@media (max-width: 575.98px) {
+    .character img { max-height: 240px; }
+}
+
+/* ---------- navigation: never clip the account menu ---------- */
+
+.navbar .navbar-nav { flex-wrap: wrap; }
+.navbar .nav-link { font-size: 1rem !important; }
+.navbar .navbar-collapse { min-width: 0; }
+
+@media (min-width: 992px) {
+    .navbar .container { flex-wrap: nowrap; }
+    .navbar .nav-link {
+        padding-left: .45rem !important;
+        padding-right: .45rem !important;
+        margin-left: .1rem !important;
+        margin-right: .1rem !important;
+    }
+    .navbar-brand img { max-height: 46px; width: auto; }
+}

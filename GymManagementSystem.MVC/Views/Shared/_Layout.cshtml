@@ -25,6 +25,9 @@
     <!-- ^ Our main css file -->
     <link rel="stylesheet" href="~/css/style.css" />
     <link rel="stylesheet" href="~/css/language-picker.css" />
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}})();</script>
+    <script src="~/js/theme.js" defer></script>
     <title>@SharedLocalizer["Power Fitness"] | @ViewData["Title"]</title>
 </head>
 
@@ -86,8 +89,11 @@
                                     </a>
                                 </li>
                             }
-                            <li class="nav-item d-flex align-items-center px-3 py-2">
+                            <li class="nav-item d-flex align-items-center px-2 py-2">
                                 <partial name="_LanguageSelector" />
+                            </li>
+                            <li class="nav-item d-flex align-items-center px-2 py-2">
+                                <partial name="_ThemeToggle" />
                             </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle px-3 py-2 mx-2 fw-bolder fs-5 text-black-alternative d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
