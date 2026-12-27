@@ -188,13 +188,20 @@
                         </header>
 
                         <ul class="featutes list-unstyled mt-6">
-                            @for (var benefit = 0; benefit < 3; benefit++)
+                            @{ var benefits = new[]
+                                {
+                                    new { Title = "Personalized plans", Text = "Your programme is built around your goal, your level and the days you can actually train." },
+                                    new { Title = "Certified coaches", Text = "Every coach on the floor is certified, and they check your form before they add weight." },
+                                    new { Title = "Progress tracking", Text = "Weight, measurements and attendance are recorded, so you see the change month by month." }
+                                };
+                            }
+                            @for (var benefit = 0; benefit < benefits.Length; benefit++)
                             {
                                 <li class="feature d-flex gap-4 align-items-center mb-4">
                                     <div class="count">@((benefit + 1).ToString("D2"))</div>
                                     <div class="text">
-                                        <h3 class="text-capitalize fw-bold">@SharedLocalizer["Personalized fitness plans"]</h3>
-                                        <p class="fs-18">@SharedLocalizer["We tailor every workout to your goals and fitness level so you can make the most progress."]</p>
+                                        <h3 class="text-capitalize fw-bold">@SharedLocalizer[benefits[benefit].Title]</h3>
+                                        <p class="fs-18">@SharedLocalizer[benefits[benefit].Text]</p>
                                     </div>
                                 </li>
                             }

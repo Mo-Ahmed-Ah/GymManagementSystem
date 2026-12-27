@@ -1615,3 +1615,14 @@ footer .footer-content img {
         text-align: center;
     }
 }
+
+/* inline link shown when a duplicate email belongs to a deleted record */
+.restore-hint__link {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-size: .85rem;
+}
+
+.restore-hint__link:hover {
+    text-decoration: none;
+}

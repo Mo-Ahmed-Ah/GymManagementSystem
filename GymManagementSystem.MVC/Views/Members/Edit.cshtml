@@ -15,8 +15,6 @@
                 <p class="text-muted mb-0">@SharedLocalizer["Correct the member's details and picture."]</p>
             </header>
 
-            <partial name="_RestoreHint" />
-
             <form asp-controller="Members" asp-action="Edit" method="post" enctype="multipart/form-data">
                 <input type="hidden" asp-for="Id" />
                 <input type="hidden" asp-for="Photo" />
@@ -85,6 +83,14 @@
                                         <label asp-for="Email" class="form-label">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
                                         <input asp-for="Email" type="email" class="form-control" />
                                         <span asp-validation-for="Email" class="text-danger d-block"></span>
+                                        @if (ViewData["RestoreHint"] is true)
+                                        {
+                                            <small class="d-block mt-1 restore-hint">
+    <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+    </a>
+</small>
+                                        }
                                     </div>
 
                                     <div class="col-12 col-md-6">

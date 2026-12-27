@@ -18,8 +18,7 @@
             <h3 class="text-primary-color">@SharedLocalizer["Add Member"]</h3>
         </header>
         <form asp-controller="Members" asp-action="Create" method="post" enctype="multipart/form-data">
-            <div asp-validation-summary="All" id="formSummary" class="alert alert-danger" role="alert"></div>
-            <partial name="_RestoreHint" />
+            <div asp-validation-summary="ModelOnly" id="formSummary" class="alert alert-danger" role="alert"></div>
 
             <!-- Step navigation -->
             <ul class="nav nav-tabs mb-4" id="addMemberTabs" role="tablist">
@@ -63,7 +62,15 @@
                         <div class="col-12 col-md-6">
                             <label asp-for="Email" class="form-label">@SharedLocalizer["Email"]</label>
                             <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
+                            <span asp-validation-for="Email" class="text-danger d-block"></span>
+                            @if (ViewData["RestoreHint"] is true)
+                            {
+                                <small class="d-block mt-1 restore-hint">
+    <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+    </a>
+</small>
+                            }
                         </div>
                         <div class="col-12 col-md-6">
                             <label asp-for="Phone" class="form-label">@SharedLocalizer["Phone"]</label>

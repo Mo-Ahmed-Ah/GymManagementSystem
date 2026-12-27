@@ -22,7 +22,6 @@
     </header>
 
     <form asp-controller="Trainers" method="post" asp-action="Create">
-            <partial name="_RestoreHint" /> 
 
         <!-- Trainer Info -->
         <div class="section-header mb-3">
@@ -39,7 +38,15 @@
             <div class="col-12 col-md-6">
                 <label asp-for="Email" class="form-label">@SharedLocalizer["Email"]</label>
                 <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+                <span asp-validation-for="Email" class="text-danger d-block"></span>
+                @if (ViewData["RestoreHint"] is true)
+                {
+                    <small class="d-block mt-1 restore-hint">
+    <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+    </a>
+</small>
+                }
             </div>
 
             <div class="col-12 col-md-6">

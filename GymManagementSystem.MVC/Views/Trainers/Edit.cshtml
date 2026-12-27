@@ -21,7 +21,6 @@
                         <small class="text-muted d-block mb-1">@SharedLocalizer["Editing Profile For"]</small>
                         <h4 class="mb-0 text-black">@Model.Name</h4>
                     </div>
-                    <partial name="_RestoreHint" />
                     <form asp-action="Edit" method="post">
                         <input type="hidden" asp-for="Id" />
                         <!-- Personal Information -->
@@ -63,7 +62,15 @@
                                     @SharedLocalizer["Email Address"] <span class="text-danger">*</span>
                                 </label>
                                 <input asp-for="Email" type="email" class="form-control" />
-                                <span asp-validation-for="Email" class="text-danger"></span>
+                                <span asp-validation-for="Email" class="text-danger d-block"></span>
+                                @if (ViewData["RestoreHint"] is true)
+                                {
+                                    <small class="d-block mt-1 restore-hint">
+    <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+    </a>
+</small>
+                                }
                             </div>
 
                             <div class="col-md-6">

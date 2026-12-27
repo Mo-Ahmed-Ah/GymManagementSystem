@@ -381,4 +381,11 @@
   <data name="Undo attendance" xml:space="preserve"><value>التراجع عن تسجيل الحضور</value></data>
   <data name="Undo" xml:space="preserve"><value>تراجع</value></data>
   <data name="The member goes back to not attended, so you can mark them again if needed." xml:space="preserve"><value>سيعود العضو إلى حالة عدم الحضور، ويمكنك تسجيله مرة أخرى إذا لزم الأمر.</value></data>
+  <data name="Personalized plans" xml:space="preserve"><value>خطط مخصصة</value></data>
+  <data name="Your programme is built around your goal, your level and the days you can actually train." xml:space="preserve"><value>برنامجك مبني على هدفك ومستواك والأيام التي تستطيع التدرب فيها فعلًا.</value></data>
+  <data name="Certified coaches" xml:space="preserve"><value>مدربون معتمدون</value></data>
+  <data name="Every coach on the floor is certified, and they check your form before they add weight." xml:space="preserve"><value>كل مدرب في الصالة معتمد، ويراجع أداءك قبل أن يزيد الأوزان.</value></data>
+  <data name="Progress tracking" xml:space="preserve"><value>متابعة التقدم</value></data>
+  <data name="Weight, measurements and attendance are recorded, so you see the change month by month." xml:space="preserve"><value>يتم تسجيل الوزن والقياسات والحضور، لترى التغير شهرًا بشهر.</value></data>
+  <data name="Restore it from the Recycle Bin" xml:space="preserve"><value>استعده من سلة المحذوفات</value></data>
 </root>
