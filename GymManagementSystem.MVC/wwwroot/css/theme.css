@@ -497,9 +497,9 @@ table.table .cell-label {
     display: none;
 }
 
-/* ---------- tables become stacked cards on a phone ---------- */
+/* ---------- tables become stacked cards below tablet width ---------- */
 
-@media (max-width: 575.98px) {
+@media (max-width: 767.98px) {
     .table-responsive {
         overflow-x: visible !important;
     }
@@ -1730,5 +1730,35 @@ footer .footer-content img {
     .danger-card__entity-sub,
     .gms-modal__detail {
         overflow-wrap: anywhere;
+    }
+}
+
+/* tap targets: links that sit inside cards and the footer get a comfortable height */
+@media (max-width: 767.98px) {
+    .gms-workout-card a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .gms-site-footer a,
+    .site-footer a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+/* the About figure should not swallow the screen on a tablet */
+@media (max-width: 991.98px) {
+    section.about .characters img {
+        max-height: 380px;
+        width: auto;
+        margin-inline: auto;
+        display: block;
+    }
+
+    section.about .characters .image.position-absolute {
+        display: none !important;
     }
 }
