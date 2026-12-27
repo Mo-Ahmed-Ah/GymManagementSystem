@@ -1685,3 +1685,50 @@ footer .footer-content img {
         min-height: 420px;
     }
 }
+
+/* ---------- phone: never let a row push the page sideways ---------- */
+
+@media (max-width: 575.98px) {
+    header.d-flex,
+    .d-flex.justify-content-between,
+    .d-flex.gap-2,
+    .d-flex.gap-3 {
+        flex-wrap: wrap;
+        row-gap: .6rem;
+    }
+
+    header .text-end,
+    header .col.text-end {
+        text-align: start !important;
+    }
+
+    .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn.flex-fill {
+        flex: 1 1 100%;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* long emails, names and titles wrap instead of pushing the layout */
+    .profile-card__identity h2,
+    .profile-card__plan,
+    .profile-grid__value,
+    .danger-card__entity-name,
+    .danger-card__entity-sub,
+    .gms-modal__detail {
+        overflow-wrap: anywhere;
+    }
+}
