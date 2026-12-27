@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.SessionViewModels;
@@ -144,5 +144,14 @@ public class SessionServices : ISessionsServices
         {
             return Result.Fail($"Internal Server Error Message : {ex.Message}");
         }
+    }
+
+    public async Task<int?> GetSessionTrainerIdAsync(int? sessionId)
+    {
+        if (sessionId is null or 0)
+            return null;
+
+        var session = await _unitOfWork.GetRepository<Session>().GetByIdAsync(sessionId.Value);
+        return session?.TrainerId;
     }
 }

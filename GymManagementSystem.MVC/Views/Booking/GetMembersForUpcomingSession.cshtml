@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MemberSessionViewModel>?
+@model IEnumerable<MemberSessionViewModel>?
 
 @{
     ViewData["Title"] = SharedLocalizer["Booking Details"].Value;
@@ -27,13 +27,16 @@ else if (TempData["ErrorMessage"] != null)
             <h2 class="mb-1 fw-semibold">@SharedLocalizer["Session Members"]</h2>
             <p class="mb-0 text-light opacity-75">@SharedLocalizer["Members who have already booked this session"]</p>
         </div>
-        <div class="text-end">
-            <a asp-action="Create"
-               asp-route-sessionId="@Context.Request.Query["sessionId"]"
-                   class="btn btn-light">
-                <i class="fas fa-plus me-1"></i> @SharedLocalizer["New Booking"]
-            </a>
-        </div>
+        @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+        {
+            <div class="text-end">
+                <a asp-action="Create"
+                   asp-route-sessionId="@Context.Request.Query["sessionId"]"
+                       class="btn btn-light">
+                    <i class="fas fa-plus me-1"></i> @SharedLocalizer["New Booking"]
+                </a>
+            </div>
+        }
     </div>
 </header>
 <div class="card shadow-sm">
@@ -58,6 +61,8 @@ else if (TempData["ErrorMessage"] != null)
                             <td>@item.BookingDate</td>
                             <td>
                                 <div class="d-flex justify-content-center gap-1">
+                                    @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+                                    {
                                     <form method="post" asp-action="Cancel" class="m-0">
                                         <input type="hidden" name="MemberId" value="@item.MemberId" readonly />
                                         <input type="hidden" name="SessionId" value="@item.SessionId" readonly />
@@ -66,6 +71,7 @@ else if (TempData["ErrorMessage"] != null)
                                             <i class="fas fa-times"></i> @SharedLocalizer["Cancel"]
                                         </button>
                                     </form>
+                                    }
                                 </div>
                             </td>
                         </tr>

@@ -1,9 +1,11 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Services.MembersSessionBookingServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
+using GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.BLL.ViewModels.SessionBookingViewModel;
+using GymManagementSystem.BLL.ViewModels.SessionViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Authorization;
@@ -18,33 +20,73 @@ public class BookingController : Controller
     private readonly IMembersSessionBookingServices _membersSessionBookingServices;
     private readonly ISessionsServices _sessionsServices;
     private readonly IMemberServices _memberServices;
+    private readonly ITrainersServices _trainersServices;
 
-    public BookingController(IMembersSessionBookingServices membersSessionBookingServices, ISessionsServices sessionsServices, IMemberServices memberServices, IValidator<CreateSessionBookingViewModel> createSessionBookingValidator)
+    public BookingController(
+        IMembersSessionBookingServices membersSessionBookingServices,
+        ISessionsServices sessionsServices,
+        IMemberServices memberServices,
+        ITrainersServices trainersServices,
+        IValidator<CreateSessionBookingViewModel> createSessionBookingValidator)
     {
         _membersSessionBookingServices = membersSessionBookingServices;
         _sessionsServices = sessionsServices;
         _memberServices = memberServices;
+        _trainersServices = trainersServices;
         _createSessionBookingValidator = createSessionBookingValidator;
     }
 
     public async Task<IActionResult> Index()
     {
         var result = await _sessionsServices.GetSessionsAsync();
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error ?? "Sessions could not be loaded.";
+            return View(Enumerable.Empty<SessionViewModel>());
+        }
+
+        var sessions = result.Value;
+
+        // A trainer only sees the sessions they run.
+        if (User.IsInRole("Trainer"))
+        {
+            var trainerId = await CurrentTrainerIdAsync();
+            if (trainerId is null)
+                return Forbid();
+
+            var mine = new List<SessionViewModel>();
+            foreach (var session in sessions)
+            {
+                if (await _sessionsServices.GetSessionTrainerIdAsync(session.Id) == trainerId)
+                    mine.Add(session);
+            }
+            sessions = mine;
+        }
+
+        return View(sessions);
+    }
+
+    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
+    public async Task<IActionResult> GetMembersForOngoingSessions(int? sessionId)
+    {
+        if (!await CanSeeSessionMembersAsync(sessionId))
+            return Forbid();
+
+        var result = await _membersSessionBookingServices.GetAllSessionBookingAsync(sessionId: sessionId);
+        if (!result.Success)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Index));
+        }
         return View(result.Value);
     }
 
-    public async Task<IActionResult> GetMembersForOngoingSessions(int? sessionId)
-    {
-        var result = await _membersSessionBookingServices.GetAllSessionBookingAsync(sessionId: sessionId);
-        if (!result.Success)
-        {
-            TempData["ErrorMessage"] = result.error;
-            return RedirectToAction(nameof(Index));
-        }
-        return View(result.Value);
-    }
+    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
     public async Task<IActionResult> GetMembersForUpcomingSession(int? sessionId)
     {
+        if (!await CanSeeSessionMembersAsync(sessionId))
+            return Forbid();
+
         var result = await _membersSessionBookingServices.GetAllSessionBookingAsync(sessionId: sessionId);
         if (!result.Success)
         {
@@ -53,6 +95,8 @@ public class BookingController : Controller
         }
         return View(result.Value);
     }
+
+    [Authorize(Roles = "SuperAdmin , Admin , Member")]
     public async Task<IActionResult> Create(int? sessionId)
     {
         if (sessionId is null || sessionId == 0)
@@ -71,6 +115,8 @@ public class BookingController : Controller
         LoadBookingFormLists(result.Value, sessionId);
         return View();
     }
+
+    [Authorize(Roles = "SuperAdmin , Admin , Member")]
     [HttpPost]
     public async Task<IActionResult> Create(CreateSessionBookingViewModel model)
     {
@@ -85,13 +131,14 @@ public class BookingController : Controller
             return View(model);
         }
 
-        var currentUserId = CurrentMemberUserId();
-        if (currentUserId is not null && !await _memberServices.IsMemberOwnedByUserAsync(model.MemberId, currentUserId))
+        // A member may only book themselves; staff may book anyone.
+        if (User.IsInRole("Member") && !await MemberIsCurrentUserAsync(model.MemberId))
         {
             TempData["ErrorMessage"] = "You can only book yourself into a session.";
             await ReloadBookingFormListsAsync(model.SessionId);
             return View(model);
         }
+
         var result = await _membersSessionBookingServices.CreateNewSessionBookingAsync(model);
         if (!result.Success)
         {
@@ -102,21 +149,35 @@ public class BookingController : Controller
         TempData["SuccessMassage"] = "Booking Created Successflly";
         return RedirectToAction(nameof(GetMembersForUpcomingSession), new { sessionId = model.SessionId });
     }
-    [Authorize(Roles = "SuperAdmin , Admin")]
+
+    [Authorize(Roles = "SuperAdmin , Admin , Member")]
     [HttpPost]
     public async Task<IActionResult> Cancel(int? memberId, int? sessionId)
     {
+        // A member may only cancel their own booking.
+        if (User.IsInRole("Member") && !await MemberIsCurrentUserAsync(memberId))
+            return Forbid();
+
         var result = await _membersSessionBookingServices.CancelSessionBooking(memberId, sessionId);
         if (!result.Success)
             TempData["ErrorMessage"] = result.error;
         else
             TempData["SuccessMassage"] = "Booking Canceled Successflly";
-        return RedirectToAction(nameof(GetMembersForUpcomingSession), new { id = sessionId });
+
+        if (User.IsInRole("Member"))
+            return RedirectToAction(nameof(Index));
+
+        return RedirectToAction(nameof(GetMembersForUpcomingSession), new { sessionId = sessionId });
     }
-    [Authorize(Roles = "SuperAdmin , Admin")]
+
+    [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
     [HttpPost]
     public async Task<IActionResult> Attended(int? memberId, int? sessionId)
     {
+        // A trainer may only mark attendance on their own sessions.
+        if (!await CanSeeSessionMembersAsync(sessionId))
+            return Forbid();
+
         var result = await _membersSessionBookingServices.MarkAttend(memberId, sessionId);
         if (!result.Success)
             TempData["ErrorMessage"] = result.error;
@@ -125,8 +186,38 @@ public class BookingController : Controller
         return RedirectToAction(nameof(GetMembersForOngoingSessions), new { sessionId = sessionId });
     }
 
+    private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
     private string? CurrentMemberUserId()
-        => User.IsInRole("Member") ? User.FindFirstValue(ClaimTypes.NameIdentifier) : null;
+        => User.IsInRole("Member") ? CurrentUserId : null;
+
+    private async Task<int?> CurrentTrainerIdAsync()
+        => User.IsInRole("Trainer") ? await _trainersServices.GetTrainerIdByUserIdAsync(CurrentUserId) : null;
+
+    private async Task<bool> MemberIsCurrentUserAsync(int? memberId)
+    {
+        if (memberId is null || CurrentUserId is null)
+            return false;
+        return await _memberServices.IsMemberOwnedByUserAsync(memberId.Value, CurrentUserId);
+    }
+
+    /// <summary>
+    /// Staff may see any session's member list; a trainer only their own session.
+    /// </summary>
+    private async Task<bool> CanSeeSessionMembersAsync(int? sessionId)
+    {
+        if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+            return true;
+
+        if (!User.IsInRole("Trainer"))
+            return false;
+
+        var trainerId = await CurrentTrainerIdAsync();
+        if (trainerId is null)
+            return false;
+
+        return await _sessionsServices.GetSessionTrainerIdAsync(sessionId) == trainerId;
+    }
 
     private void LoadBookingFormLists(IEnumerable<MemberForDropDownListViewModel> members, int? sessionId)
     {

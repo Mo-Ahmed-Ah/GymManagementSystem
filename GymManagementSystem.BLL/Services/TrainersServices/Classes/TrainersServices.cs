@@ -127,4 +127,14 @@ public class TrainersServices : ITrainersServices
             return Result.Fail("Internal Server Error");
         }
     }
+
+    public async Task<int?> GetTrainerIdByUserIdAsync(string? userId)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return null;
+
+        var trainer = await _unitOfWork.GetRepository<Trainer>()
+            .FristOrDefaultAsync(t => t.ApplicationUserId == userId);
+        return trainer?.Id;
+    }
 }

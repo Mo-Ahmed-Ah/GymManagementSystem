@@ -1,4 +1,4 @@
-﻿@model IEnumerable<SessionViewModel>
+@model IEnumerable<SessionViewModel>
 
 @{
     ViewData["Title"] = SharedLocalizer["Bookings"].Value;
@@ -57,9 +57,12 @@
                         </div>
                         <div class="card-footer bg-white border-0">
                             <div class="d-grid gap-2">
-                                <a asp-action="GetMembersForUpcomingSession" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
-                                    <i class="bi bi-eye me-1"></i> @SharedLocalizer["View Members"]
-                                </a>
+                                @if (!User.IsInRole("Member"))
+                                {
+                                    <a asp-action="GetMembersForUpcomingSession" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
+                                        <i class="bi bi-eye me-1"></i> @SharedLocalizer["View Members"]
+                                    </a>
+                                }
                             </div>
                         </div>
                     </div>
@@ -114,9 +117,12 @@
                         </div>
                         <div class="card-footer bg-white border-0">
                             <div class="d-grid gap-2">
-                                <a asp-action="GetMembersForOngoingSessions" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
-                                    <i class="bi bi-eye me-1"></i> @SharedLocalizer["View Members"]
-                                </a>
+                                @if (!User.IsInRole("Member"))
+                                {
+                                    <a asp-action="GetMembersForOngoingSessions" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
+                                        <i class="bi bi-eye me-1"></i> @SharedLocalizer["View Members"]
+                                    </a>
+                                }
                             </div>
                         </div>
                     </div>

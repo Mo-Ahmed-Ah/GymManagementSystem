@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MemberSessionViewModel>?
+@model IEnumerable<MemberSessionViewModel>?
 
 @{
     ViewData["Title"] = SharedLocalizer["Session Attendance"].Value;
@@ -55,7 +55,7 @@ else if (TempData["ErrorMessage"] != null)
                                             <i class="bi bi-check-circle me-1"></i> @SharedLocalizer["Attended"]
                                         </span>
                                     }
-                                    else
+                                    else if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Trainer"))
                                     {
                                         <form asp-action="Attended" method="post" class="d-inline">
                                             <input type="hidden" name="MemberId" value="@item.MemberId" />
