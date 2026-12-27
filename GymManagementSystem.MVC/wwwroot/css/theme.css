@@ -97,6 +97,13 @@
     color: transparent;
 }
 
+/* Bootstrap paints a mask behind the floated label using --bs-body-bg, which is
+   not the field colour in dark mode, so it shows as a grey pill. Match it to the
+   field instead. */
+[data-bs-theme="dark"] .form-floating > label::after {
+    background-color: var(--app-surface-2);
+}
+
 [data-bs-theme="dark"] .btn-outline,
 [data-bs-theme="dark"] .btn-outline-primary,
 [data-bs-theme="dark"] .btn-light {
@@ -296,11 +303,11 @@
 
 /* ---------- login page ---------- */
 
-@media (max-width: 991.98px) {
+/* tablet and below: the two columns no longer fit side by side */
+@media (max-width: 767.98px) {
     .login-container {
         display: block !important;
         grid-template-columns: 1fr !important;
-        flex-direction: column !important;
         min-height: auto !important;
         max-width: 100% !important;
     }
@@ -315,6 +322,82 @@
         width: 100% !important;
         padding: 1.5rem !important;
         min-height: auto !important;
+    }
+}
+
+/* phone: one card, no hero panel */
+@media (max-width: 575.98px) {
+    body {
+        padding: 16px !important;
+        align-items: center !important;
+    }
+
+    .login-container {
+        display: block !important;
+        max-width: 100% !important;
+        border-radius: 18px !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, .22) !important;
+    }
+
+    .gym-info-section {
+        display: none !important;
+    }
+
+    .login-form-section {
+        width: 100% !important;
+        padding: 4.25rem 1.25rem 2rem !important;
+    }
+
+    .login-form-section > .language-switch {
+        top: 12px;
+        inset-inline-end: 12px;
+    }
+
+    .logo-section {
+        margin-bottom: 22px;
+    }
+
+    .logo-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+    }
+
+    .logo-icon i {
+        font-size: 30px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .brand-subtitle {
+        font-size: 13px;
+    }
+
+    .login-title {
+        font-size: 1.35rem !important;
+        margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .form-floating {
+        margin-bottom: 16px;
+    }
+
+    .form-check {
+        margin: 14px 0;
+    }
+
+    .btn-login {
+        padding: 14px;
+        font-size: 15px;
+        margin-top: 6px;
     }
 }
 
