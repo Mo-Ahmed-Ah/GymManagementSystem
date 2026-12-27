@@ -3,6 +3,7 @@ using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using GymManagementSystem.MVC.Models;
 
 namespace GymManagementSystem.MVC.Controllers;
 
@@ -94,6 +95,39 @@ public class PlansController : Controller
         TempData["ErrorMessage"] = result.error;
         return View(model);
     }
+    [Authorize(Roles = "SuperAdmin , Admin")]
+    public async Task<IActionResult> Delete(int? id)
+    {
+        var result = await _planServices.GetPlanDetailsAsync(id);
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error;
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(new DeleteConfirmationViewModel
+        {
+            Id = id!.Value,
+            Title = result.Value.Name,
+            Subtitle = result.Value.Description
+        });
+    }
+
+    [Authorize(Roles = "SuperAdmin , Admin")]
+    [HttpPost]
+    public async Task<IActionResult> DeleteConfirmed(int? id)
+    {
+        var result = await _planServices.DeletePlanAsync(id);
+        if (result.Success)
+        {
+            TempData["SuccessMessage"] = "Plan deleted. You can restore it from the Recycle Bin.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        TempData["ErrorMessage"] = result.error;
+        return RedirectToAction(nameof(Delete), new { id });
+    }
+
     [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
     public async Task<IActionResult> UpdateStatus(int? id)

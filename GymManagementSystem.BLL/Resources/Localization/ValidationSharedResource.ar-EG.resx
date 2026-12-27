@@ -87,7 +87,7 @@
 	<data name="CapacityRange1To25" xml:space="preserve"><value>يجب أن تكون السعة بين 1 و25.</value></data>
 	<data name="TrainerCategoryInvalid" xml:space="preserve"><value>المدرب أو التصنيف غير موجود، أو أن تخصص المدرب لا يتوافق مع التصنيف.</value></data>
 	<data name="SessionTrainerInvalid" xml:space="preserve"><value>الحصة أو المدرب غير موجود، أو أن تخصص المدرب لا يتوافق مع تصنيف الحصة.</value></data>
-	<data name="BookingNotAllowed" xml:space="preserve"><value>لا يمكن إتمام الحجز. تحقق من وجود العضو والحصة، وسريان عضوية العضو، وأن الحصة لم تبدأ وبها أماكن متاحة، وأن العضو لم يحجزها مسبقًا.</value></data>
+	<data name="BookingNotAllowed" xml:space="preserve"><value>لم يتم إنشاء الحجز. قد يكون العضو محذوفًا، أو ليس لديه عضوية سارية، أو حجز الحصة من قبل، أو أن الحصة مكتملة أو بدأت بالفعل.</value></data>
 	<data name="MembershipStartDatePast" xml:space="preserve"><value>لا يمكن أن يكون تاريخ بدء العضوية في الماضي.</value></data>
 	<data name="MembershipNotAllowed" xml:space="preserve"><value>لا يمكن إنشاء العضوية. تحقق من وجود العضو والخطة ونشاط الخطة، ومن عدم وجود عضوية سارية للعضو.</value></data>
 	<data name="PlanNameArRequired" xml:space="preserve"><value>اسم الخطة بالعربية مطلوب.</value></data>

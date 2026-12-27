@@ -2030,3 +2030,120 @@ a.btn:focus-visible {
     white-space: nowrap;
     border: 0;
 }
+
+/* 18. My Profile: light title, tidy rows, balanced actions */
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin-bottom: 1.25rem;
+}
+
+.profile-head__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(7, 0, 147, .10);
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    flex: 0 0 auto;
+}
+
+[data-bs-theme="dark"] .profile-head__icon {
+    background-color: rgba(91, 98, 255, .22);
+    color: #c7cbff;
+}
+
+.profile-head__title {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--app-text);
+}
+
+.profile-head__sub {
+    margin: 0;
+    color: var(--app-muted);
+    font-size: .92rem;
+}
+
+.profile-rows {
+    padding: .35rem 1.5rem;
+}
+
+.profile-rows__row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--app-border);
+}
+
+.profile-rows__row:last-child {
+    border-bottom: 0;
+}
+
+.profile-rows__row dt {
+    font-weight: 500;
+    color: var(--app-muted);
+    font-size: .92rem;
+}
+
+.profile-rows__row dd {
+    margin: 0;
+    color: var(--app-text);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+@media (max-width: 575.98px) {
+    .profile-rows {
+        padding-inline: 1rem;
+    }
+
+    .profile-rows__row {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+}
+
+.profile-danger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.profile-danger__text {
+    display: grid;
+    gap: .15rem;
+}
+
+.profile-danger__text strong {
+    color: var(--app-text);
+    font-size: .98rem;
+}
+
+.profile-danger__text span {
+    color: var(--app-muted);
+    font-size: .85rem;
+}
+
+.profile-danger__link {
+    border: 1px solid var(--danger-border);
+    color: var(--danger);
+    background-color: transparent;
+    border-radius: 10px;
+    padding: .45rem .9rem;
+}
+
+.profile-danger__link:hover,
+.profile-danger__link:focus-visible {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+}

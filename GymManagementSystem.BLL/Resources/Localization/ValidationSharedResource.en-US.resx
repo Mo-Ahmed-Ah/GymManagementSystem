@@ -90,7 +90,7 @@
 	<data name="CapacityRange1To25" xml:space="preserve"><value>Capacity must be between 1 and 25.</value></data>
 	<data name="TrainerCategoryInvalid" xml:space="preserve"><value>The trainer or category does not exist, or the trainer's specialty does not match the category.</value></data>
 	<data name="SessionTrainerInvalid" xml:space="preserve"><value>The session or trainer does not exist, or the trainer's specialty does not match the session category.</value></data>
-	<data name="BookingNotAllowed" xml:space="preserve"><value>Booking is not allowed: check that the member and session exist, the member has an active membership, the session is upcoming and has capacity, and the member has not already booked it.</value></data>
+	<data name="BookingNotAllowed" xml:space="preserve"><value>This booking could not be created. The member may be deleted, have no active membership, already be booked, or the session may be full or already started.</value></data>
 	<data name="MembershipStartDatePast" xml:space="preserve"><value>Membership start date cannot be in the past.</value></data>
 	<data name="MembershipNotAllowed" xml:space="preserve"><value>Membership cannot be created: check that the member exists, the plan exists and is active, and the member has no active membership.</value></data>
 	<data name="PlanNameArRequired" xml:space="preserve"><value>Arabic plan name is required.</value></data>

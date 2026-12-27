@@ -1,43 +1,59 @@
 @model ProfileViewModel
 @{
     ViewData["Title"] = SharedLocalizer["My Profile"].Value;
+    var rows = new[]
+    {
+        new { Label = "Name", Value = Model.FullName, Ltr = false },
+        new { Label = "Username", Value = Model.UserName, Ltr = true },
+        new { Label = "Email", Value = Model.Email, Ltr = true },
+        new { Label = "Phone", Value = string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "-" : Model.PhoneNumber, Ltr = true },
+        new { Label = "Role", Value = string.Join(", ", Model.Roles), Ltr = false }
+    };
 }
 
-<div class="container mt-5">
+<div class="container mt-4">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary-color text-white text-center py-4">
-                    <h3 class="mb-0">@SharedLocalizer["My Profile"]</h3>
+        <div class="col-lg-8">
+            <header class="profile-head">
+                <span class="profile-head__icon"><i class="bi bi-person-badge"></i></span>
+                <div>
+                    <h2 class="profile-head__title">@SharedLocalizer["My Profile"]</h2>
+                    <p class="profile-head__sub">@SharedLocalizer["Your account details and sign-in settings."]</p>
                 </div>
-                <div class="card-body p-4">
-                    <dl class="row mb-0">
-                        <dt class="col-sm-4">@SharedLocalizer["Name"]</dt>
-                        <dd class="col-sm-8">@Model.FullName</dd>
+            </header>
 
-                        <dt class="col-sm-4">@SharedLocalizer["Username"]</dt>
-                        <dd class="col-sm-8">@Model.UserName</dd>
-
-                        <dt class="col-sm-4">@SharedLocalizer["Email"]</dt>
-                        <dd class="col-sm-8">@Model.Email</dd>
-
-                        <dt class="col-sm-4">@SharedLocalizer["Phone"]</dt>
-                        <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "-" : Model.PhoneNumber)</dd>
-
-                        <dt class="col-sm-4">@SharedLocalizer["Role"]</dt>
-                        <dd class="col-sm-8">@string.Join(", ", Model.Roles)</dd>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <dl class="profile-rows mb-0">
+                        @foreach (var row in rows)
+                        {
+                            <div class="profile-rows__row">
+                                <dt>@SharedLocalizer[row.Label]</dt>
+                                <dd dir="@(row.Ltr ? "ltr" : null)">@row.Value</dd>
+                            </div>
+                        }
                     </dl>
                 </div>
-                <div class="card-footer bg-white border-0 p-4">
-                    <div class="d-flex justify-content-between gap-3">
+
+                <div class="card-footer border-0 bg-transparent p-4">
+                    <div class="d-flex flex-wrap gap-2">
                         <a asp-action="EditProfile" class="btn btn-fill flex-fill">
                             <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit Profile"]
                         </a>
-                        <a asp-action="ChangePassword" class="btn btn-fill flex-fill">
+                        <a asp-action="ChangePassword" class="btn btn-outline flex-fill">
                             <i class="bi bi-key me-1"></i>@SharedLocalizer["Change Password"]
                         </a>
-                        <a asp-action="DeleteAccount" class="btn btn-fill bg-danger border-danger flex-fill">
-                            <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete Account"]
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="profile-danger">
+                        <div class="profile-danger__text">
+                            <strong>@SharedLocalizer["Delete Account"]</strong>
+                            <span>@SharedLocalizer["Your records stay, but the account stops working and you are signed out."]</span>
+                        </div>
+                        <a asp-action="DeleteAccount" class="btn btn-sm profile-danger__link">
+                            <i class="bi bi-trash3 me-1"></i>@SharedLocalizer["Delete Account"]
                         </a>
                     </div>
                 </div>

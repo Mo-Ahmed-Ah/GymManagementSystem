@@ -397,4 +397,7 @@
   <data name="Cancel membership" xml:space="preserve"><value>إلغاء الاشتراك</value></data>
   <data name="Keep membership" xml:space="preserve"><value>الإبقاء على الاشتراك</value></data>
   <data name="Not attended" xml:space="preserve"><value>لم يحضر</value></data>
+  <data name="Your account details and sign-in settings." xml:space="preserve"><value>بيانات حسابك وإعدادات تسجيل الدخول.</value></data>
+  <data name="Your records stay, but the account stops working and you are signed out." xml:space="preserve"><value>تبقى سجلاتك، لكن الحساب يتوقف عن العمل ويتم تسجيل خروجك.</value></data>
+  <data name="Unknown" xml:space="preserve"><value>غير محدد</value></data>
 </root>

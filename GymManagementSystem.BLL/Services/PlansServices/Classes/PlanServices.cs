@@ -93,6 +93,28 @@ public class PlanServices : IPlanServices
             return Result.Fail("Internal Server Error");
         }
     }
+    public async Task<Result> DeletePlanAsync(int? id)
+    {
+        if (id == null || id == 0)
+            return Result.Validation("The Plan Id Is Null");
+
+        var plan = await _unitOfWork.GetRepository<Plan>().GetByIdAsync(id.Value);
+        if (plan == null)
+            return Result.NotFound("Plan Not Found");
+
+        // A plan that is still carrying memberships is deactivated, never deleted,
+        // so nobody loses the plan their membership is running on.
+        var memberships = await _unitOfWork.GetRepository<MemberShip>().GetAllAsync();
+        if (memberships.Any(m => m.PlanId == id.Value && m.EndDate >= DateTime.Now))
+            return Result.Validation("This plan still has running memberships. Deactivate it instead of deleting it.");
+
+        await _unitOfWork.GetRepository<Plan>().DeleteAsync(plan);
+        if (await _unitOfWork.SaveChangesAsync() > 0)
+            return Result.Ok();
+
+        return Result.Fail("Plan Can Not Be Deleted");
+    }
+
     public async Task<Result> UpdatePlanSatus(int? id)
     {
         try

@@ -12,4 +12,5 @@ public interface IPlanServices
     public Task<Result> UpdatePlanSatus(int? id);
     public Task<IEnumerable<PlanForDropDownListViewModel>> GetPlansForDropDownListAsync();
     public Task<Result> CreatePlanAsync(PlanToCreateViewModel model);
+    Task<Result> DeletePlanAsync(int? id);
 }
