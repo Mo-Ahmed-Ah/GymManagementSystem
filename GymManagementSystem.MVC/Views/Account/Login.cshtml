@@ -1,4 +1,4 @@
-﻿@model LoginViewModel
+@model LoginViewModel
 @inject IViewLocalizer Localizer
 @{
     var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
@@ -374,20 +374,7 @@
                     @Localizer["MotivationDescription"]
                 </p>
 
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-number">500+</span>
-                        <span class="stat-label">@Localizer["Members"]</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">50+</span>
-                        <span class="stat-label">@Localizer["Trainers"]</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">24/7</span>
-                        <span class="stat-label">@Localizer["Support"]</span>
-                    </div>
-                </div>
+                
             </div>
         </div>
     </div>

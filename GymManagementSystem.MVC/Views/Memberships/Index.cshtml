@@ -1,4 +1,4 @@
-﻿@model IEnumerable<MembershipViewModel>
+@model IEnumerable<MembershipViewModel>
 
 @{
     ViewData["Title"] = SharedLocalizer["Active Memberships"].Value;
@@ -55,11 +55,11 @@
                         @foreach (var item in Model)
                         {
                             <tr>
-                                <td>@item.MemberName</td>
-                                <td>@item.PlanDisplayName</td>
-                                <td>@item.StartDate.ToString("MMM dd, yyyy")</td>
-                                <td>@item.EndDate.ToString("MMM dd, yyyy")</td>
-                                <td>
+                                <td class="cell-title"><span class="cell-label">@SharedLocalizer["Member"]</span>@item.MemberName</td>
+                                <td><span class="cell-label">@SharedLocalizer["Plan"]</span>@item.PlanDisplayName</td>
+                                <td><span class="cell-label">@SharedLocalizer["Start Date"]</span>@item.StartDate.ToString("MMM dd, yyyy")</td>
+                                <td><span class="cell-label">@SharedLocalizer["End Date"]</span>@item.EndDate.ToString("MMM dd, yyyy")</td>
+                                <td class="cell-actions"><span class="cell-label">@SharedLocalizer["Actions"]</span>
                                     <div class="d-flex gap-1">
                                         <form method="post" asp-action="Cancel" class="m-0">
                                             <input type="hidden" name="id" value="@item.Id" />

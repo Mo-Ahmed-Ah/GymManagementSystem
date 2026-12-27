@@ -53,7 +53,7 @@
                             @foreach(var member in Model)
                             {
                               <tr>
-                                <td>
+                                <td class="cell-photo">
                                         @if (string.IsNullOrWhiteSpace(member.Photo))
                                         {
                                             <span class="avatar">
@@ -69,17 +69,17 @@
                                             </span>
                                         }
                                     </td>
-                                <td>
+                                <td class="cell-title"><span class="cell-label">@SharedLocalizer["Name"]</span>
                                     <span>@member.Name</span>
                                     @if (!member.HasLogin)
                                     {
                                         <span class="badge bg-warning text-dark ms-1">@SharedLocalizer["No login"]</span>
                                     }
                                 </td>
-                                    <td><span>@member.Email</span></td>
-                                    <td><span>@SharedLocalizer[member.Gender]</span></td>
-                                    <td><span>@member.Phone</span></td>
-                                <td class="action position-relative">
+                                    <td><span class="cell-label">@SharedLocalizer["Email"]</span><span>@member.Email</span></td>
+                                    <td><span class="cell-label">@SharedLocalizer["Gender"]</span><span>@SharedLocalizer[member.Gender]</span></td>
+                                    <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span>@member.Phone</span></td>
+                                <td class="action position-relative"><span class="cell-label">@SharedLocalizer["Action"]</span>
                                     <div class="dropdown">
                                         <button class="btn btn-link p-0 border-0" type="button"
                                                 id="dropdownMenuButton-@member.Id" data-bs-toggle="dropdown"

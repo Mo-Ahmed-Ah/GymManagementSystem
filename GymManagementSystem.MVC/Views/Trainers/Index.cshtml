@@ -53,19 +53,19 @@
                     @foreach (var trainer in Model)
                     {
                         <tr>
-                            <td>
+                            <td class="cell-title"><span class="cell-label">@SharedLocalizer["Name"]</span>
                                 <span class="fw-bold">@trainer.Name</span>
                                 @if (!trainer.HasLogin)
                                 {
                                     <span class="badge bg-warning text-dark ms-1">@SharedLocalizer["No login"]</span>
                                 }
                             </td>
-                            <td><span>@trainer.Email</span></td>
-                            <td><span>@trainer.Phone</span></td>
-                            <td>
+                            <td><span class="cell-label">@SharedLocalizer["Email"]</span><span>@trainer.Email</span></td>
+                            <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span>@trainer.Phone</span></td>
+                            <td><span class="cell-label">@SharedLocalizer["Specialization"]</span>
                                 <span class="badge bg-primary-color">@SharedLocalizer[trainer.Specialties.ToString() == "GeneralFitness" ? "General Fitness" : trainer.Specialties.ToString()]</span>
                             </td>
-                            <td class="action position-relative">
+                            <td class="action position-relative"><span class="cell-label">@SharedLocalizer["Action"]</span>
                                 <div class="dropdown">
                                     <button class="btn btn-link p-0 border-0" type="button" id="dropdownMenuButton-@trainer.Id" data-bs-toggle="dropdown" aria-expanded="false" aria-label="@SharedLocalizer["Actions"]">
                                         <img src="~/images/action dots.jpg" alt="" />
