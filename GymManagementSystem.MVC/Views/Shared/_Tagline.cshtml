@@ -1,0 +1,27 @@
+@* The purple tagline strip. The track carries the same list twice so the loop is seamless;
+   the direction comes from the page's dir attribute (see theme.css). *@
+@{
+    var taglines = new[]
+    {
+        "Outdoor and online trainers",
+        "Personal trainers",
+        "Live classes",
+        "Group workouts",
+        "Nutrition Coaching",
+        "Strength & Conditioning"
+    };
+}
+<div class="gms-marquee bar" role="marquee" aria-label="@SharedLocalizer["Personal training"]">
+    <div class="gms-marquee__track">
+        @for (var copy = 0; copy < 2; copy++)
+        {
+            <div class="gms-marquee__group" aria-hidden="@(copy == 1 ? "true" : "false")">
+                @foreach (var line in taglines)
+                {
+                    <span>@SharedLocalizer[line]</span>
+                    <img src="~/images/star.svg" alt="" />
+                }
+            </div>
+        }
+    </div>
+</div>

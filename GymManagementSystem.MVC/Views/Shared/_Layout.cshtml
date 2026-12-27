@@ -1,6 +1,27 @@
-﻿@{
+@using GymManagementSystem.DAL.Models
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+@{
     var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // The navbar shows the person's name, never the raw sign-in email.
+    string displayName = string.Empty;
+    string accountEmail = string.Empty;
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        var signedIn = await UserManager.GetUserAsync(User);
+        if (signedIn is not null)
+        {
+            displayName = $"{signedIn.FristName} {signedIn.LastName}".Trim();
+            accountEmail = signedIn.Email ?? signedIn.UserName ?? string.Empty;
+        }
+        if (string.IsNullOrWhiteSpace(displayName))
+        {
+            var raw = signedIn?.UserName ?? User.Identity?.Name ?? string.Empty;
+            var at = raw.IndexOf('@');
+            displayName = at > 0 ? raw.Substring(0, at) : raw;
+        }
+    }
 }
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.Name" dir="@(isRtl ? "rtl" : "ltr")">
@@ -28,16 +49,17 @@
     <link rel="stylesheet" href="~/css/theme.css" />
     <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}})();</script>
     <script src="~/js/theme.js" defer></script>
+    <script src="~/js/gms-ui.js" defer></script>
     <title>@SharedLocalizer["Power Fitness"] | @ViewData["Title"]</title>
 </head>
 
 <body>
-    <header>
+    <header class="gms-header" id="gmsHeader">
         <!-- ^ navbar -->
-        <nav class="navbar navbar-expand-lg bg-white my-3">
-            <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index" aria-label="@SharedLocalizer["Home"]">
-                    <img src="~/images/logo.jpg" alt="@SharedLocalizer["Gym Management System"]" />
+        <nav class="navbar navbar-expand-lg">
+            <div class="container gms-navbar-inner">
+                <a class="navbar-brand gms-brand" asp-controller="Home" asp-action="Index" aria-label="@SharedLocalizer["Home"]">
+                    <img src="~/images/logo.png" alt="@SharedLocalizer["Gym Management System"]" />
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -46,99 +68,107 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav m-auto mb-2 mb-lg-0 mt-3 mt-lg-0">
+                    <ul class="navbar-nav gms-nav-links mb-2 mb-lg-0 mt-3 mt-lg-0">
                         <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page"
+                               asp-controller="Home" asp-action="Index">@SharedLocalizer["Home"]</a>
+                        </li>
+                        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                        {
                             <li class="nav-item">
-                                <a class="nav-link @(currentController == "Home" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page"
-                                   asp-controller="Home" asp-action="Index">@SharedLocalizer["Home"]</a>
+                                <a class="nav-link @(currentController == "Members" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Members" asp-action="Index">@SharedLocalizer["Members"]</a>
                             </li>
-                            @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link @(currentController == "Members" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Members" asp-action="Index">@SharedLocalizer["Members"]</a>
-                                </li>
-                            }
-
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Trainers" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Trainers" asp-action="Index">@SharedLocalizer["Trainers"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Sessions" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Sessions" asp-action="Index">@SharedLocalizer["Sessions"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Plans" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Plans" asp-action="Index">@SharedLocalizer["Plans"]</a>
+                        </li>
+                        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                        {
                             <li class="nav-item">
-                                <a class="nav-link @(currentController == "Trainers" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Trainers" asp-action="Index">@SharedLocalizer["Trainers"]</a>
+                                <a class="nav-link @(currentController == "Memberships" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page"
+                                   asp-controller="Memberships" asp-action="Index">@SharedLocalizer["Memberships"]</a>
                             </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Booking" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Booking" asp-action="Index">
+                                @SharedLocalizer["Bookings"]
+                            </a>
+                        </li>
+                        @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+                        {
                             <li class="nav-item">
-                                <a class="nav-link @(currentController == "Sessions" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Sessions" asp-action="Index">@SharedLocalizer["Sessions"]</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link @(currentController == "Plans" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Plans" asp-action="Index">@SharedLocalizer["Plans"]</a>
-                            </li>
-                            @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link @(currentController == "Memberships" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page"
-                                       asp-controller="Memberships" asp-action="Index">@SharedLocalizer["Memberships"]</a>
-                                </li>
-                            }
-
-                            <li class="nav-item">
-                                <a class="nav-link @(currentController == "Booking" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="Booking" asp-action="Index">
-                                    @SharedLocalizer["Bookings"]
+                                <a class="nav-link @(currentController == "RecycleBin" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="RecycleBin" asp-action="Index">
+                                    @SharedLocalizer["Recycle Bin"]
                                 </a>
                             </li>
-                            @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link @(currentController == "RecycleBin" ? "active" : "") px-3 py-2 mx-2 fw-bolder fs-5" aria-current="page" asp-controller="RecycleBin" asp-action="Index">
-                                        @SharedLocalizer["Recycle Bin"]
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav gms-nav-actions ms-lg-auto mb-2 mb-lg-0">
+                        <li class="nav-item d-flex align-items-center px-1 px-lg-2">
+                            <partial name="_LanguageSelector" />
+                        </li>
+                        <li class="nav-item d-flex align-items-center px-1 px-lg-2">
+                            <partial name="_ThemeToggle" />
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle gms-account-toggle px-3 py-2 mx-2 fw-bolder fs-5 d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-2"></i>
+                                <span class="gms-account-name" title="@displayName">@displayName</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                <li>
+                                    <h6 class="dropdown-header gms-account-header">
+                                        @SharedLocalizer["Signed in as"]
+                                        <br /><strong class="gms-account-header__name">@displayName</strong>
+                                        @if (!string.IsNullOrWhiteSpace(accountEmail))
+                                        {
+                                            <br /><span class="gms-account-header__mail">@accountEmail</span>
+                                        }
+                                    </h6>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item py-2" asp-controller="Account" asp-action="Profile">
+                                        <i class="bi bi-person me-2"></i>@SharedLocalizer["My Profile"]
                                     </a>
                                 </li>
-                            }
-                            <li class="nav-item d-flex align-items-center px-2 py-2">
-                                <partial name="_LanguageSelector" />
-                            </li>
-                            <li class="nav-item d-flex align-items-center px-2 py-2">
-                                <partial name="_ThemeToggle" />
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle px-3 py-2 mx-2 fw-bolder fs-5 text-black-alternative d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-person-circle me-2"></i>
-                                    @(User.Identity?.Name ?? SharedLocalizer["Account"].Value)
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                                    <li>
-                                        <h6 class="dropdown-header">@SharedLocalizer["Signed in as"] <br /><strong class="text-dark">@User.Identity?.Name</strong></h6>
-                                    </li>
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <a class="dropdown-item py-2" asp-controller="Account" asp-action="Profile">
-                                            <i class="bi bi-person me-2"></i>@SharedLocalizer["My Profile"]
-                                        </a>
-                                    </li>
 
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <form method="post" asp-controller="Account" asp-action="Logout" class="m-0">
-                                            <button type="submit" class="dropdown-item text-danger py-2">
-                                                <i class="bi bi-box-arrow-right me-2"></i>@SharedLocalizer["Logout"]
-                                            </button>
-                                        </form>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="post" asp-controller="Account" asp-action="Logout" class="m-0">
+                                        <button type="submit" class="dropdown-item text-danger py-2">
+                                            <i class="bi bi-box-arrow-right me-2"></i>@SharedLocalizer["Logout"]
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
-            </nav>
-        </header>
-        <div class="container">
-            <main role="main" class="pb-3">
-                @RenderBody()
-            </main>
-        </div>
-
-        <footer class="border-top footer text-muted">
-            <div class="container">
-                &copy; @DateTime.UtcNow.Year - @SharedLocalizer["Gym Management System"] - <a asp-area="" asp-controller="Home" asp-action="Privacy">@SharedLocalizer["Privacy"]</a>
             </div>
-        </footer>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="~/js/site.js" asp-append-version="true"></script>
-        @await RenderSectionAsync("Scripts", required: false)
-    </body>
+        </nav>
+    </header>
+
+    <div class="container gms-main">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="gms-site-footer border-top text-muted">
+        <div class="container">
+            &copy; @DateTime.UtcNow.Year - @SharedLocalizer["Gym Management System"] - <a asp-area="" asp-controller="Home" asp-action="Privacy">@SharedLocalizer["Privacy"]</a>
+        </div>
+    </footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
 </html>

@@ -324,4 +324,21 @@
   <data name="Confirm New Password" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
   <data name="Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve"><value>استخدم 6 أحرف على الأقل مع حرف كبير وحرف صغير ورقم ورمز.</value></data>
   <data name="No login" xml:space="preserve"><value>بدون تسجيل دخول</value></data>
+  <data name="Group Classes" xml:space="preserve"><value>حصص جماعية</value></data>
+  <data name="Nutrition Coaching" xml:space="preserve"><value>إرشاد غذائي</value></data>
+  <data name="Online Training" xml:space="preserve"><value>تدريب أونلاين</value></data>
+  <data name="One coach, one plan, built around your goals and your schedule." xml:space="preserve"><value>مدرب واحد وخطة واحدة مبنية على أهدافك ووقتك.</value></data>
+  <data name="Train in a small group with a coach who keeps the energy high and the form right." xml:space="preserve"><value>تدرّب في مجموعة صغيرة مع مدرب يحافظ على الحماس ويصحّح الأداء.</value></data>
+  <data name="Practical meal guidance that fits your life, reviewed with you every two weeks." xml:space="preserve"><value>إرشاد غذائي عملي يناسب حياتك، نراجعه معك كل أسبوعين.</value></data>
+  <data name="Follow your programme from anywhere, with form checks and weekly check-ins." xml:space="preserve"><value>تابع برنامجك من أي مكان، مع مراجعة الأداء ومتابعة أسبوعية.</value></data>
+  <data name="Strength &amp; Conditioning" xml:space="preserve"><value>قوة وتأهيل بدني</value></data>
+  <data name="HIIT &amp; Cardio" xml:space="preserve"><value>تمارين HIIT وكارديو</value></data>
+  <data name="Mobility &amp; Recovery" xml:space="preserve"><value>مرونة واستشفاء</value></data>
+  <data name="Barbell basics, progressive overload, and a plan that adds weight safely." xml:space="preserve"><value>أساسيات البار، وزيادة تدريجية في الأوزان، وخطة ترفع الأثقال بأمان.</value></data>
+  <data name="Short, sharp intervals that build stamina without eating your whole evening." xml:space="preserve"><value>فترات قصيرة وحادة تبني التحمل دون أن تستهلك مساءك بالكامل.</value></data>
+  <data name="Stretching, core work and recovery sessions that keep you training." xml:space="preserve"><value>تمدد وتقوية للجسد وجلسات استشفاء تحافظ على استمرارك في التدريب.</value></data>
+  <data name="Group workouts" xml:space="preserve"><value>تمارين جماعية</value></data>
+  <data name="Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Restore account" xml:space="preserve"><value>استعادة الحساب</value></data>
 </root>

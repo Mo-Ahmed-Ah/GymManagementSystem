@@ -2,6 +2,21 @@
 @{
 
     ViewData["Title"] = SharedLocalizer["Home"].Value;
+
+    var features = new[]
+    {
+        new { Title = "Personal training", Text = "One coach, one plan, built around your goals and your schedule.", Icon = "feature icon.png" },
+        new { Title = "Group Classes", Text = "Train in a small group with a coach who keeps the energy high and the form right.", Icon = "feature icon.png" },
+        new { Title = "Nutrition Coaching", Text = "Practical meal guidance that fits your life, reviewed with you every two weeks.", Icon = "feature icon.png" },
+        new { Title = "Online Training", Text = "Follow your programme from anywhere, with form checks and weekly check-ins.", Icon = "feature icon.png" }
+    };
+
+    var workouts = new[]
+    {
+        new { Title = "Strength & Conditioning", Text = "Barbell basics, progressive overload, and a plan that adds weight safely.", Image = "workout 1.png" },
+        new { Title = "HIIT & Cardio", Text = "Short, sharp intervals that build stamina without eating your whole evening.", Image = "workout 2.png" },
+        new { Title = "Mobility & Recovery", Text = "Stretching, core work and recovery sessions that keep you training.", Image = "workout 3.png" }
+    };
 }
 <div class="dashboard-head mt-4 mb-3">
     <h2 class="text-primary-color mb-1">@SharedLocalizer["Home"]</h2>
@@ -46,15 +61,7 @@
     </div>
 </div>
 
-<div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
-    <p class="py-0 my-0 overflow-hidden text-nowrap">
-        @SharedLocalizer["Outdoor and online trainers"]
-        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Live classes"]
-        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal trainers"]
-        <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-    </p>
-</div>
+<partial name="_Tagline" />
 
 <!-- ^ all other section -->
 <main>
@@ -65,22 +72,22 @@
                 <div class="col-12 col-lg-6 w-50 w-md-100">
                     <div class="characters position-relative">
                         <div class="image">
-                            <img class="" src="~/images/about p1.jpg" alt="@SharedLocalizer["Gym member"]" />
+                            <img class="" src="~/images/about p1.png" alt="@SharedLocalizer["Gym member"]" />
                         </div>
 
                         <div class="image position-absolute d-none d-lg-block">
-                            <img src="~/images/about p2.jpg" alt="@SharedLocalizer["Gym member"]" />
+                            <img src="~/images/about p2.png" alt="@SharedLocalizer["Gym member"]" />
                         </div>
 
                         <div class="image position-absolute d-none d-lg-block">
-                            <img src="~/images/about p3.jpg" alt="@SharedLocalizer["Gym member"]" />
+                            <img src="~/images/about p3.png" alt="@SharedLocalizer["Gym member"]" />
                         </div>
                     </div>
                 </div>
 
                 <div class="col-12 col-lg-6">
                     <div class="title d-flex justify-content-start align-items-start gap-2">
-                        <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
+                        <img class="" src="~/images/dumbbell.png" alt="@SharedLocalizer["Dumbbell"]" />
                         <h2 class="text-primary-color fs-5">@SharedLocalizer["About Us"]</h2>
                     </div>
 
@@ -94,16 +101,16 @@
 
                     <div class="features">
                         <div class="row row-cols-1 row-cols-sm-2 gx-3 gy-5">
-                            @for (var feature = 0; feature < 4; feature++)
+                            @foreach (var feature in features)
                             {
                                 <div class="feature">
                                     <div class="inner">
                                         <div class="title d-flex gap-2">
-                                            <img src="~/images/feature icon.jpg" alt="" />
-                                            <h3 class="fw-bold">@SharedLocalizer["Personal Trainer"]</h3>
+                                            <img src="~/images/@feature.Icon" alt="" />
+                                            <h3 class="fw-bold text-capitalize">@SharedLocalizer[feature.Title]</h3>
                                         </div>
                                         <div class="info">
-                                            <p>@SharedLocalizer["Achieve your fitness goals with guidance from our certified trainers."]</p>
+                                            <p>@SharedLocalizer[feature.Text]</p>
                                         </div>
                                     </div>
                                 </div>
@@ -118,6 +125,8 @@
         </div>
     </section>
 
+
+
     <!-- ^ workout section -->
     <section class="workout">
         <div class="container">
@@ -126,26 +135,35 @@
                 <p class="text-white fw-bolder fs-2 mb-4">@SharedLocalizer["Transform your body with our dynamic workouts"]</p>
             </div>
 
-            <div class="row row-cols-md-3 row-cols-12 gy-4 gx-2 gx-md-4">
-                @for (var workout = 1; workout <= 3; workout++)
-                {
-                    <div>
-                        <div class="card">
-                            <img src="~/images/workout @(workout).jpg" class="card-img-top" alt="@SharedLocalizer["Group workout"]" />
-                            <footer class="card-footer bg-white">
-                                <h5 class="card-title text-black-alternative text-uppercase fw-bolder">@SharedLocalizer["Group workout"]</h5>
-                                <a href="#" class="">@SharedLocalizer["Explore"]</a>
-                            </footer>
+            <div class="gms-carousel" data-carousel data-interval="5000"
+                 aria-roledescription="carousel" aria-label="@SharedLocalizer["Workouts"]">
+                <div class="gms-carousel__viewport" data-carousel-viewport tabindex="0">
+                    @foreach (var workout in workouts)
+                    {
+                        <div class="gms-slide" data-carousel-slide>
+                            <div class="card gms-workout-card h-100">
+                                <img src="~/images/@workout.Image" class="card-img-top" alt="@SharedLocalizer[workout.Title]" />
+                                <footer class="card-footer bg-white">
+                                    <h5 class="card-title text-black-alternative text-uppercase fw-bolder">@SharedLocalizer[workout.Title]</h5>
+                                    <p class="gms-workout-card__text">@SharedLocalizer[workout.Text]</p>
+                                    <a href="#" class="">@SharedLocalizer["Explore"]</a>
+                                </footer>
+                            </div>
                         </div>
-                    </div>
-                }
-            </div>
+                    }
+                </div>
 
-            <div class="indicators">
-                <div class="indicator"></div>
-                <div class="indicator active"></div>
-                <div class="indicator"></div>
-                <div class="indicator"></div>
+                <button type="button" class="gms-carousel__arrow gms-carousel__arrow--prev" data-carousel-prev
+                        aria-label="@SharedLocalizer["Previous"]">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="gms-carousel__arrow gms-carousel__arrow--next" data-carousel-next
+                        aria-label="@SharedLocalizer["Next"]">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </button>
+
+                <div class="gms-carousel__dots" data-carousel-dots role="tablist"
+                     aria-label="@SharedLocalizer["Workouts"]"></div>
             </div>
         </div>
     </section>
@@ -157,7 +175,7 @@
                 <div class="info">
                     <div>
                         <div class="title d-flex justify-content-start align-items-start gap-2">
-                            <img class="" src="~/images/dumbbell.jpg" alt="@SharedLocalizer["Dumbbell"]" />
+                            <img class="" src="~/images/dumbbell.png" alt="@SharedLocalizer["Dumbbell"]" />
                             <h2 class="text-primary-color fs-5">@SharedLocalizer["Why Us"]</h2>
                         </div>
 
@@ -193,24 +211,16 @@
         </div>
     </section>
 </main>
-<footer class="mt-5">
-    <div class="bar bg-primary-color d-flex py-4 text-white fw-bolder align-items-center">
-        <p class="py-0 my-0 overflow-hidden text-nowrap">
-            @SharedLocalizer["Outdoor and online trainers"]
-            <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-            <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Live classes"]
-            <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal trainers"]
-            <img src="~/images/star.svg" alt="" /> @SharedLocalizer["Personal training"]
-        </p>
-    </div>
+<footer class="site-footer">
+    <partial name="_Tagline" />
 
-    <div class="footer-content my-5">
+    <div class="footer-content">
         <div class="container">
-            <div class="row row-cols-2 row-cols-md-4 g-5">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 g-md-5">
                 <div class="logo">
                     <div class="inner">
                         <div class="image">
-                            <img src="~/images/logo.jpg" alt="@SharedLocalizer["Gym Management System"]" />
+                            <img src="~/images/logo.png" alt="@SharedLocalizer["Gym Management System"]" />
                         </div>
                         <p class="fs-18 mt-2">
                             @SharedLocalizer["Push harder and go further. Your fitness journey starts today!"]
@@ -224,16 +234,16 @@
                     <ul>
                         <li class="d-flex align-items-center gap-2">
                             <div class="icon">
-                                <img src="~/images/phone icon.jpg" alt="@SharedLocalizer["Phone"]" />
+                                <img src="~/images/phone icon.png" alt="@SharedLocalizer["Phone"]" />
                             </div>
-                            <p>+91 123 456 789</p>
+                            <p dir="ltr">+91 123 456 789</p>
                         </li>
 
                         <li class="d-flex align-items-center gap-2">
                             <div class="icon">
-                                <img src="~/images/message icon.jpg" alt="@SharedLocalizer["Email"]" />
+                                <img src="~/images/message icon.png" alt="@SharedLocalizer["Email"]" />
                             </div>
-                            <p>info@gmail.com</p>
+                            <p dir="ltr">info@gmail.com</p>
                         </li>
                     </ul>
                 </div>
@@ -241,9 +251,16 @@
                 <div class="time">
                     <h4 class="fw-bolder text-uppercase mb-4">@SharedLocalizer["Gym Hours"]</h4>
 
-                    <p>
-                        @SharedLocalizer["Monday - Friday"]: 08:00 AM - 10:00 PM <br />@SharedLocalizer["Saturday - Sunday"]: 08:00 AM - 09:00 PM
-                    </p>
+                    <ul>
+                        <li>
+                            <span class="days">@SharedLocalizer["Monday - Friday"]:</span>
+                            <span class="hours" dir="ltr">08:00 AM - 10:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="days">@SharedLocalizer["Saturday - Sunday"]:</span>
+                            <span class="hours" dir="ltr">08:00 AM - 09:00 PM</span>
+                        </li>
+                    </ul>
                 </div>
 
                 <div class="location">
@@ -258,4 +275,3 @@
         </div>
     </div>
 </footer>
-
