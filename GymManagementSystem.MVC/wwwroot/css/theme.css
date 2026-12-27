@@ -292,8 +292,11 @@
 
 @media (max-width: 991.98px) {
     .login-container {
+        display: block !important;
+        grid-template-columns: 1fr !important;
         flex-direction: column !important;
         min-height: auto !important;
+        max-width: 100% !important;
     }
 
     .login-form-section {
