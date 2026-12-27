@@ -186,6 +186,22 @@ public class BookingController : Controller
         return RedirectToAction(nameof(GetMembersForOngoingSessions), new { sessionId = sessionId });
     }
 
+    /// <summary>
+    /// Admin and SuperAdmin only: take back an attendance mark that was made by mistake.
+    /// Trainers can mark attendance on their own sessions but cannot undo it.
+    /// </summary>
+    [Authorize(Roles = "SuperAdmin , Admin")]
+    [HttpPost]
+    public async Task<IActionResult> UndoAttendance(int? memberId, int? sessionId)
+    {
+        var result = await _membersSessionBookingServices.MarkAttend(memberId, sessionId);
+        if (!result.Success)
+            TempData["ErrorMessage"] = result.error;
+        else
+            TempData["SuccessMassage"] = "Attendance undone";
+        return RedirectToAction(nameof(GetMembersForOngoingSessions), new { sessionId = sessionId });
+    }
+
     private string? CurrentUserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     private string? CurrentMemberUserId()

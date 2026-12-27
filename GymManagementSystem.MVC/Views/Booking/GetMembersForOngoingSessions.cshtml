@@ -54,6 +54,22 @@ else if (TempData["ErrorMessage"] != null)
                                         <span class="text-success fw-bold">
                                             <i class="bi bi-check-circle me-1"></i> @SharedLocalizer["Attended"]
                                         </span>
+                                        @if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+                                        {
+                                            <form asp-action="UndoAttendance" method="post" class="d-inline"
+                                                  data-confirm-title="@SharedLocalizer["Undo this attendance?"]"
+                                                  data-confirm-details="@item.MemberName"
+                                                  data-confirm-body="@SharedLocalizer["The member goes back to not attended, so you can mark them again if needed."]"
+                                                  data-confirm-ok="@SharedLocalizer["Undo attendance"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Cancel"]"
+                                                  data-confirm-danger="false">
+                                                <input type="hidden" name="MemberId" value="@item.MemberId" />
+                                                <input type="hidden" name="SessionId" value="@item.SessionId" />
+                                                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                                    <i class="bi bi-arrow-counterclockwise me-1"></i> @SharedLocalizer["Undo"]
+                                                </button>
+                                            </form>
+                                        }
                                     }
                                     else if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin") || User.IsInRole("Trainer"))
                                     {

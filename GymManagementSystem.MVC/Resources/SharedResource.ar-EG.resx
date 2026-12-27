@@ -377,4 +377,8 @@
   <data name="That email or phone belongs to a deleted record." xml:space="preserve"><value>هذا البريد أو الهاتف مسجل في سجل محذوف.</value></data>
   <data name="Restore the old record from the Recycle Bin instead of adding a second one." xml:space="preserve"><value>استعد السجل القديم من سلة المحذوفات بدل إضافة سجل ثانٍ.</value></data>
   <data name="Open the Recycle Bin" xml:space="preserve"><value>فتح سلة المحذوفات</value></data>
+  <data name="Undo this attendance?" xml:space="preserve"><value>تراجع عن تسجيل الحضور؟</value></data>
+  <data name="Undo attendance" xml:space="preserve"><value>التراجع عن تسجيل الحضور</value></data>
+  <data name="Undo" xml:space="preserve"><value>تراجع</value></data>
+  <data name="The member goes back to not attended, so you can mark them again if needed." xml:space="preserve"><value>سيعود العضو إلى حالة عدم الحضور، ويمكنك تسجيله مرة أخرى إذا لزم الأمر.</value></data>
 </root>
