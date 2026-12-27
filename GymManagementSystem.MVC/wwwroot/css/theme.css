@@ -1762,3 +1762,26 @@ footer .footer-content img {
         display: none !important;
     }
 }
+
+/* ---------- navbar: one row or a hamburger, never a wrapped row ---------- */
+
+@media (min-width: 1200px) {
+    .gms-nav-links,
+    .gms-nav-actions {
+        flex-wrap: nowrap;
+    }
+
+    .gms-nav-links .nav-link {
+        font-size: 1.02rem !important;
+        padding-inline: .55rem !important;
+        margin-inline: .1rem !important;
+        white-space: nowrap;
+    }
+}
+
+/* card grids: cards share the row instead of leaving a stranded one-third column */
+.session-group .row > [class*="col-"],
+.row.g-4:has(> [class*="col-"] > .card) > [class*="col-"] {
+    flex: 1 1 300px;
+    max-width: 100%;
+}
