@@ -114,4 +114,11 @@
   <data name="Confirm New Password" xml:space="preserve"><value>Confirm New Password</value></data>
   <data name="Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol." xml:space="preserve"><value>Use at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol.</value></data>
   <data name="No login" xml:space="preserve"><value>No login</value></data>
+  <data name="Profile picture" xml:space="preserve"><value>Profile picture</value></data>
+  <data name="JPG, PNG or GIF, up to 5 MB." xml:space="preserve"><value>JPG, PNG or GIF, up to 5 MB.</value></data>
+  <data name="Change photo" xml:space="preserve"><value>Change photo</value></data>
+  <data name="Upload photo" xml:space="preserve"><value>Upload photo</value></data>
+  <data name="Remove photo" xml:space="preserve"><value>Remove photo</value></data>
+  <data name="14 El Geish Road, Smouha" xml:space="preserve"><value>14 El Geish Road, Smouha</value></data>
+  <data name="Alexandria, Egypt" xml:space="preserve"><value>Alexandria, Egypt</value></data>
 </root>

@@ -1,5 +1,6 @@
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
+using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.DAL.Models;
 using Microsoft.AspNetCore.Identity;
@@ -12,12 +13,87 @@ public class AccountServices : IAccountServices
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly ILogger<AccountServices> _logger;
+    private readonly IAttachmentServices _attachmentServices;
 
-    public AccountServices(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, ILogger<AccountServices> logger)
+    public AccountServices(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, ILogger<AccountServices> logger, IAttachmentServices attachmentServices)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _logger = logger;
+        _attachmentServices = attachmentServices;
+    }
+
+    /// <summary>
+    /// Replaces or clears the profile picture of any account type (trainer, admin, super admin).
+    /// </summary>
+    public async Task<Result> UpdatePhotoAsync(string userId, Microsoft.AspNetCore.Http.IFormFile? photo, bool remove)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return Result.NotFound("User Not Found");
+
+        var photoError = ValidatePhoto(photo);
+        if (photoError is not null)
+            return Result.Validation(photoError);
+
+        string? uploadedPhoto = null;
+        var previousPhoto = user.Photo;
+        try
+        {
+            if (photo is not null && photo.Length > 0)
+            {
+                uploadedPhoto = await _attachmentServices.UploadFile(photo.OpenReadStream(), photo.FileName, "UserPhotos");
+                if (string.IsNullOrWhiteSpace(uploadedPhoto))
+                    return Result.Validation("Only JPG, PNG or GIF pictures up to 5 MB can be used.");
+                user.Photo = uploadedPhoto;
+            }
+            else if (remove)
+            {
+                user.Photo = null;
+            }
+            else
+            {
+                return Result.Ok();
+            }
+
+            var result = await _userManager.UpdateAsync(user);
+            if (!result.Succeeded)
+            {
+                if (uploadedPhoto is not null)
+                    await _attachmentServices.DeleteAsync(uploadedPhoto, "UserPhotos");
+                return Result.Fail("The picture could not be saved.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(previousPhoto) && previousPhoto != user.Photo)
+                await _attachmentServices.DeleteAsync(previousPhoto, "UserPhotos");
+
+            return Result.Ok();
+        }
+        catch
+        {
+            if (uploadedPhoto is not null)
+                await _attachmentServices.DeleteAsync(uploadedPhoto, "UserPhotos");
+            return Result.Fail("Internal Server Error");
+        }
+    }
+
+    public (Stream stream, string contentType)? GetPhotoFile(ApplicationUser user)
+    {
+        if (user is null || string.IsNullOrWhiteSpace(user.Photo))
+            return null;
+        return _attachmentServices.GetAsync(user.Photo, "UserPhotos");
+    }
+
+    private static string? ValidatePhoto(Microsoft.AspNetCore.Http.IFormFile? file)
+    {
+        if (file is null || file.Length == 0)
+            return null;
+        if (file.Length > 5 * 1024 * 1024)
+            return "The picture is larger than 5 MB. Choose a smaller one.";
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (extension is not (".jpg" or ".jpeg" or ".png" or ".gif"))
+            return "Only JPG, PNG or GIF pictures can be used.";
+        return null;
     }
 
     public async Task<Result<ApplicationUser>> Login(LoginViewModel model)

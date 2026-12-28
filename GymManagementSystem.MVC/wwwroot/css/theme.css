@@ -2143,3 +2143,76 @@ a.btn:focus-visible {
     color: var(--danger);
     border-color: var(--danger);
 }
+
+/* profile picture block */
+.profile-photo__img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bs-secondary-bg);
+    border: 2px solid var(--bs-border-color);
+    flex: 0 0 auto;
+}
+
+.profile-photo__actions {
+    min-width: 0;
+}
+
+.profile-photo__hint {
+    color: var(--bs-secondary-color);
+    font-size: .875rem;
+}
+
+/* navbar account avatar */
+.gms-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bs-secondary-bg);
+    border: 1px solid var(--bs-border-color);
+    flex: 0 0 auto;
+}
+
+@media (max-width: 1199.98px) {
+    .gms-avatar {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* footer contact details and social links */
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-social li {
+    margin: 0;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-size: 1.05rem;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: #ffffff;
+}

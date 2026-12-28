@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAl.Models;
+using GymManagementSystem.DAl.Models;
 using GymManagementSystem.DAL.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +23,7 @@ public class GymDbContext : IdentityDbContext<ApplicationUser>
             {
                 au.Property(a => a.FristName).HasColumnType("varchar").HasMaxLength(50);
                 au.Property(a => a.LastName).HasColumnType("varchar").HasMaxLength(50);
+                au.Property(a => a.Photo).HasColumnType("varchar").HasMaxLength(300);
                 au.HasQueryFilter(u => !u.IsDeleted);
             }
             );

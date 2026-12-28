@@ -13,5 +13,8 @@ public interface IMemberServices
     public Task<Result> UpdateMemberAsync(MemberToUpdateViewModel member);
     public Task<Result> DeleteMemberAsync(int? id);
     public Task<bool> IsMemberOwnedByUserAsync(int memberId, string userId);
+    public Task<int?> GetMemberIdForUserAsync(string userId);
+    public Task<bool> HasPhotoAsync(int memberId);
+    public Task<Result> UpdateMemberPhotoAsync(int memberId, Microsoft.AspNetCore.Http.IFormFile? photo, bool remove);
     public Task<IEnumerable<MemberForDropDownListViewModel>> GetMembersForDropDownListAsync();
 }

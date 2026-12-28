@@ -1,6 +1,8 @@
 using FluentValidation;
 using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
+using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
+using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.MVC.Controllers;
 using Microsoft.AspNetCore.Authorization;
@@ -18,13 +20,17 @@ public class AccountController : Controller
     private readonly IAccountServices _accountServices;
     private readonly IAccountProvisioningService _accountProvisioningService;
     private readonly ILogger<AccountController> _logger;
+    private readonly IMemberServices _memberServices;
+    private readonly IAttachmentServices _attachmentServices;
 
-    public AccountController(IAccountServices accountServices, IAccountProvisioningService accountProvisioningService, ILogger<AccountController> logger, IValidator<LoginViewModel> loginValidator)
+    public AccountController(IAccountServices accountServices, IAccountProvisioningService accountProvisioningService, ILogger<AccountController> logger, IValidator<LoginViewModel> loginValidator, IMemberServices memberServices, IAttachmentServices attachmentServices)
     {
         _accountServices = accountServices;
         _accountProvisioningService = accountProvisioningService;
         _logger = logger;
         _loginValidator = loginValidator;
+        _memberServices = memberServices;
+        _attachmentServices = attachmentServices;
     }
 
     public IActionResult Login()
@@ -113,13 +119,20 @@ public class AccountController : Controller
         }
 
         var roles = await _accountServices.GetRolesAsync(result.Value);
+        var memberId = await _memberServices.GetMemberIdForUserAsync(userId);
+        var hasPhoto = memberId is not null
+            ? await _memberServices.HasPhotoAsync(memberId.Value)
+            : !string.IsNullOrWhiteSpace(result.Value.Photo);
+
         return View(new ProfileViewModel
         {
             FullName = $"{result.Value.FristName} {result.Value.LastName}".Trim(),
             UserName = result.Value.UserName ?? string.Empty,
             Email = result.Value.Email ?? string.Empty,
             PhoneNumber = result.Value.PhoneNumber,
-            Roles = roles.ToList()
+            Roles = roles.ToList(),
+            MemberId = memberId,
+            HasPhoto = hasPhoto
         });
     }
 
@@ -168,6 +181,73 @@ public class AccountController : Controller
         TempData["SuccessMessage"] = "Your profile was updated.";
         if (!sync.Success)
             TempData["ErrorMessage"] = sync.error;
+        return RedirectToAction(nameof(Profile));
+    }
+
+    /// <summary>
+    /// The picture of the signed-in person: the member record first, then the account record,
+    /// then the neutral default icon. Works for every role.
+    /// </summary>
+    [Authorize]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Avatar()
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrWhiteSpace(userId))
+        {
+            var memberId = await _memberServices.GetMemberIdForUserAsync(userId);
+            if (memberId is not null)
+            {
+                var details = await _memberServices.GetMemberDetailsAsync(memberId.Value);
+                if (details.Success && details.Value is not null && !string.IsNullOrWhiteSpace(details.Value.Photo))
+                {
+                    var memberFile = _attachmentServices.GetAsync(details.Value.Photo, "MemberPhotos");
+                    if (memberFile is not null)
+                        return File(memberFile.Value.stream, memberFile.Value.contentType);
+                }
+            }
+
+            var user = await _accountServices.GetUserAsync(userId);
+            if (user.Success && user.Value is not null)
+            {
+                var file = _accountServices.GetPhotoFile(user.Value);
+                if (file is not null)
+                    return File(file.Value.stream, file.Value.contentType);
+            }
+        }
+
+        return DefaultAvatar();
+    }
+
+    private IActionResult DefaultAvatar()
+    {
+        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "default-avatar.svg");
+        if (!System.IO.File.Exists(path))
+            return NotFound();
+        return File(System.IO.File.ReadAllBytes(path), "image/svg+xml");
+    }
+
+    /// <summary>
+    /// Uploads or removes the picture of the signed-in person, for every role.
+    /// </summary>
+    [Authorize]
+    [HttpPost]
+    [RequestSizeLimit(6 * 1024 * 1024)]
+    public async Task<IActionResult> UpdatePhoto(IFormFile? photo, bool removePhoto)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+            return RedirectToAction(nameof(Login));
+
+        var memberId = await _memberServices.GetMemberIdForUserAsync(userId);
+        var result = memberId is not null
+            ? await _memberServices.UpdateMemberPhotoAsync(memberId.Value, photo, removePhoto)
+            : await _accountServices.UpdatePhotoAsync(userId, photo, removePhoto);
+
+        if (result.Success)
+            TempData["SuccessMessage"] = "Your profile picture was updated.";
+        else
+            TempData["ErrorMessage"] = result.error;
         return RedirectToAction(nameof(Profile));
     }
 

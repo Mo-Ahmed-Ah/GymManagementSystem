@@ -262,6 +262,72 @@ public class MemberServices : IMemberServices
                && string.Equals(member.ApplicationUserId, userId, StringComparison.Ordinal);
     }
 
+    public async Task<int?> GetMemberIdForUserAsync(string userId)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return null;
+        var members = await _unitOfWork.GetRepository<Member>().GetAllAsync();
+        return members.FirstOrDefault(m => string.Equals(m.ApplicationUserId, userId, StringComparison.Ordinal))?.Id;
+    }
+
+    public async Task<bool> HasPhotoAsync(int memberId)
+    {
+        var member = await _unitOfWork.GetRepository<Member>().GetByIdAsync(memberId);
+        return !string.IsNullOrWhiteSpace(member?.Photo);
+    }
+
+    public async Task<Result> UpdateMemberPhotoAsync(int memberId, Microsoft.AspNetCore.Http.IFormFile? photo, bool remove)
+    {
+        var member = await _unitOfWork.GetRepository<Member>().GetByIdAsync(memberId);
+        if (member is null)
+            return Result.NotFound("Member Not Found");
+
+        var photoError = ValidatePhoto(photo);
+        if (photoError is not null)
+            return Result.Validation(photoError);
+
+        string? uploadedPhoto = null;
+        var previousPhoto = member.Photo;
+        try
+        {
+            if (photo is not null && photo.Length > 0)
+            {
+                uploadedPhoto = await _attachmentServices.UploadFile(photo.OpenReadStream(), photo.FileName, "MemberPhotos");
+                if (string.IsNullOrWhiteSpace(uploadedPhoto))
+                    return Result.Validation("Only JPG, PNG or GIF pictures up to 5 MB can be used.");
+                member.Photo = uploadedPhoto;
+            }
+            else if (remove)
+            {
+                member.Photo = null;
+            }
+            else
+            {
+                return Result.Ok();
+            }
+
+            await _unitOfWork.GetRepository<Member>().UpdateAsync(member);
+            var saved = await _unitOfWork.SaveChangesAsync() > 0;
+            if (!saved)
+            {
+                if (uploadedPhoto is not null)
+                    await _attachmentServices.DeleteAsync(uploadedPhoto, "MemberPhotos");
+                return Result.Fail("The picture could not be saved.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(previousPhoto) && previousPhoto != member.Photo)
+                await _attachmentServices.DeleteAsync(previousPhoto, "MemberPhotos");
+
+            return Result.Ok();
+        }
+        catch
+        {
+            if (uploadedPhoto is not null)
+                await _attachmentServices.DeleteAsync(uploadedPhoto, "MemberPhotos");
+            return Result.Fail("Internal Server Error");
+        }
+    }
+
     public async Task<IEnumerable<MemberForDropDownListViewModel>> GetMembersForDropDownListAsync()
            => _mapper.Map<IEnumerable<MemberForDropDownListViewModel>>(await _unitOfWork.GetRepository<Member>().GetAllAsync());
 }

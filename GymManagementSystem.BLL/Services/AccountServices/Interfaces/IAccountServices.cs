@@ -13,4 +13,6 @@ public interface IAccountServices
     public Task<Result> DeleteAccountAsync(string userId);
     public Task<Result> ChangePasswordAsync(string userId, ChangePasswordViewModel model);
     public Task LogoutAsync();
+    public Task<Result> UpdatePhotoAsync(string userId, Microsoft.AspNetCore.Http.IFormFile? photo, bool remove);
+    public (Stream stream, string contentType)? GetPhotoFile(ApplicationUser user);
 }

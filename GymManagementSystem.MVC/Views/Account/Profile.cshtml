@@ -12,6 +12,23 @@
 }
 
 <div class="container mt-4">
+    @* Feedback for the profile picture and the account actions *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div id="Alert" class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <header class="profile-head">
@@ -21,6 +38,36 @@
                     <p class="profile-head__sub">@SharedLocalizer["Your account details and sign-in settings."]</p>
                 </div>
             </header>
+
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4 d-flex flex-wrap align-items-center gap-3 profile-photo">
+                    <img src="@Url.Action("Avatar", "Account")" alt="@SharedLocalizer["Profile picture"]" class="profile-photo__img" width="88" height="88" />
+                    <div class="profile-photo__actions">
+                        <strong class="d-block">@SharedLocalizer["Profile picture"]</strong>
+                        <span class="profile-photo__hint">@SharedLocalizer["JPG, PNG or GIF, up to 5 MB."]</span>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <form asp-action="UpdatePhoto" method="post" enctype="multipart/form-data" class="d-inline">
+                                <input type="file" name="photo" id="profilePhotoInput" accept="image/png,image/jpeg,image/gif" class="visually-hidden" />
+                                <button type="button" class="btn btn-fill btn-sm" id="profilePhotoPick">
+                                    <i class="bi bi-camera me-1"></i>@(Model.HasPhoto ? SharedLocalizer["Change photo"] : SharedLocalizer["Upload photo"])
+                                </button>
+                                <button type="submit" class="btn btn-outline btn-sm d-none" id="profilePhotoSave">
+                                    <i class="bi bi-check2 me-1"></i>@SharedLocalizer["Save"]
+                                </button>
+                            </form>
+                            @if (Model.HasPhoto)
+                            {
+                                <form asp-action="UpdatePhoto" method="post" class="d-inline">
+                                    <input type="hidden" name="removePhoto" value="true" />
+                                    <button type="submit" class="btn btn-outline btn-sm">
+                                        <i class="bi bi-trash3 me-1"></i>@SharedLocalizer["Remove photo"]
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-0">
@@ -61,3 +108,18 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var pick = document.getElementById('profilePhotoPick');
+            var input = document.getElementById('profilePhotoInput');
+            var save = document.getElementById('profilePhotoSave');
+            if (!pick || !input || !save) return;
+            pick.addEventListener('click', function () { input.click(); });
+            input.addEventListener('change', function () {
+                save.classList.toggle('d-none', !input.files || input.files.length === 0);
+            });
+        });
+    </script>
+}

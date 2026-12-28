@@ -406,4 +406,11 @@
   <data name="Everyday movements done properly: carry, squat, push and pull with control." xml:space="preserve"><value>حركات يومية تُؤدى بشكل صحيح: حمل وسكوات ودفع وسحب بتحكم.</value></data>
   <data name="Pad work, footwork and combinations that build timing as much as fitness." xml:space="preserve"><value>تدريب على البادس وحركة قدم وتوليفات تبني التوقيت بقدر ما تبني اللياقة.</value></data>
   <data name="Longer sessions that raise your work capacity, so the last round looks as sharp as the first." xml:space="preserve"><value>جلسات أطول ترفع قدرتك على العمل، فيبقى آخر جولة بنفس حدة الأولى.</value></data>
+  <data name="Profile picture" xml:space="preserve"><value>الصورة الشخصية</value></data>
+  <data name="JPG, PNG or GIF, up to 5 MB." xml:space="preserve"><value>JPG أو PNG أو GIF، بحد أقصى ٥ ميجابايت.</value></data>
+  <data name="Change photo" xml:space="preserve"><value>تغيير الصورة</value></data>
+  <data name="Upload photo" xml:space="preserve"><value>رفع صورة</value></data>
+  <data name="Remove photo" xml:space="preserve"><value>إزالة الصورة</value></data>
+  <data name="14 El Geish Road, Smouha" xml:space="preserve"><value>١٤ شارع الجيش، سموحة</value></data>
+  <data name="Alexandria, Egypt" xml:space="preserve"><value>الإسكندرية، مصر</value></data>
 </root>
