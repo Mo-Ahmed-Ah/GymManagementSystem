@@ -15,7 +15,10 @@
     {
         new { Title = "Strength & Conditioning", Text = "Barbell basics, progressive overload, and a plan that adds weight safely.", Image = "workout 1.png" },
         new { Title = "HIIT & Cardio", Text = "Short, sharp intervals that build stamina without eating your whole evening.", Image = "workout 2.png" },
-        new { Title = "Mobility & Recovery", Text = "Stretching, core work and recovery sessions that keep you training.", Image = "workout 3.png" }
+        new { Title = "Mobility & Recovery", Text = "Stretching, core work and recovery sessions that keep you training.", Image = "workout 3.png" },
+        new { Title = "Functional Training", Text = "Everyday movements done properly: carry, squat, push and pull with control.", Image = "whyus-1.png" },
+        new { Title = "Boxing & Kickboxing", Text = "Pad work, footwork and combinations that build timing as much as fitness.", Image = "whyus-2.png" },
+        new { Title = "Endurance Training", Text = "Longer sessions that raise your work capacity, so the last round looks as sharp as the first.", Image = "whyus-3.png" }
     };
 }
 <div class="dashboard-head mt-4 mb-3">
@@ -135,12 +138,12 @@
                 <p class="text-white fw-bolder fs-2 mb-4">@SharedLocalizer["Transform your body with our dynamic workouts"]</p>
             </div>
 
-            <div class="gms-carousel" data-carousel data-interval="5000"
-                 aria-roledescription="carousel" aria-label="@SharedLocalizer["Workouts"]">
-                <div class="gms-carousel__viewport" data-carousel-viewport tabindex="0">
+            <div class="gms-scroll-row" data-scroll-row>
+                <div class="gms-scroll-row__track" data-scroll-track tabindex="0" role="region"
+                     aria-label="@SharedLocalizer["Workouts"]">
                     @foreach (var workout in workouts)
                     {
-                        <div class="gms-slide" data-carousel-slide>
+                        <div class="gms-scroll-row__item">
                             <div class="card gms-workout-card h-100">
                                 <img src="~/images/@workout.Image" class="card-img-top" alt="@SharedLocalizer[workout.Title]" />
                                 <footer class="card-footer bg-white">
@@ -153,17 +156,9 @@
                     }
                 </div>
 
-                <button type="button" class="gms-carousel__arrow gms-carousel__arrow--prev" data-carousel-prev
-                        aria-label="@SharedLocalizer["Previous"]">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="gms-carousel__arrow gms-carousel__arrow--next" data-carousel-next
-                        aria-label="@SharedLocalizer["Next"]">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>
-
-                <div class="gms-carousel__dots" data-carousel-dots role="tablist"
-                     aria-label="@SharedLocalizer["Workouts"]"></div>
+                <div class="gms-scroll-row__bar" data-scroll-bar aria-hidden="true">
+                    <span class="gms-scroll-row__thumb" data-scroll-thumb></span>
+                </div>
             </div>
         </div>
     </section>

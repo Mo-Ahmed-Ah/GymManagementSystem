@@ -400,4 +400,10 @@
   <data name="Your account details and sign-in settings." xml:space="preserve"><value>بيانات حسابك وإعدادات تسجيل الدخول.</value></data>
   <data name="Your records stay, but the account stops working and you are signed out." xml:space="preserve"><value>تبقى سجلاتك، لكن الحساب يتوقف عن العمل ويتم تسجيل خروجك.</value></data>
   <data name="Unknown" xml:space="preserve"><value>غير محدد</value></data>
+  <data name="Functional Training" xml:space="preserve"><value>التدريب الوظيفي</value></data>
+  <data name="Boxing &amp; Kickboxing" xml:space="preserve"><value>ملاكمة وكيك بوكسينج</value></data>
+  <data name="Endurance Training" xml:space="preserve"><value>تدريب التحمل</value></data>
+  <data name="Everyday movements done properly: carry, squat, push and pull with control." xml:space="preserve"><value>حركات يومية تُؤدى بشكل صحيح: حمل وسكوات ودفع وسحب بتحكم.</value></data>
+  <data name="Pad work, footwork and combinations that build timing as much as fitness." xml:space="preserve"><value>تدريب على البادس وحركة قدم وتوليفات تبني التوقيت بقدر ما تبني اللياقة.</value></data>
+  <data name="Longer sessions that raise your work capacity, so the last round looks as sharp as the first." xml:space="preserve"><value>جلسات أطول ترفع قدرتك على العمل، فيبقى آخر جولة بنفس حدة الأولى.</value></data>
 </root>

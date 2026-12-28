@@ -1011,102 +1011,98 @@ body {
     }
 }
 
-/* ---------- landing carousel ---------- */
+/* ---------- landing page: the workouts strip scrolls sideways ---------- */
 
-.gms-carousel {
-    position: relative;
-    padding-inline: 2.5rem;
-}
-
-.gms-carousel__viewport {
+.gms-scroll-row__track {
     display: flex;
     gap: 1rem;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    padding-block: .35rem .25rem;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    /* the drawn bar below is the visible one, in every browser and on phones */
     scrollbar-width: none;
     -ms-overflow-style: none;
-    padding-block: .35rem 1rem;
-    cursor: grab;
 }
 
-.gms-carousel__viewport::-webkit-scrollbar {
+.gms-scroll-row__track::-webkit-scrollbar {
     display: none;
 }
 
-.gms-carousel__viewport.is-dragging {
+.gms-scroll-row__track.is-dragging {
     scroll-snap-type: none;
+    scroll-behavior: auto;
     cursor: grabbing;
 }
 
-.gms-slide {
+.gms-scroll-row__item {
     flex: 0 0 calc((100% - 2rem) / 3);
     scroll-snap-align: start;
+    padding-bottom: .15rem;
 }
 
 @media (max-width: 991.98px) {
-    .gms-slide {
+    .gms-scroll-row__item {
         flex-basis: calc((100% - 1rem) / 2);
     }
 }
 
 @media (max-width: 575.98px) {
-    .gms-carousel {
-        padding-inline: 1.75rem;
-    }
-
-    .gms-slide {
+    .gms-scroll-row__item {
         flex-basis: 100%;
     }
 }
 
-.gms-carousel__arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--app-surface);
-    color: var(--app-text);
-    border: 1px solid var(--app-border);
-    box-shadow: var(--app-shadow);
-    z-index: 2;
-}
-
-.gms-carousel__arrow:hover {
-    background-color: var(--primary-color);
-    color: #fff;
-    border-color: var(--primary-color);
-}
-
-.gms-carousel__arrow--prev { inset-inline-start: 0; }
-.gms-carousel__arrow--next { inset-inline-end: 0; }
-
-.gms-carousel__dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 1rem;
-}
-
-.gms-carousel__dot {
-    width: 10px;
+/* the bar itself: always drawn, themed, draggable */
+.gms-scroll-row__bar {
+    position: relative;
     height: 10px;
-    border-radius: 50%;
-    background-color: var(--app-muted);
-    opacity: .5;
-    transition: width .25s ease, background-color .25s ease, opacity .25s ease;
+    margin-top: .35rem;
+    border-radius: 100px;
+    background-color: rgba(15, 23, 42, .14);
+    cursor: pointer;
+    touch-action: none;
+    transition: background-color .2s ease;
 }
 
-.gms-carousel__dot.active {
-    width: 30px;
+.gms-scroll-row__bar:hover {
+    background-color: rgba(15, 23, 42, .22);
+}
+
+[data-bs-theme="dark"] .gms-scroll-row__bar {
+    background-color: rgba(255, 255, 255, .18);
+}
+
+[data-bs-theme="dark"] .gms-scroll-row__bar:hover {
+    background-color: rgba(255, 255, 255, .26);
+}
+
+.gms-scroll-row__bar[hidden] {
+    display: none;
+}
+
+.gms-scroll-row__thumb {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 30%;
     border-radius: 100px;
     background-color: var(--primary-color);
-    opacity: 1;
+    cursor: grab;
+}
+
+[data-bs-theme="dark"] .gms-scroll-row__thumb {
+    background-color: #9ea4ff;
+}
+
+.gms-scroll-row__bar.is-dragging .gms-scroll-row__thumb {
+    cursor: grabbing;
 }
 
 /* ---------- landing page: dark mode clean-up ---------- */

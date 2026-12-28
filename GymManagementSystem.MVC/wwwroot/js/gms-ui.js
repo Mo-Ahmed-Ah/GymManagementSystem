@@ -23,163 +23,133 @@
         paint();
     }
 
-    /* ---------- carousel: autoplay, drag, arrows and dots ---------- */
-    function initCarousel(root) {
-        var viewport = root.querySelector('[data-carousel-viewport]');
-        var slides = Array.prototype.slice.call(root.querySelectorAll('[data-carousel-slide]'));
-        var dotsBox = root.querySelector('[data-carousel-dots]');
-        var prev = root.querySelector('[data-carousel-prev]');
-        var next = root.querySelector('[data-carousel-next]');
-        if (!viewport || slides.length === 0) return;
+    /* ---------- workouts strip: a drawn scroll bar plus mouse dragging ---------- */
+    function initScrollRow(root) {
+        var track = root.querySelector('[data-scroll-track]');
+        var bar = root.querySelector('[data-scroll-bar]');
+        var thumb = root.querySelector('[data-scroll-thumb]');
+        if (!track || !bar || !thumb) return;
 
-        var interval = parseInt(root.getAttribute('data-interval'), 10) || 5000;
-        var timer = null;
-        var index = 0;
-        var paused = false;
-
-        if (dotsBox) {
-            dotsBox.innerHTML = '';
-            slides.forEach(function (slide, i) {
-                var dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'gms-carousel__dot';
-                dot.setAttribute('aria-label', String(i + 1));
-                dot.addEventListener('click', function () {
-                    goTo(i, true);
-                });
-                dotsBox.appendChild(dot);
-            });
-        }
-
-        function dots() {
-            return dotsBox ? Array.prototype.slice.call(dotsBox.children) : [];
-        }
-
-        function isRtl() {
-            return getComputedStyle(viewport).direction === 'rtl';
-        }
-
-        function isRtl() {
-            return getComputedStyle(viewport).direction === 'rtl';
-        }
-
-        function nearestIndex() {
-            var box = viewport.getBoundingClientRect();
-            var best = 0;
-            var bestDistance = Infinity;
-            slides.forEach(function (slide, i) {
-                var rect = slide.getBoundingClientRect();
-                var distance = isRtl() ? Math.abs(rect.right - box.right) : Math.abs(rect.left - box.left);
-                if (distance < bestDistance) {
-                    bestDistance = distance;
-                    best = i;
-                }
-            });
-            return best;
-        }
-
-        function paintDots() {
-            var all = dots();
-            all.forEach(function (dot, i) {
-                dot.classList.toggle('active', i === index);
-                dot.setAttribute('aria-current', i === index ? 'true' : 'false');
-            });
-        }
-
-        // Scroll only the card row. scrollIntoView used to drag the whole page
-        // with it, which is what made the page jump while scrolling.
-        function goTo(i, fromUser) {
-            index = (i + slides.length) % slides.length;
-            var box = viewport.getBoundingClientRect();
-            var rect = slides[index].getBoundingClientRect();
-            var delta = isRtl() ? (rect.right - box.right) : (rect.left - box.left);
-            viewport.scrollTo({ left: viewport.scrollLeft + delta, behavior: 'smooth' });
-            paintDots();
-            if (fromUser) restart();
-        }
-
-        function step(delta, fromUser) {
-            goTo(index + delta, fromUser);
-        }
-
-        function start() {
-            stop();
-            timer = window.setInterval(function () {
-                if (paused || document.hidden || !inView) return;
-                step(1, false);
-            }, interval);
-        }
-
-        function stop() {
-            if (timer) window.clearInterval(timer);
-            timer = null;
-        }
-
-        function restart() {
-            start();
-        }
-
-        var inView = true;
-        if (window.IntersectionObserver) {
-            new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) { inView = entry.isIntersecting; });
-            }, { threshold: 0.15 }).observe(root);
-        }
-
-        if (prev) prev.addEventListener('click', function () { step(-1, true); });
-        if (next) next.addEventListener('click', function () { step(1, true); });
-
-        viewport.addEventListener('scroll', function () {
-            var found = nearestIndex();
-            if (found !== index) {
-                index = found;
-                paintDots();
-            }
-        }, { passive: true });
-
-        root.addEventListener('mouseenter', function () { paused = true; });
-        root.addEventListener('mouseleave', function () { paused = false; });
-        root.addEventListener('focusin', function () { paused = true; });
-        root.addEventListener('focusout', function () { paused = false; });
-
-        // Mouse drag. Touch already scrolls natively through scroll-snap.
         var dragging = false;
+        var barDragging = false;
+        var moved = false;
         var startX = 0;
         var startScroll = 0;
-        viewport.addEventListener('pointerdown', function (event) {
-            if (event.pointerType !== 'mouse') return;
+
+        function isRtl() {
+            return getComputedStyle(track).direction === 'rtl';
+        }
+
+        function maxScroll() {
+            return track.scrollWidth - track.clientWidth;
+        }
+
+        // The thumb shows how much of the row is on screen and where we are in it.
+        function paint() {
+            var max = maxScroll();
+            if (max <= 1) {
+                bar.hidden = true;
+                return;
+            }
+            bar.hidden = false;
+            var width = Math.max(track.clientWidth / track.scrollWidth * 100, 12);
+            var progress = Math.min(Math.max(Math.abs(track.scrollLeft) / max, 0), 1);
+            thumb.style.width = width + '%';
+            thumb.style.insetInlineStart = (progress * (100 - width)) + '%';
+        }
+
+        // Where the pointer is along the bar, from the edge the row starts at.
+        function progressAt(clientX) {
+            var rect = bar.getBoundingClientRect();
+            var x = isRtl() ? rect.right - clientX : clientX - rect.left;
+            return Math.min(Math.max(x / rect.width, 0), 1);
+        }
+
+        function scrollToProgress(progress) {
+            var max = maxScroll();
+            if (max <= 1) return;
+            track.scrollLeft = (isRtl() ? -1 : 1) * progress * max;
+        }
+
+        bar.addEventListener('pointerdown', function (event) {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            barDragging = true;
+            bar.classList.add('is-dragging');
+            track.classList.add('is-dragging');
+            bar.setPointerCapture(event.pointerId);
+            scrollToProgress(progressAt(event.clientX));
+            paint();
+        });
+
+        bar.addEventListener('pointermove', function (event) {
+            if (!barDragging) return;
+            scrollToProgress(progressAt(event.clientX));
+            paint();
+        });
+
+        function endBarDrag() {
+            if (!barDragging) return;
+            barDragging = false;
+            bar.classList.remove('is-dragging');
+            track.classList.remove('is-dragging');
+        }
+
+        bar.addEventListener('pointerup', endBarDrag);
+        bar.addEventListener('pointercancel', endBarDrag);
+
+        // Dragging the row itself with the mouse; touch scrolls natively.
+        track.addEventListener('pointerdown', function (event) {
+            if (event.pointerType !== 'mouse' || event.button !== 0 || maxScroll() <= 1) return;
+            // stop the browser from starting a text selection while the row is dragged
+            event.preventDefault();
             dragging = true;
-            paused = true;
+            moved = false;
             startX = event.clientX;
-            startScroll = viewport.scrollLeft;
-            viewport.classList.add('is-dragging');
+            startScroll = track.scrollLeft;
+            track.classList.add('is-dragging');
         });
+
         window.addEventListener('pointermove', function (event) {
-            if (!dragging) return;
+            if (!dragging || barDragging) return;
             var delta = event.clientX - startX;
-            viewport.scrollLeft = startScroll + (isRtl() ? delta : -delta);
+            if (Math.abs(delta) > 3) moved = true;
+            // In RTL the row starts at the right edge, so the same gesture goes the other way.
+            track.scrollLeft = startScroll + (isRtl() ? delta : -delta);
+            paint();
         });
-        window.addEventListener('pointerup', function () {
+
+        function endDrag() {
             if (!dragging) return;
             dragging = false;
-            paused = false;
-            viewport.classList.remove('is-dragging');
-            index = nearestIndex();
-            paintDots();
-            restart();
+            track.classList.remove('is-dragging');
+            paint();
+        }
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        window.addEventListener('blur', endDrag);
+
+        // A drag must not open the card link it started on.
+        track.addEventListener('click', function (event) {
+            if (!moved) return;
+            moved = false;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
+
+        // Without this Chrome drags the artwork itself instead of the row.
+        track.addEventListener('dragstart', function (event) {
+            event.preventDefault();
         });
 
-        // Keyboard support when the track has focus.
-        viewport.addEventListener('keydown', function (event) {
-            if (event.key === 'ArrowRight') { step(isRtl() ? -1 : 1, true); }
-            if (event.key === 'ArrowLeft') { step(isRtl() ? 1 : -1, true); }
-        });
-
-        index = nearestIndex();
-        paintDots();
-        start();
+        track.addEventListener('scroll', paint, { passive: true });
+        window.addEventListener('resize', paint);
+        if (window.ResizeObserver) {
+            new ResizeObserver(paint).observe(track);
+        }
+        paint();
     }
-
 
     /* ---------- confirmation modal: replaces window.confirm ---------- */
     var modalResolve = null;
@@ -318,7 +288,7 @@
     function init() {
         initHeader();
         initConfirm();
-        Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), initCarousel);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-scroll-row]'), initScrollRow);
     }
 
     if (document.readyState === 'loading') {
