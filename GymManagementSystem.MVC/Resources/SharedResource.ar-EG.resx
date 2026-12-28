@@ -413,4 +413,7 @@
   <data name="Remove photo" xml:space="preserve"><value>إزالة الصورة</value></data>
   <data name="14 El Geish Road, Smouha" xml:space="preserve"><value>١٤ شارع الجيش، سموحة</value></data>
   <data name="Alexandria, Egypt" xml:space="preserve"><value>الإسكندرية، مصر</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Members, coaches and the sessions on the floor, at a glance" xml:space="preserve"><value>الأعضاء والمدربون والحصص، نظرة سريعة</value></data>
+  <data name="Everyone on the gym floor, their plan and their contact details" xml:space="preserve"><value>كل الأعضاء وخططهم وبيانات التواصل</value></data>
 </root>

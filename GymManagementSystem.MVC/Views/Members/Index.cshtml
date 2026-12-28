@@ -3,7 +3,7 @@
     ViewData["Title"] = SharedLocalizer["Members"].Value;
 }
 
-<div class="container">
+<div class="gms-page">
     <main role="main" class="pb-3">
 
         @* Alert Messages *@
@@ -27,9 +27,17 @@
         }
         <partial name="_NewLoginAlert" />
 
-        <div class="container">
-            <header class="d-flex justify-content-end mt-5 mb-4 align-items-center">
-                <a asp-controller="Members" asp-action="Create" class="btn btn-fill fw-medium rounded-pill px-3 py-3"> + @SharedLocalizer["Add Member"] </a>
+        <div class="gms-page">
+            <header class="gms-page-head">
+                <div class="gms-page-head__text">
+                    <h1 class="gms-page-head__title">@SharedLocalizer["Members"]</h1>
+                    <p class="gms-page-head__sub">@SharedLocalizer["Everyone on the gym floor, their plan and their contact details"]</p>
+                </div>
+                <div class="gms-page-head__actions">
+                    <a asp-controller="Members" asp-action="Create" class="btn btn-fill">
+                        <i class="bi bi-plus-lg"></i>@SharedLocalizer["Add Member"]
+                    </a>
+                </div>
             </header>
 
             @* Page Content*@

@@ -21,43 +21,55 @@
         new { Title = "Endurance Training", Text = "Longer sessions that raise your work capacity, so the last round looks as sharp as the first.", Image = "whyus-3.png" }
     };
 }
-<div class="dashboard-head mt-4 mb-3">
-    <h2 class="text-primary-color mb-1">@SharedLocalizer["Home"]</h2>
-</div>
+<header class="gms-page-head">
+    <div class="gms-page-head__text">
+        <h1 class="gms-page-head__title">@SharedLocalizer["Dashboard"]</h1>
+        <p class="gms-page-head__sub">@SharedLocalizer["Members, coaches and the sessions on the floor, at a glance"]</p>
+    </div>
+    <div class="gms-page-head__actions">
+        <span class="gms-date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("ddd, d MMM yyyy")</span>
+    </div>
+</header>
 
 <div class="stat-grid mb-4">
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-people-fill"></i></span>
             <span class="stat-number d-block">@Model.TotalMembers</span>
             <span class="stat-label">@SharedLocalizer["Total Members"]</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-person-check-fill"></i></span>
             <span class="stat-number d-block">@Model.ActiveMembers</span>
             <span class="stat-label">@SharedLocalizer["Active Members"]</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-person-badge-fill"></i></span>
             <span class="stat-number d-block">@Model.TotalTrainers</span>
             <span class="stat-label">@SharedLocalizer["Trainers"]</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-calendar-event"></i></span>
             <span class="stat-number d-block">@Model.UpcomingSessions</span>
             <span class="stat-label">@SharedLocalizer["Upcoming Sessions"]</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-broadcast"></i></span>
             <span class="stat-number d-block">@Model.OngoingSessions</span>
             <span class="stat-label">@SharedLocalizer["Ongoing Sessions"]</span>
         </div>
     </div>
     <div class="stat-card">
         <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-check2-circle"></i></span>
             <span class="stat-number d-block">@Model.CompletedSessions</span>
             <span class="stat-label">@SharedLocalizer["Completed Sessions"]</span>
         </div>
