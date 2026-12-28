@@ -48,13 +48,16 @@
     <link rel="stylesheet" href="~/css/language-picker.css" />
     <link rel="stylesheet" href="~/css/theme.css" />
     <link rel="stylesheet" href="~/css/redesign.css" />
-    <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}})();</script>
+    <link rel="stylesheet" href="~/css/round2.css" />
+    <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('r2-motion');}}catch(e){}})();</script>
     <script src="~/js/theme.js" defer></script>
     <script src="~/js/gms-ui.js" defer></script>
+    <script src="~/js/motion.js" defer></script>
     <title>@SharedLocalizer["Power Fitness"] | @ViewData["Title"]</title>
 </head>
 
 <body>
+    <div id="gmsProgress" aria-hidden="true"></div>
     <header class="gms-header" id="gmsHeader">
         <!-- ^ navbar -->
         <nav class="navbar navbar-expand-xl">
