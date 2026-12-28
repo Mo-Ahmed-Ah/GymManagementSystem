@@ -999,8 +999,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* The tagline strip is a slow, continuous, non-flashing decoration and it is
+       part of the page's identity, so it keeps moving for reduced-motion users,
+       just at a calmer speed. Everything else stays still. */
     .gms-marquee__track {
-        animation: none;
+        animation-duration: 90s;
     }
 }
 

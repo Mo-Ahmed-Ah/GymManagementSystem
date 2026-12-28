@@ -232,7 +232,8 @@ public class AccountController : Controller
     /// </summary>
     [Authorize]
     [HttpPost]
-    [RequestSizeLimit(6 * 1024 * 1024)]
+    [RequestSizeLimit(25 * 1024 * 1024)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 25 * 1024 * 1024)]
     public async Task<IActionResult> UpdatePhoto(IFormFile? photo, bool removePhoto)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

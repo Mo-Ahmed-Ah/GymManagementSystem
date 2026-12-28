@@ -1710,3 +1710,13 @@ section.about {
         align-items: center;
     }
 }
+
+/* The tagline strip keeps its slow drift even when the system asks for reduced
+   motion (it is decorative, continuous and never flashes); everything else
+   stays still under that preference. */
+@media (prefers-reduced-motion: reduce) {
+    .gms-marquee__track {
+        animation-duration: 90s !important;
+        animation-iteration-count: infinite !important;
+    }
+}

@@ -416,4 +416,6 @@
   <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
   <data name="Members, coaches and the sessions on the floor, at a glance" xml:space="preserve"><value>الأعضاء والمدربون والحصص، نظرة سريعة</value></data>
   <data name="Everyone on the gym floor, their plan and their contact details" xml:space="preserve"><value>كل الأعضاء وخططهم وبيانات التواصل</value></data>
+  <data name="The picture is larger than 5 MB. Choose a smaller one." xml:space="preserve"><value>الصورة أكبر من ٥ ميجابايت. اختار صورة أصغر.</value></data>
+  <data name="Only JPG, PNG or GIF pictures can be used." xml:space="preserve"><value>ينفع تستخدم صور JPG أو PNG أو GIF بس.</value></data>
 </root>

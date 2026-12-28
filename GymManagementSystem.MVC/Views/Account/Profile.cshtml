@@ -46,7 +46,7 @@
                         <strong class="d-block">@SharedLocalizer["Profile picture"]</strong>
                         <span class="profile-photo__hint">@SharedLocalizer["JPG, PNG or GIF, up to 5 MB."]</span>
                         <div class="d-flex flex-wrap gap-2 mt-2">
-                            <form asp-action="UpdatePhoto" method="post" enctype="multipart/form-data" class="d-inline">
+                            <form asp-action="UpdatePhoto" method="post" enctype="multipart/form-data" class="d-inline" id="profilePhotoForm">
                                 <input type="file" name="photo" id="profilePhotoInput" accept="image/png,image/jpeg,image/gif" class="visually-hidden" />
                                 <button type="button" class="btn btn-fill btn-sm" id="profilePhotoPick">
                                     <i class="bi bi-camera me-1"></i>@(Model.HasPhoto ? SharedLocalizer["Change photo"] : SharedLocalizer["Upload photo"])
@@ -65,6 +65,7 @@
                                 </form>
                             }
                         </div>
+                        <div class="text-danger small mt-2 d-none" id="profilePhotoError" role="alert"></div>
                     </div>
                 </div>
             </div>
@@ -115,10 +116,46 @@
             var pick = document.getElementById('profilePhotoPick');
             var input = document.getElementById('profilePhotoInput');
             var save = document.getElementById('profilePhotoSave');
+            var error = document.getElementById('profilePhotoError');
+            var maxBytes = 5 * 1024 * 1024;
+            var allowed = ['image/jpeg', 'image/png', 'image/gif'];
             if (!pick || !input || !save) return;
+
+            function showError(message) {
+                if (!error) return;
+                error.textContent = message;
+                error.classList.remove('d-none');
+            }
+
+            function clearError() {
+                if (!error) return;
+                error.textContent = '';
+                error.classList.add('d-none');
+            }
+
             pick.addEventListener('click', function () { input.click(); });
+
             input.addEventListener('change', function () {
-                save.classList.toggle('d-none', !input.files || input.files.length === 0);
+                var file = input.files && input.files.length ? input.files[0] : null;
+                if (!file) {
+                    save.classList.add('d-none');
+                    clearError();
+                    return;
+                }
+                if (allowed.indexOf(file.type) === -1) {
+                    input.value = '';
+                    save.classList.add('d-none');
+                    showError('@SharedLocalizer["Only JPG, PNG or GIF pictures can be used."]');
+                    return;
+                }
+                if (file.size > maxBytes) {
+                    input.value = '';
+                    save.classList.add('d-none');
+                    showError('@SharedLocalizer["The picture is larger than 5 MB. Choose a smaller one."]');
+                    return;
+                }
+                clearError();
+                save.classList.remove('d-none');
             });
         });
     </script>
