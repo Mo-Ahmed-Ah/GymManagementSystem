@@ -2,6 +2,7 @@
 @{
 
     ViewData["Title"] = SharedLocalizer["Home"].Value;
+    ViewData["PfTheme"] = true;
 
     var features = new[]
     {
@@ -21,9 +22,31 @@
         new { Title = "Endurance Training", Text = "Longer sessions that raise your work capacity, so the last round looks as sharp as the first.", Image = "whyus-3.png" }
     };
 }
-<header class="gms-page-head">
+<section class="pf-hero" aria-label="@SharedLocalizer["Power Fitness"]">
+    <div class="pf-hero__media">
+        <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1920"
+             alt="" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="pf-hero__inner">
+        <span class="pf-hero__kicker">@SharedLocalizer["Power Fitness"]</span>
+        <h1 class="pf-hero__title">
+            @SharedLocalizer["Empowering you to achieve"] <em>@SharedLocalizer["your fitness"]</em> @SharedLocalizer["goals"]
+        </h1>
+        <p class="pf-hero__text">
+            @SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]
+        </p>
+        <div class="pf-hero__actions">
+            <a class="btn btn-fill" href="#dashboard">@SharedLocalizer["Get Started"]</a>
+            <a class="pf-hero__scroll" href="#workouts">
+                <i class="bi bi-arrow-down-short" aria-hidden="true"></i>@SharedLocalizer["Workouts"]
+            </a>
+        </div>
+    </div>
+</section>
+
+<header class="gms-page-head" id="dashboard">
     <div class="gms-page-head__text">
-        <h1 class="gms-page-head__title">@SharedLocalizer["Dashboard"]</h1>
+        <h2 class="gms-page-head__title">@SharedLocalizer["Dashboard"]</h2>
         <p class="gms-page-head__sub">@SharedLocalizer["Members, coaches and the sessions on the floor, at a glance"]</p>
     </div>
     <div class="gms-page-head__actions">
@@ -143,7 +166,7 @@
 
 
     <!-- ^ workout section -->
-    <section class="workout">
+    <section class="workout" id="workouts">
         <div class="container">
             <div class="title">
                 <h2>@SharedLocalizer["Workouts"]</h2>
@@ -228,8 +251,6 @@
     </section>
 </main>
 <footer class="site-footer">
-    <partial name="_Tagline" />
-
     <div class="footer-content">
         <div class="container">
             <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4 g-md-5">

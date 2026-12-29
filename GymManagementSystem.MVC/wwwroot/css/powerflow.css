@@ -1,0 +1,1347 @@
+/* ============================================================================
+   PowerFlow identity, adapted for this app (Dec 2026).
+   Loaded last, and only switched on for the screens that carry the "pf" body
+   class. Near-black surfaces, one red accent, very large tight display type,
+   photography under dark overlays, small uppercase navigation.
+   Dark is the default; the light palette below keeps the same bones.
+   ========================================================================= */
+
+/* ---------- 1. Palette ---------- */
+
+body.pf {
+    --pf-black: #070708;
+    --pf-surface: #0f0f11;
+    --pf-surface-2: #141417;
+    --pf-surface-3: #1b1b1f;
+    --pf-line: rgba(255, 255, 255, .09);
+    --pf-line-strong: rgba(255, 255, 255, .16);
+    --pf-ink: #f6f5f3;
+    --pf-ink-2: #d7d5d1;
+    --pf-muted: #9a9aa0;
+    --pf-red: #e23a2e;
+    --pf-red-2: #ff5346;
+    --pf-photo-overlay: linear-gradient(180deg, rgba(7, 7, 8, .35) 0%, rgba(7, 7, 8, .55) 45%, rgba(7, 7, 8, .92) 100%);
+
+    --gms-bg: var(--pf-black);
+    --gms-surface: var(--pf-surface);
+    --gms-surface-2: var(--pf-surface-2);
+    --gms-surface-3: var(--pf-surface-3);
+    --gms-ink: var(--pf-ink);
+    --gms-ink-2: var(--pf-ink-2);
+    --gms-muted: var(--pf-muted);
+    --gms-border: var(--pf-line);
+    --gms-border-strong: var(--pf-line-strong);
+    --gms-primary: var(--pf-red);
+    --gms-primary-hover: var(--pf-red-2);
+    --gms-primary-ink: #ffd9d5;
+    --gms-primary-soft: rgba(226, 58, 46, .14);
+    --gms-accent: var(--pf-red-2);
+    --gms-accent-soft: rgba(255, 83, 70, .12);
+    --gms-ring: rgba(226, 58, 46, .45);
+    --gms-radius-sm: 4px;
+    --gms-radius: 6px;
+    --gms-radius-lg: 8px;
+    --gms-shadow-xs: none;
+    --gms-shadow-sm: 0 1px 0 rgba(255, 255, 255, .04);
+    --gms-shadow-md: 0 24px 60px -30px rgba(0, 0, 0, .9);
+    --gms-shadow-lg: 0 40px 90px -40px rgba(0, 0, 0, .95);
+    --font-display: 'Rubik', 'Baloo Thambi 2', system-ui, sans-serif;
+
+    --primary-color: var(--pf-red);
+    --black-alternative: var(--pf-ink);
+    --app-surface: var(--pf-surface);
+    --app-surface-2: var(--pf-surface-2);
+    --app-text: var(--pf-ink);
+    --app-muted: var(--pf-muted);
+    --app-border: var(--pf-line);
+
+    --bs-primary: #e23a2e;
+    --bs-primary-rgb: 226, 58, 46;
+    --bs-body-bg: var(--pf-black);
+    --bs-body-color: var(--pf-ink);
+    --bs-body-color-rgb: 246, 245, 243;
+    --bs-border-color: var(--pf-line);
+    --bs-secondary-color: var(--pf-muted);
+    --bs-emphasis-color: var(--pf-ink);
+    --bs-link-color: var(--pf-ink);
+    --bs-link-hover-color: var(--pf-red-2);
+    --bs-tertiary-bg: var(--pf-surface-2);
+    --bs-secondary-bg: var(--pf-surface-2);
+
+    background-color: var(--pf-black);
+    background-image: none;
+    color: var(--pf-ink);
+    font-family: var(--font-ui);
+}
+
+/* Light: same skeleton, paper instead of ink. */
+html:not([data-bs-theme="dark"]) body.pf {
+    --pf-black: #f6f4f0;
+    --pf-surface: #ffffff;
+    --pf-surface-2: #faf8f5;
+    --pf-surface-3: #f0ece6;
+    --pf-line: rgba(11, 11, 12, .10);
+    --pf-line-strong: rgba(11, 11, 12, .20);
+    --pf-ink: #0b0b0c;
+    --pf-ink-2: #2b2b2e;
+    --pf-muted: #6b6b70;
+    --pf-photo-overlay: linear-gradient(180deg, rgba(7, 7, 8, .30) 0%, rgba(7, 7, 8, .60) 45%, rgba(7, 7, 8, .88) 100%);
+    background-color: var(--pf-black);
+}
+
+body.pf ::selection {
+    background: rgba(226, 58, 46, .28);
+    color: var(--pf-ink);
+}
+
+/* ---------- 2. Type ---------- */
+
+body.pf h1, body.pf h2, body.pf h3, body.pf h4, body.pf h5,
+body.pf .display-1, body.pf .display-2, body.pf .display-3,
+body.pf .display-4, body.pf .display-5, body.pf .display-6 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: .94;
+    color: var(--pf-ink);
+}
+
+body.pf p, body.pf li, body.pf label {
+    color: var(--pf-ink-2);
+}
+
+body.pf .gms-main {
+    padding-block: 0 clamp(2rem, 5vw, 4rem);
+}
+
+/* ---------- 3. Header and navigation ---------- */
+
+body.pf .gms-header {
+    background: color-mix(in srgb, var(--pf-black) 82%, transparent);
+    border-bottom: 1px solid var(--pf-line);
+    border-image: none;
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(16px) saturate(120%);
+}
+
+body.pf .gms-header.is-scrolled {
+    background: color-mix(in srgb, var(--pf-black) 94%, transparent);
+    box-shadow: 0 1px 0 var(--pf-line);
+}
+
+body.pf .gms-header .navbar {
+    padding-block: .7rem;
+}
+
+body.pf .gms-brand img {
+    height: 38px;
+    filter: none;
+}
+
+body.pf .gms-nav-links .nav-link {
+    font-size: .7rem !important;
+    font-weight: 600 !important;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+    border-radius: 0;
+    padding-inline: .85rem !important;
+}
+
+body.pf .gms-nav-links .nav-link:hover,
+body.pf .gms-nav-links .nav-link:focus-visible {
+    background: transparent;
+    color: var(--pf-ink);
+}
+
+body.pf .gms-nav-links .nav-link::after {
+    inset-block-end: .15rem;
+    height: 1px;
+    background: var(--pf-red);
+    border-radius: 0;
+}
+
+body.pf .gms-nav-links .nav-link.active {
+    background: transparent;
+    color: var(--pf-ink);
+    box-shadow: none;
+}
+
+body.pf .gms-nav-links .nav-link.active::after {
+    display: block;
+    width: 60%;
+    background: var(--pf-red);
+}
+
+body.pf .gms-account-name {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+body.pf .gms-account-toggle {
+    font-size: .72rem !important;
+}
+
+body.pf .gms-avatar {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: none;
+    box-shadow: none;
+}
+
+body.pf .theme-toggle,
+body.pf .language-picker__toggle {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line);
+    background: transparent;
+    box-shadow: none;
+    color: var(--pf-ink);
+}
+
+body.pf .theme-toggle:hover,
+body.pf .language-picker__toggle:hover {
+    border-color: var(--pf-red);
+    background: transparent;
+    transform: none;
+}
+
+/* ---------- 4. Page head ---------- */
+
+body.pf .gms-page-head {
+    align-items: flex-end;
+    padding-block: clamp(2.2rem, 5vw, 4.2rem) clamp(1.2rem, 2.5vw, 2rem);
+    margin: 0;
+    border-bottom: 1px solid var(--pf-line);
+    margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+body.pf .gms-page-head__text {
+    padding-inline-start: 0;
+}
+
+body.pf .gms-page-head__text::before {
+    display: none;
+}
+
+body.pf .gms-page-head__eyebrow,
+body.pf .gms-page-head__sub {
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pf-red);
+    font-weight: 700;
+}
+
+body.pf .gms-page-head__sub {
+    color: var(--pf-muted);
+    letter-spacing: .02em;
+    text-transform: none;
+    font-size: .95rem;
+    margin-top: .7rem;
+    max-width: 54ch;
+}
+
+body.pf .gms-page-head__title {
+    font-size: clamp(2.6rem, 1.4rem + 4.4vw, 5.2rem);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .9;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--pf-ink);
+    text-transform: none;
+}
+
+body.pf .gms-date-chip {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: transparent;
+    box-shadow: none;
+    color: var(--pf-muted);
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: .6rem 1rem;
+}
+
+/* ---------- 5. Buttons ---------- */
+
+body.pf .btn {
+    border-radius: 2px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    min-height: 46px;
+    padding: .8rem 1.5rem;
+}
+
+body.pf .btn::after {
+    display: none;
+}
+
+body.pf .btn-fill,
+body.pf .btn-primary,
+body.pf .bg-primary-color.btn,
+body.pf .btn-login {
+    background-image: none;
+    background-color: var(--pf-red);
+    border: 1px solid var(--pf-red);
+    color: #fff;
+    box-shadow: none;
+}
+
+body.pf .btn-fill:hover,
+body.pf .btn-primary:hover,
+body.pf .btn-fill:focus-visible,
+body.pf .btn-primary:focus-visible,
+body.pf .bg-primary-color.btn:hover {
+    background-color: var(--pf-red-2);
+    border-color: var(--pf-red-2);
+    color: #fff;
+    transform: none;
+    box-shadow: 0 12px 30px -18px rgba(226, 58, 46, .9);
+}
+
+body.pf .btn-outline,
+body.pf .btn-outline-primary,
+body.pf .btn-outline-secondary {
+    background: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+    box-shadow: none;
+}
+
+body.pf .btn-outline:hover,
+body.pf .btn-outline-primary:hover,
+body.pf .btn-outline-secondary:hover {
+    background: transparent;
+    border-color: var(--pf-red);
+    color: var(--pf-red-2);
+    transform: none;
+}
+
+body.pf .btn-outline-danger {
+    background: transparent;
+    border-color: rgba(226, 58, 46, .45);
+    color: var(--pf-red-2);
+}
+
+/* ---------- 6. Cinematic hero ---------- */
+
+.pf-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(460px, 68vh, 720px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border-bottom: 1px solid var(--pf-line);
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(1rem, calc(50vw - 50% + 1rem));
+}
+
+.pf-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.pf-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    animation: pf-kenburns 26s ease-in-out infinite alternate;
+}
+
+.pf-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pf-photo-overlay);
+}
+
+.pf-hero__inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-block: clamp(2.4rem, 6vw, 4.5rem) clamp(1.6rem, 4vw, 3rem);
+}
+
+.pf-hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1.4rem;
+}
+
+.pf-hero__kicker::before {
+    content: "";
+    width: 42px;
+    height: 2px;
+    background: var(--pf-red);
+}
+
+.pf-hero__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 1rem + 6vw, 6.4rem);
+    line-height: .88;
+    letter-spacing: -.05em;
+    color: #fff;
+    margin: 0 0 1.2rem;
+    max-width: 16ch;
+    text-wrap: balance;
+}
+
+.pf-hero__title em {
+    font-style: normal;
+    color: var(--pf-red-2);
+}
+
+.pf-hero__text {
+    color: rgba(255, 255, 255, .78);
+    font-size: clamp(.95rem, .9rem + .2vw, 1.08rem);
+    max-width: 52ch;
+    margin: 0 0 1.9rem;
+}
+
+.pf-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem 1.2rem;
+}
+
+.pf-hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .6);
+    text-decoration: none;
+}
+
+.pf-hero__scroll:hover {
+    color: #fff;
+}
+
+@keyframes pf-kenburns {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to { transform: scale(1.12) translate3d(0, -1.5%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-hero__media img { animation: none; }
+}
+
+/* ---------- 7. Dashboard numbers ---------- */
+
+body.pf .stat-grid {
+    gap: 0;
+    border: 1px solid var(--pf-line);
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--pf-surface);
+}
+
+body.pf .stat-card {
+    border-radius: 0;
+    border: 0;
+    border-inline-end: 1px solid var(--pf-line);
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--pf-ink);
+}
+
+body.pf .stat-card::before,
+body.pf .stat-card::after {
+    display: none;
+}
+
+body.pf .stat-card:hover {
+    transform: none;
+    background-color: var(--pf-surface-2);
+    box-shadow: none;
+}
+
+body.pf .stat-card .card-body {
+    padding: clamp(1.1rem, 2.2vw, 1.9rem);
+    gap: .35rem;
+}
+
+body.pf .stat-card__icon {
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--pf-red);
+    font-size: 1.35rem;
+    margin-bottom: .8rem;
+}
+
+body.pf .stat-card .stat-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .9;
+    color: var(--pf-ink);
+    text-shadow: none;
+}
+
+body.pf .stat-card .stat-label {
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+    font-weight: 600;
+}
+
+/* ---------- 8. Tables ---------- */
+
+body.pf .table-responsive {
+    border: 1px solid var(--pf-line);
+    border-radius: 0;
+    background: var(--pf-surface);
+}
+
+body.pf .table thead th {
+    background: transparent;
+    border-bottom: 1px solid var(--pf-line-strong);
+    color: var(--pf-muted);
+    font-size: .66rem;
+    letter-spacing: .2em;
+    padding-block: 1rem;
+}
+
+body.pf .table tbody td {
+    border-bottom: 1px solid var(--pf-line);
+    color: var(--pf-ink-2);
+    padding-block: 1.05rem;
+}
+
+body.pf .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.pf .table-hover > tbody > tr:hover > * {
+    background-color: var(--pf-surface-2);
+    color: var(--pf-ink);
+}
+
+body.pf .table tbody tr:hover > td:first-child {
+    border-inline-start-color: var(--pf-red);
+}
+
+body.pf .table td.cell-title,
+body.pf .table td .cell-title {
+    color: var(--pf-ink);
+    font-weight: 700;
+}
+
+body.pf .table .avatar img {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    box-shadow: none;
+}
+
+body.pf .table td.action .dropdown > button {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line);
+    background: transparent;
+    color: var(--pf-ink);
+}
+
+/* ---------- 9. Cards and plans ---------- */
+
+body.pf .card,
+body.pf .card-details {
+    border-radius: 0;
+    border: 1px solid var(--pf-line);
+    background: var(--pf-surface);
+    box-shadow: none;
+}
+
+body.pf .card:hover {
+    border-color: var(--pf-line-strong);
+    box-shadow: none;
+}
+
+body.pf .plan-card {
+    border-radius: 0 !important;
+    border: 1px solid var(--pf-line);
+    background: var(--pf-surface);
+    overflow: hidden;
+}
+
+body.pf .plan-card .card-header {
+    background-image: none;
+    background-color: transparent;
+    border-bottom: 1px solid var(--pf-line);
+    padding-block: 1.1rem;
+}
+
+body.pf .plan-card .card-header h4 {
+    color: var(--pf-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+body.pf .plan-card .display-4 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 1.6rem + 3vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .9;
+    color: var(--pf-ink);
+}
+
+body.pf .plan-card:hover {
+    transform: none;
+    border-color: var(--pf-red);
+    box-shadow: 0 30px 60px -40px rgba(226, 58, 46, .8);
+}
+
+body.pf .plan-card .card-body {
+    padding: clamp(1.2rem, 2.4vw, 1.9rem);
+}
+
+/* ---------- 10. Sign-in ---------- */
+
+body.pf.r2-auth-page {
+    background-image: none;
+    background-color: var(--pf-black);
+}
+
+body.pf.r2-auth-page::before,
+body.pf.r2-auth-page::after {
+    display: none;
+}
+
+body.pf .r2-auth {
+    grid-template-columns: 1fr 1fr;
+    border-radius: 0;
+    background: var(--pf-surface);
+    box-shadow: 0 60px 140px -60px rgba(0, 0, 0, .95);
+    border: 1px solid var(--pf-line);
+    max-width: 1180px;
+    min-height: min(680px, 88vh);
+}
+
+body.pf .r2-auth__form {
+    background: var(--pf-surface);
+    color: var(--pf-ink);
+    padding: clamp(1.8rem, 3.6vw, 3.4rem);
+    justify-content: center;
+}
+
+body.pf .r2-auth__brand,
+body.pf .r2-auth__title {
+    color: var(--pf-ink);
+}
+
+body.pf .r2-auth__brand img {
+    height: 34px;
+}
+
+body.pf .r2-auth__brand span {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+body.pf .r2-auth__title {
+    font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem);
+    letter-spacing: -.05em;
+    line-height: .92;
+    margin-top: 1.6rem;
+}
+
+body.pf .r2-auth__sub {
+    color: var(--pf-muted);
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+body.pf .r2-auth__form .form-control {
+    background: transparent;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 2px;
+    color: var(--pf-ink);
+    min-height: 56px;
+}
+
+body.pf .r2-auth__form .form-control:focus {
+    background: transparent;
+    border-color: var(--pf-red);
+    box-shadow: none;
+}
+
+body.pf .r2-auth__form .form-floating > label {
+    color: var(--pf-muted);
+    font-size: .85rem;
+}
+
+body.pf .r2-auth__form .form-check-label {
+    color: var(--pf-muted);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+body.pf .r2-auth__submit {
+    border-radius: 2px;
+    background-image: none;
+    background-color: var(--pf-red);
+    box-shadow: none;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    min-height: 56px;
+}
+
+body.pf .r2-auth__submit:hover {
+    background-color: var(--pf-red-2);
+    box-shadow: 0 20px 40px -24px rgba(226, 58, 46, .95);
+    transform: none;
+}
+
+body.pf .r2-auth__foot {
+    color: var(--pf-muted);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+body.pf .r2-auth__panel {
+    background-image: var(--pf-photo-overlay), url('https://images.pexels.com/photos/2261477/pexels-photo-2261477.jpeg?auto=compress&cs=tinysrgb&w=1400');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: normal;
+    padding: clamp(1.8rem, 3.6vw, 3.4rem);
+    justify-content: flex-end;
+    border-inline-start: 1px solid var(--pf-line);
+}
+
+body.pf .r2-auth__panel::after {
+    display: none;
+}
+
+body.pf .r2-auth__badge {
+    border-radius: 2px;
+    background: rgba(226, 58, 46, .9);
+    border: 0;
+    font-size: .66rem;
+    letter-spacing: .2em;
+    padding: .45rem .8rem;
+    margin-bottom: auto;
+}
+
+body.pf .r2-auth__headline {
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+    letter-spacing: -.05em;
+    line-height: .9;
+    max-width: 14ch;
+}
+
+body.pf .r2-auth__text {
+    color: rgba(255, 255, 255, .78);
+    font-size: .92rem;
+    max-width: 38ch;
+}
+
+body.pf .r2-auth__stats {
+    border-top: 1px solid rgba(255, 255, 255, .2);
+    padding-top: 1.1rem;
+    gap: 0;
+}
+
+body.pf .r2-auth__stat {
+    background: none;
+    border: 0;
+    border-inline-end: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 0;
+    text-align: start;
+    padding: .2rem 1rem .2rem 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body.pf .r2-auth__stat:last-child {
+    border-inline-end: 0;
+}
+
+body.pf .r2-auth__stat strong {
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+body.pf .r2-auth__stat span {
+    color: rgba(255, 255, 255, .7);
+    font-size: .64rem;
+    letter-spacing: .18em;
+}
+
+/* ---------- 11. Tagline strip ---------- */
+
+body.pf .gms-marquee {
+    background-image: none;
+    background-color: var(--pf-surface);
+    border-block: 1px solid var(--pf-line);
+    box-shadow: none;
+    padding-block: 1.05rem;
+}
+
+body.pf .gms-marquee::after {
+    display: none;
+}
+
+body.pf .gms-marquee .bar,
+body.pf .gms-marquee span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--pf-ink);
+    text-shadow: none;
+}
+
+body.pf .gms-marquee img {
+    filter: invert(38%) sepia(74%) saturate(2600%) hue-rotate(340deg);
+    opacity: .9;
+}
+
+/* ---------- 12. Landing sections ---------- */
+
+body.pf section.about {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(2.4rem, 5vw, 4.5rem) 0;
+    overflow: visible;
+}
+
+body.pf section.about::before {
+    display: none;
+}
+
+body.pf section.about .characters {
+    position: relative;
+    min-height: clamp(320px, 46vw, 560px);
+    background-image: linear-gradient(180deg, rgba(7, 7, 8, .12), rgba(7, 7, 8, .55)),
+        url('https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1200');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--pf-line);
+    animation: none;
+}
+
+body.pf section.about .characters .image {
+    display: none;
+}
+
+body.pf section.about .title h2,
+body.pf section.why-us .title h2 {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    color: var(--pf-red);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+body.pf section.about .title h2::before,
+body.pf section.why-us .title h2::before {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: var(--pf-red);
+}
+
+body.pf section.about .title img,
+body.pf section.why-us .title img {
+    display: none;
+}
+
+body.pf section.about header p.fw-bolder.display-6,
+body.pf section.why-us header p.fw-bolder.display-5 {
+    font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .92;
+    color: var(--pf-ink);
+    margin-block: 1rem 1.3rem;
+}
+
+body.pf section.about header p.fw-bolder.display-6 .text-primary-color,
+body.pf section.why-us header p.fw-bolder.display-5 .text-primary-color {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--pf-red);
+}
+
+body.pf section.about header p.text,
+body.pf section.why-us header p.text {
+    color: var(--pf-muted);
+    max-width: 56ch;
+    font-size: .98rem;
+}
+
+body.pf section.about .features {
+    margin-top: 2rem;
+}
+
+body.pf section.about .feature .inner {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--pf-line);
+    border-radius: 0;
+    padding: 1.1rem 0 0;
+    box-shadow: none;
+}
+
+body.pf section.about .feature .inner::before {
+    display: none;
+}
+
+body.pf section.about .feature .inner:hover {
+    transform: none;
+    box-shadow: none;
+    border-top-color: var(--pf-red);
+}
+
+body.pf section.about .feature h3 {
+    color: var(--pf-ink);
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+body.pf section.about .feature .info p {
+    color: var(--pf-muted);
+    font-size: .88rem;
+}
+
+body.pf section.about .feature .title img {
+    display: none;
+}
+
+body.pf section.about .features button,
+body.pf section.about .features .btn {
+    background-image: none;
+    background-color: var(--pf-red);
+    border-radius: 2px;
+    color: #fff;
+    box-shadow: none;
+}
+
+/* workouts */
+body.pf section.workout {
+    background-image: none;
+    background-color: var(--pf-surface);
+    border-radius: 0;
+    border-block: 1px solid var(--pf-line);
+    box-shadow: none;
+    padding: clamp(2.2rem, 4.5vw, 4rem) 0;
+    margin-block: 0;
+}
+
+body.pf section.workout .title h2 {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: var(--pf-red);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+}
+
+body.pf section.workout .title p {
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .94;
+    max-width: 20ch;
+}
+
+body.pf section.workout .gms-workout-card {
+    border-radius: 0;
+    border: 1px solid var(--pf-line);
+    background: var(--pf-black);
+}
+
+body.pf section.workout .gms-workout-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pf-red);
+    box-shadow: 0 30px 60px -40px rgba(226, 58, 46, .8);
+}
+
+body.pf section.workout .gms-workout-card img {
+    background: #101013;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+body.pf section.workout .card-footer.bg-white {
+    background: transparent !important;
+    border-top: 0;
+}
+
+body.pf section.workout .card-title {
+    color: var(--pf-ink) !important;
+    font-size: .95rem;
+    letter-spacing: .02em;
+}
+
+body.pf section.workout .gms-workout-card__text {
+    color: var(--pf-muted);
+    font-size: .86rem;
+}
+
+body.pf section.workout .gms-workout-card a {
+    color: var(--pf-red-2);
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+body.pf .gms-scroll-row__bar {
+    background: var(--pf-line);
+    border-radius: 0;
+}
+
+body.pf .gms-scroll-row__thumb {
+    background-image: none;
+    background-color: var(--pf-red);
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* why us */
+body.pf section.why-us {
+    padding-block: clamp(2.4rem, 5vw, 4.5rem);
+    margin-block: 0;
+}
+
+body.pf section.why-us .characters {
+    background-image: linear-gradient(180deg, rgba(7, 7, 8, .12), rgba(7, 7, 8, .55)),
+        url('https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&w=1200');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--pf-line);
+    min-height: clamp(320px, 42vw, 520px);
+    animation: none;
+}
+
+body.pf section.why-us .whyus-collage img {
+    display: none;
+}
+
+body.pf section.why-us .feature .count {
+    width: auto;
+    height: auto;
+    flex: 0 0 auto;
+    min-width: 3.2rem;
+    display: block;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--pf-red);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -.04em;
+}
+
+body.pf section.why-us .feature {
+    border-top: 1px solid var(--pf-line);
+    padding-top: 1.1rem;
+}
+
+body.pf section.why-us .feature h3 {
+    color: var(--pf-ink);
+    font-size: 1rem;
+    letter-spacing: -.01em;
+}
+
+body.pf section.why-us .feature p {
+    color: var(--pf-muted);
+    font-size: .9rem;
+}
+
+body.pf section.why-us .feature:hover .count {
+    transform: none;
+}
+
+/* ---------- 13. Footer ---------- */
+
+body.pf .site-footer {
+    background-image: none;
+    background-color: var(--pf-black);
+    border-top: 1px solid var(--pf-line);
+}
+
+body.pf .site-footer h4 {
+    color: var(--pf-muted);
+    font-size: .68rem;
+    letter-spacing: .2em;
+}
+
+body.pf .site-footer p,
+body.pf .site-footer li,
+body.pf .site-footer .days,
+body.pf .site-footer .hours {
+    color: var(--pf-ink-2);
+    font-size: .92rem;
+}
+
+body.pf .site-footer .footer-social a {
+    border-radius: 2px;
+    background: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+}
+
+body.pf .site-footer .footer-social a:hover {
+    background-image: none;
+    background-color: var(--pf-red);
+    border-color: var(--pf-red);
+    transform: none;
+    box-shadow: none;
+}
+
+body.pf .gms-site-footer {
+    background: var(--pf-black);
+    border-top: 1px solid var(--pf-line);
+    border-image: none;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+}
+
+/* ---------- 14. Responsive ---------- */
+
+@media (max-width: 991px) {
+    .pf-hero {
+        min-height: 74vh;
+        margin-inline: calc(50% - 50vw);
+    }
+
+    .pf-hero__title {
+        font-size: clamp(2.3rem, 9vw, 3.6rem);
+    }
+
+    body.pf section.about .characters,
+    body.pf section.why-us .characters {
+        min-height: 300px;
+    }
+
+    body.pf .r2-auth {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    body.pf .r2-auth__panel {
+        order: -1;
+        min-height: 300px;
+        justify-content: flex-start;
+        padding-block: 1.6rem;
+    }
+
+    body.pf .r2-auth__headline {
+        font-size: 1.9rem;
+    }
+
+    body.pf .r2-auth__text,
+    body.pf .r2-auth__stats {
+        display: none;
+    }
+
+    body.pf .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.pf .stat-card {
+        border-bottom: 1px solid var(--pf-line);
+    }
+}
+
+@media (max-width: 575px) {
+    body.pf .gms-page-head__title {
+        font-size: clamp(2.1rem, 12vw, 3rem);
+    }
+
+    .pf-hero__title {
+        max-width: 100%;
+    }
+
+    body.pf .table-responsive {
+        border: 0;
+        background: transparent;
+    }
+}
+
+/* ---------- 15. Light-mode touch-ups ---------- */
+
+html:not([data-bs-theme="dark"]) body.pf .gms-header {
+    background: color-mix(in srgb, #f6f4f0 88%, transparent);
+}
+
+html:not([data-bs-theme="dark"]) body.pf section.workout .gms-workout-card {
+    background: #ffffff;
+}
+
+html:not([data-bs-theme="dark"]) body.pf section.workout .gms-workout-card img {
+    background: #f2efea;
+}
+
+html:not([data-bs-theme="dark"]) body.pf .r2-auth__form .form-control {
+    color: var(--pf-ink);
+}
+
+html:not([data-bs-theme="dark"]) body.pf .pf-hero__title,
+html:not([data-bs-theme="dark"]) body.pf .pf-hero__text {
+    color: #fff;
+}
+
+html:not([data-bs-theme="dark"]) body.pf .gms-marquee span {
+    color: var(--pf-ink);
+}
+
+/* ---------- 16. Fixes after the first render ---------- */
+
+body.pf .r2-auth__headline {
+    color: #fff;
+}
+
+body.pf .r2-auth__panel .r2-auth__text {
+    color: rgba(255, 255, 255, .8);
+}
+
+/* The gradient tiles from the earlier pass carry extra specificity; reset them. */
+body.pf .stat-grid > .stat-card:nth-child(n) {
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+body.pf section.about .characters .image,
+body.pf section.why-us .whyus-collage img {
+    display: none !important;
+}
+
+/* A little more air under the hero so the dashboard band does not crowd it. */
+body.pf .gms-page-head {
+    padding-block-start: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+/* The earlier pass painted the violet band on the inner container. */
+body.pf section.workout {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+body.pf section.workout > .container {
+    background: var(--pf-surface) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: clamp(2rem, 4vw, 3.4rem) clamp(1rem, 2vw, 1.5rem) !important;
+    border-block: 1px solid var(--pf-line);
+}
+
+body.pf section.workout > .container::before {
+    display: none !important;
+}
+
+/* The plan header carried a violet gradient with !important from an earlier pass. */
+body.pf .plan-card .card-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--pf-line);
+    border-top: 2px solid var(--pf-red);
+}
+
+body.pf .plan-card .card-header h4,
+body.pf .plan-card .card-header h2,
+body.pf .plan-card .card-header h3 {
+    color: var(--pf-red-2) !important;
+}
+
+html:not([data-bs-theme="dark"]) body.pf section.workout > .container {
+    background: #efece6 !important;
+}
+
+html:not([data-bs-theme="dark"]) body.pf .stat-grid {
+    background: #ffffff;
+}
+
+/* ---------- 17. Header clearance and plan card actions ---------- */
+
+/* Keep the sticky header from sitting on top of a heading, whether the page is
+   opened at the top or jumped to an anchor. */
+body.pf .gms-page-head {
+    padding-block-start: clamp(2.4rem, 4.4vw, 3.8rem);
+    scroll-margin-top: 96px;
+}
+
+body.pf .gms-page-head__title {
+    line-height: 1.02;
+    padding-block-start: .04em;
+    overflow: visible;
+}
+
+body.pf [id] {
+    scroll-margin-top: 96px;
+}
+
+/* Three actions inside a plan card have to fit the card in both languages. */
+body.pf .plan-card .d-flex.gap-2 {
+    flex-wrap: wrap;
+}
+
+body.pf .plan-card .d-flex.gap-2 > * {
+    flex: 1 1 6.4rem;
+    min-width: 0;
+}
+
+body.pf .plan-card .btn {
+    padding: .6rem .7rem;
+    font-size: .6rem;
+    letter-spacing: .06em;
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.15;
+}
+
+body.pf .plan-card .btn i {
+    margin-inline-end: .3rem !important;
+}

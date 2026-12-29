@@ -2,6 +2,7 @@
 @inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
 @{
     var isRtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+    var powerflow = ViewData["PfTheme"] != null;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
 
     // The navbar shows the person's name, never the raw sign-in email.
@@ -49,14 +50,15 @@
     <link rel="stylesheet" href="~/css/theme.css" />
     <link rel="stylesheet" href="~/css/redesign.css" />
     <link rel="stylesheet" href="~/css/round2.css" />
-    <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('r2-motion');}}catch(e){}})();</script>
+    <link rel="stylesheet" href="~/css/powerflow.css" />
+    <script>(function(){try{if(localStorage.getItem('gms-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}else if(localStorage.getItem('gms-theme')===null && @(powerflow ? "true" : "false")){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}try{if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('r2-motion');}}catch(e){}})();</script>
     <script src="~/js/theme.js" defer></script>
     <script src="~/js/gms-ui.js" defer></script>
     <script src="~/js/motion.js" defer></script>
     <title>@SharedLocalizer["Power Fitness"] | @ViewData["Title"]</title>
 </head>
 
-<body>
+<body class="@(powerflow ? "pf" : "")">
     <div id="gmsProgress" aria-hidden="true"></div>
     <header class="gms-header" id="gmsHeader">
         <!-- ^ navbar -->
