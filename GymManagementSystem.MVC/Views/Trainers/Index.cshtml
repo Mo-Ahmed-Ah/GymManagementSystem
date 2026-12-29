@@ -67,7 +67,7 @@
                             <td><span class="cell-label">@SharedLocalizer["Email"]</span><span>@trainer.Email</span></td>
                             <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span>@trainer.Phone</span></td>
                             <td><span class="cell-label">@SharedLocalizer["Specialization"]</span>
-                                <span class="badge bg-primary-color">@SharedLocalizer[trainer.Specialties.ToString() == "GeneralFitness" ? "General Fitness" : trainer.Specialties.ToString()]</span>
+                                <span class="badge bg-primary-color">@(string.IsNullOrWhiteSpace(trainer.Specialties) ? "—" : SharedLocalizer[trainer.Specialties.ToString() == "GeneralFitness" ? "General Fitness" : trainer.Specialties.ToString()])</span>
                             </td>
                             <td class="action position-relative"><span class="cell-label">@SharedLocalizer["Action"]</span>
                                 <div class="dropdown">
