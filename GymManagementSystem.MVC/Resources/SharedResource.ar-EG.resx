@@ -511,4 +511,7 @@
   <data name="Your profile picture was updated." xml:space="preserve"><value>تم تحديث صورتك الشخصية.</value></data>
   <data name="Your password was changed." xml:space="preserve"><value>تم تغيير كلمة المرور.</value></data>
   <data name="Your account was deleted." xml:space="preserve"><value>تم حذف حسابك.</value></data>
+  <data name="This plan Has Got Active Sessions Now" xml:space="preserve"><value>هذه الخطة عليها اشتراكات جارية، فلا يمكن تعديلها الآن.</value></data>
+  <data name="Plan can not be updated" xml:space="preserve"><value>تعذّر تحديث الخطة.</value></data>
+  <data name="Plan Not Found" xml:space="preserve"><value>الخطة غير موجودة.</value></data>
 </root>
