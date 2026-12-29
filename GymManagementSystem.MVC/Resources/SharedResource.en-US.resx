@@ -152,4 +152,21 @@
   <data name="The membership ends now and stays in the list as expired." xml:space="preserve"><value>The membership ends now and stays in the list as expired.</value></data>
   <data name="End membership" xml:space="preserve"><value>End membership</value></data>
   <data name="The membership moves to the Recycle Bin, where you can restore it." xml:space="preserve"><value>The membership moves to the Recycle Bin, where you can restore it.</value></data>
+  <data name="A member, their address and their health record in one screen." xml:space="preserve"><value>A member, their address and their health record in one screen.</value></data>
+  <data name="A trainer, their address and their specialty." xml:space="preserve"><value>A trainer, their address and their specialty.</value></data>
+  <data name="Check the plan before you delete it." xml:space="preserve"><value>Check the plan before you delete it.</value></data>
+  <data name="Delete Plan" xml:space="preserve"><value>Delete Plan</value></data>
+  <data name="Delete this plan?" xml:space="preserve"><value>Delete this plan?</value></data>
+  <data name="JPG, PNG or GIF up to 5 MB. Leave it empty and the member gets the default avatar." xml:space="preserve"><value>JPG, PNG or GIF up to 5 MB. Leave it empty and the member gets the default avatar.</value></data>
+  <data name="Measurements" xml:space="preserve"><value>Measurements</value></data>
+  <data name="Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Price, length and what the plan includes." xml:space="preserve"><value>Price, length and what the plan includes.</value></data>
+  <data name="Profile and contact data." xml:space="preserve"><value>Profile and contact data.</value></data>
+  <data name="Put a member on a plan." xml:space="preserve"><value>Put a member on a plan.</value></data>
+  <data name="Sign-in" xml:space="preserve"><value>Sign-in</value></data>
+  <data name="Specialty" xml:space="preserve"><value>Specialty</value></data>
+  <data name="The plan moves to the Recycle Bin and disappears from the plan list. A plan with running memberships cannot be deleted, only deactivated." xml:space="preserve"><value>The plan moves to the Recycle Bin and disappears from the plan list. A plan with running memberships cannot be deleted, only deactivated.</value></data>
+  <data name="Toggle dark mode" xml:space="preserve"><value>Toggle dark mode</value></data>
+  <data name="Trainer photo" xml:space="preserve"><value>Trainer photo</value></data>
+  <data name="days" xml:space="preserve"><value>days</value></data>
 </root>

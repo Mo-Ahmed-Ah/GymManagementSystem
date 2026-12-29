@@ -459,4 +459,21 @@
   <data name="The membership ends now and stays in the list as expired." xml:space="preserve"><value>ينتهي الاشتراك الآن ويظل في القائمة كاشتراك منتهٍ.</value></data>
   <data name="End membership" xml:space="preserve"><value>إنهاء الاشتراك</value></data>
   <data name="The membership moves to the Recycle Bin, where you can restore it." xml:space="preserve"><value>ينتقل الاشتراك إلى سلة المحذوفات، ويمكنك استعادته من هناك.</value></data>
+  <data name="A member, their address and their health record in one screen." xml:space="preserve"><value>عضو، عنوانه وسجله الصحي في شاشة واحدة.</value></data>
+  <data name="A trainer, their address and their specialty." xml:space="preserve"><value>مدرب، عنوانه وتخصصه.</value></data>
+  <data name="Check the plan before you delete it." xml:space="preserve"><value>راجع الخطة قبل حذفها.</value></data>
+  <data name="Delete Plan" xml:space="preserve"><value>حذف الخطة</value></data>
+  <data name="Delete this plan?" xml:space="preserve"><value>حذف هذه الخطة؟</value></data>
+  <data name="JPG, PNG or GIF up to 5 MB. Leave it empty and the member gets the default avatar." xml:space="preserve"><value>JPG أو PNG أو GIF بحجم أقصى 5 ميجابايت. اتركه فارغًا ليحصل العضو على الصورة الافتراضية.</value></data>
+  <data name="Measurements" xml:space="preserve"><value>القياسات</value></data>
+  <data name="Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="Price, length and what the plan includes." xml:space="preserve"><value>السعر والمدة وما تشمله الخطة.</value></data>
+  <data name="Profile and contact data." xml:space="preserve"><value>الملف الشخصي وبيانات التواصل.</value></data>
+  <data name="Put a member on a plan." xml:space="preserve"><value>تسجيل عضو على خطة.</value></data>
+  <data name="Sign-in" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Specialty" xml:space="preserve"><value>التخصص</value></data>
+  <data name="The plan moves to the Recycle Bin and disappears from the plan list. A plan with running memberships cannot be deleted, only deactivated." xml:space="preserve"><value>تنتقل الخطة إلى سلة المحذوفات وتختفي من قائمة الخطط. الخطة التي عليها اشتراكات جارية لا تُحذف، وإنما تُعطَّل فقط.</value></data>
+  <data name="Toggle dark mode" xml:space="preserve"><value>تبديل الوضع الليلي</value></data>
+  <data name="Trainer photo" xml:space="preserve"><value>صورة المدرب</value></data>
+  <data name="days" xml:space="preserve"><value>يوم</value></data>
 </root>

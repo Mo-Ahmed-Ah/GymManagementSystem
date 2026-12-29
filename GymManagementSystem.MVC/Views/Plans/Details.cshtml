@@ -32,7 +32,7 @@
 
         <div class="card-body p-4">
             <div class="detail-price">
-                <span class="detail-price__value">@Model.Price</span>
+                <span class="detail-price__value">@BidiFormat.Money(Model.Price, "")</span>
                 <span class="detail-price__unit">@SharedLocalizer["EGP"]</span>
             </div>
 
