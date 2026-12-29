@@ -2760,3 +2760,40 @@ body.pf .gms-marquee__track,
 @media (prefers-reduced-motion: reduce) {
     body.pf .gms-marquee__track { animation: none !important; }
 }
+
+/* ---------- 33. a button that is a direct child of a card never spans the card ---------- */
+.card-body > a.btn,
+.card-body > button.btn,
+.card-body > input.btn,
+.card > a.btn,
+.card > button.btn,
+.card > input.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 200px;
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    .card-body > a.btn,
+    .card-body > button.btn,
+    .card-body > input.btn,
+    .card > a.btn,
+    .card > button.btn,
+    .card > input.btn { width: 100%; }
+}
+
+/* the card is a flex column, so a bare button child would stretch: keep it its own size */
+body.pf .card > a.btn,
+body.pf .card > button.btn,
+body.pf .card > input.btn {
+    align-self: flex-start;
+    width: auto;
+    min-width: 200px;
+}
+@media (max-width: 768px) {
+    body.pf .card > a.btn,
+    body.pf .card > button.btn,
+    body.pf .card > input.btn { align-self: stretch; width: 100%; }
+}
