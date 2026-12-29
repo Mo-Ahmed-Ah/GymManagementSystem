@@ -182,4 +182,5 @@
   <data name="Booking cancelled successfully." xml:space="preserve"><value>Booking cancelled successfully.</value></data>
   <data name="Attendance recorded." xml:space="preserve"><value>Attendance recorded.</value></data>
   <data name="Attendance undone." xml:space="preserve"><value>Attendance undone.</value></data>
+  <data name="This session is full" xml:space="preserve"><value>This session is full</value></data>
 </root>

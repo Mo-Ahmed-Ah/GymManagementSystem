@@ -488,4 +488,5 @@
   <data name="Booking cancelled successfully." xml:space="preserve"><value>تم إلغاء الحجز بنجاح.</value></data>
   <data name="Attendance recorded." xml:space="preserve"><value>تم تسجيل الحضور.</value></data>
   <data name="Attendance undone." xml:space="preserve"><value>تم التراجع عن تسجيل الحضور.</value></data>
+  <data name="This session is full" xml:space="preserve"><value>هذه الحصة مكتملة</value></data>
 </root>

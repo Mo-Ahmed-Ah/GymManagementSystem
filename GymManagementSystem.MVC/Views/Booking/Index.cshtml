@@ -123,6 +123,12 @@
                                             </button>
                                         </form>
                                     }
+                                    else if (session.AvailableSlots <= 0)
+                                    {
+                                        <button type="button" class="btn btn-outline btn-sm w-100" disabled>
+                                            <i class="bi bi-slash-circle me-1"></i> @SharedLocalizer["This session is full"]
+                                        </button>
+                                    }
                                     else
                                     {
                                         <a asp-action="Create" asp-route-sessionId="@session.Id" class="btn btn-fill btn-sm">
