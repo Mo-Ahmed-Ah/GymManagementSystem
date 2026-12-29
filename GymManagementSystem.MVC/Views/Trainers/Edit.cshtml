@@ -1,6 +1,8 @@
-﻿@model TrainerToUpdateViewModel
+@model TrainerToUpdateViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Edit Trainer"].Value;
+    var hasPhoto = !string.IsNullOrWhiteSpace(Model.Photo);
+    var avatarSrc = Url.Action("GetPicture", "Trainers", new { id = Model.Id });
     var specialties = Html.GetEnumSelectList<Specialty>()
         .Select(item => new SelectListItem(
             SharedLocalizer[item.Text == "GeneralFitness" ? "General Fitness" : item.Text].Value,
@@ -21,8 +23,29 @@
                         <small class="text-muted d-block mb-1">@SharedLocalizer["Editing Profile For"]</small>
                         <h4 class="mb-0 text-black">@Model.Name</h4>
                     </div>
-                    <form asp-action="Edit" method="post">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
                         <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="Photo" />
+                        <div class="trainer-photo-editor mb-4">
+                            <label for="trainerPhotoInput" class="avatar-picker" title="@SharedLocalizer["Change picture"]">
+                                <img id="trainerPhotoPreview" src="@avatarSrc" alt="@SharedLocalizer["Trainer photo"]" class="avatar-picker__img" />
+                                <span class="avatar-picker__hint"><i class="bi bi-camera"></i></span>
+                            </label>
+                            <div class="trainer-photo-editor__text">
+                                <h6 class="mb-1">@SharedLocalizer["Profile picture"]</h6>
+                                <p class="text-muted small mb-2">@SharedLocalizer["JPG, PNG or GIF up to 5 MB. Leave it empty to keep the current picture."]</p>
+                                <input asp-for="PhotoFile" type="file" class="avatar-file-input" accept="image/png,image/jpeg,image/gif" id="trainerPhotoInput" tabindex="-1" aria-hidden="true" />
+                                <span asp-validation-for="PhotoFile" class="text-danger d-block small"></span>
+                                @if (hasPhoto)
+                                {
+                                    <button type="button" class="btn btn-sm btn-muted-cancel mt-2" id="removeTrainerPhoto">
+                                        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Use the default avatar"]
+                                    </button>
+                                    <input type="hidden" name="RemovePhoto" id="removeTrainerPhotoFlag" value="false" />
+                                }
+                            </div>
+                        </div>
+
                         <!-- Personal Information -->
                         <div class="section-header mb-3">
                             <h5 class="text-primary fw-bold">@SharedLocalizer["Personal Information"]</h5>
@@ -134,6 +157,42 @@
             </div>
         </div>
     </div>
+
+<script>
+    (function () {
+        var input = document.getElementById('trainerPhotoInput');
+        var preview = document.getElementById('trainerPhotoPreview');
+        var removeButton = document.getElementById('removeTrainerPhoto');
+        var removeFlag = document.getElementById('removeTrainerPhotoFlag');
+        var original = preview ? preview.getAttribute('src') : '';
+        var defaultAvatar = '@Url.Content("~/images/default-avatar.svg")';
+
+        if (input && preview) {
+            input.addEventListener('change', function () {
+                var file = input.files && input.files[0];
+                if (!file) { preview.src = original; return; }
+                if (!file.type || file.type.indexOf('image/') !== 0) { input.value = ''; return; }
+                if (file.size > 5 * 1024 * 1024) {
+                    input.value = '';
+                    window.alert('@SharedLocalizer["The picture is larger than 5 MB. Choose a smaller one."]');
+                    return;
+                }
+                var reader = new FileReader();
+                reader.onload = function (event) { preview.src = event.target.result; };
+                reader.readAsDataURL(file);
+                if (removeFlag) { removeFlag.value = 'false'; }
+            });
+        }
+
+        if (removeButton && preview) {
+            removeButton.addEventListener('click', function () {
+                preview.src = defaultAvatar;
+                if (input) { input.value = ''; }
+                if (removeFlag) { removeFlag.value = 'true'; }
+            });
+        }
+    })();
+</script>
 </div>
 
 @section Scripts {

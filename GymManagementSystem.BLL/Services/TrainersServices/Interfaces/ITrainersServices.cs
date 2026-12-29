@@ -13,4 +13,5 @@ public interface ITrainersServices
     public Task<Result> DeleteTrainerAsync(int? id);
     public Task<Result<IEnumerable<TrainerSelectedViewModel>>> GetTrainersForDropDownListAsync();
     public Task<int?> GetTrainerIdByUserIdAsync(string? userId);
+    Task<string?> GetTrainerApplicationUserIdAsync(int? id);
 }

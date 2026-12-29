@@ -1,10 +1,13 @@
 using FluentValidation;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
+using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
 using GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.AccountViwModels;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using GymManagementSystem.DAL.Models;
 using Microsoft.AspNetCore.Mvc;
 using GymManagementSystem.MVC.Models;
 
@@ -17,8 +20,13 @@ public class TrainersController : Controller
     private readonly IValidator<TrainerToUpdateViewModel> _updateTrainerValidator;
     private readonly ITrainersServices _trainerServices;
     private readonly IAccountProvisioningService _accountProvisioningService;
-    public TrainersController(ITrainersServices trainerServices, IAccountProvisioningService accountProvisioningService, IValidator<TrainerToUpdateViewModel> updateTrainerValidator, IValidator<CreateTrainerViewModel> createTrainerValidator)
+    private readonly IAttachmentServices _attachmentServices;
+    private readonly UserManager<ApplicationUser> _userManager;
+    private const string PhotoFolder = "TrainerPhotos";
+    public TrainersController(ITrainersServices trainerServices, IAccountProvisioningService accountProvisioningService, IValidator<TrainerToUpdateViewModel> updateTrainerValidator, IValidator<CreateTrainerViewModel> createTrainerValidator, IAttachmentServices attachmentServices, UserManager<ApplicationUser> userManager)
     {
+        _attachmentServices = attachmentServices;
+        _userManager = userManager;
         _trainerServices = trainerServices;
         _accountProvisioningService = accountProvisioningService;
         _updateTrainerValidator = updateTrainerValidator;
@@ -114,7 +122,15 @@ public class TrainersController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        return View(result.Value);
+        var model = result.Value!;
+        var userId = await _trainerServices.GetTrainerApplicationUserIdAsync(model.Id);
+        if (!string.IsNullOrWhiteSpace(userId))
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            model.Photo = user?.Photo;
+        }
+
+        return View(model);
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
@@ -131,9 +147,17 @@ public class TrainersController : Controller
             }
             return View(model);
         }
+        var photoError = ValidateTrainerPhoto(model.PhotoFile);
+        if (photoError is not null)
+        {
+            ModelState.AddModelError(nameof(model.PhotoFile), photoError);
+            return View(model);
+        }
+
         var result = await _trainerServices.UpdateTrainerAsync(model);
         if (result.Success)
         {
+            await ApplyTrainerPhotoAsync(model);
             TempData["SuccessMessage"] = "Trainer Updated Successfully.";
             var sync = await _accountProvisioningService.SyncTrainerAccountAsync(model.Id);
             if (!sync.Success)
@@ -175,5 +199,65 @@ public class TrainersController : Controller
         }
         TempData["ErrorMessage"] = result.error;
         return RedirectToAction(nameof(Index));
+    }
+
+    private static string? ValidateTrainerPhoto(IFormFile? file)
+    {
+        if (file is null || file.Length == 0) { return null; }
+        if (file.Length > 5 * 1024 * 1024) { return "The picture is larger than 5 MB. Choose a smaller one."; }
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (extension is not (".jpg" or ".jpeg" or ".png" or ".gif"))
+        { return "Only JPG, PNG or GIF pictures can be used."; }
+        return null;
+    }
+
+    /// <summary>The picture lives on the trainer's login account, which is what the navbar reads.</summary>
+    private async Task ApplyTrainerPhotoAsync(TrainerToUpdateViewModel model)
+    {
+        if (model.PhotoFile is null && !model.RemovePhoto) { return; }
+
+        var userId = await _trainerServices.GetTrainerApplicationUserIdAsync(model.Id);
+        if (string.IsNullOrWhiteSpace(userId)) { return; }
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null) { return; }
+
+        var previous = user.Photo;
+        string? uploaded = null;
+        if (model.PhotoFile is not null && model.PhotoFile.Length > 0)
+        {
+            uploaded = await _attachmentServices.UploadFile(
+                model.PhotoFile.OpenReadStream(), model.PhotoFile.FileName, PhotoFolder);
+        }
+
+        user.Photo = uploaded;
+        var saved = await _userManager.UpdateAsync(user);
+        if (!saved.Succeeded && uploaded is not null)
+        {
+            await _attachmentServices.DeleteAsync(uploaded, PhotoFolder);
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(previous))
+            await _attachmentServices.DeleteAsync(previous, PhotoFolder);
+    }
+
+    /// <summary>Serves a trainer's picture, or the default avatar when there is none.</summary>
+    public async Task<IActionResult> GetPicture(int? id)
+    {
+        var userId = await _trainerServices.GetTrainerApplicationUserIdAsync(id);
+        var user = string.IsNullOrWhiteSpace(userId) ? null : await _userManager.FindByIdAsync(userId);
+        var photo = user?.Photo;
+        if (!string.IsNullOrWhiteSpace(photo))
+        {
+            var file = _attachmentServices.GetAsync(photo, "TrainerPhotos");
+            if (file is not null)
+                return File(file.Value.stream, file.Value.contentType);
+        }
+
+        var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "default-avatar.svg");
+        if (!System.IO.File.Exists(path))
+            return NotFound();
+        return File(System.IO.File.ReadAllBytes(path), "image/svg+xml");
     }
 }

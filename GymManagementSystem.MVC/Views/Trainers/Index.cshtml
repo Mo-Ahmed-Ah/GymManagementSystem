@@ -41,6 +41,7 @@
             <table class="table table-borderless">
                 <thead>
                     <tr>
+                        <th><span>@SharedLocalizer["Photo"]</span></th>
                         <th><span>@SharedLocalizer["Name"]</span></th>
                         <th><span>@SharedLocalizer["Email"]</span></th>
                         <th><span>@SharedLocalizer["Phone"]</span></th>
@@ -53,6 +54,9 @@
                     @foreach (var trainer in Model)
                     {
                         <tr>
+                            <td><span class="cell-label">@SharedLocalizer["Photo"]</span>
+                                <img src="@Url.Action("GetPicture", "Trainers", new { id = trainer.Id })" alt="" class="table-avatar" width="44" height="44" />
+                            </td>
                             <td class="cell-title"><span class="cell-label">@SharedLocalizer["Name"]</span>
                                 <span class="fw-bold">@trainer.Name</span>
                                 @if (!trainer.HasLogin)

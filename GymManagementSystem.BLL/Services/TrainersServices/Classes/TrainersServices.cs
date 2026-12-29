@@ -1,9 +1,11 @@
 using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
+using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
 using GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.TrainerViewModels;
 using GymManagementSystem.DAL.Models;
+using Microsoft.AspNetCore.Http;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 
 namespace GymManagementSystem.BLL.Services.TrainersServices.Classes;
@@ -13,12 +15,15 @@ public class TrainersServices : ITrainersServices
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
     private readonly IAccountProvisioningService _accountProvisioningService;
-    public TrainersServices(IUnitOfWork unitOfWork, IMapper mapper, IAccountProvisioningService accountProvisioningService)
+    private readonly IAttachmentServices _attachmentServices;
+    public TrainersServices(IUnitOfWork unitOfWork, IMapper mapper, IAccountProvisioningService accountProvisioningService, IAttachmentServices attachmentServices)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
         _accountProvisioningService = accountProvisioningService;
+        _attachmentServices = attachmentServices;
     }
+
     public async Task<Result<int>> AddTrainerAsync(CreateTrainerViewModel model)
     {
         try
@@ -100,7 +105,8 @@ public class TrainersServices : ITrainersServices
         if (trainer == null)
             return Result<TrainerToUpdateViewModel?>.NotFound($"Can Not Founf Trainer With Id {id}");
 
-        return Result<TrainerToUpdateViewModel>.Ok(_mapper.Map<TrainerToUpdateViewModel>(trainer))!;
+        var model = _mapper.Map<TrainerToUpdateViewModel>(trainer);
+        return Result<TrainerToUpdateViewModel>.Ok(model)!;
     }
     public async Task<Result> UpdateTrainerAsync(TrainerToUpdateViewModel model)
     {
@@ -122,8 +128,11 @@ public class TrainersServices : ITrainersServices
             trainer.Address.Street = model.Street;
             trainer.Address.City = model.City;
             trainer.Specialty = model.Specialties;
+
             await _unitOfWork.GetRepository<Trainer>().UpdateAsync(trainer);
-            return await _unitOfWork.SaveChangesAsync() > 0 ? Result.Ok() : Result.Fail("Trainer Is Not Updated");
+            return await _unitOfWork.SaveChangesAsync() > 0
+                ? Result.Ok()
+                : Result.Fail("Trainer Is Not Updated");
         }
         catch
         {
@@ -139,5 +148,12 @@ public class TrainersServices : ITrainersServices
         var trainer = await _unitOfWork.GetRepository<Trainer>()
             .FristOrDefaultAsync(t => t.ApplicationUserId == userId);
         return trainer?.Id;
+    }
+
+    public async Task<string?> GetTrainerApplicationUserIdAsync(int? id)
+    {
+        if (id == null) { return null; }
+        var trainer = await _unitOfWork.GetRepository<Trainer>().GetByIdAsync(id.Value);
+        return trainer?.ApplicationUserId;
     }
 }

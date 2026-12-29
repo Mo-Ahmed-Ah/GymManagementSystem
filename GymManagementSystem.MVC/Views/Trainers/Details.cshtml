@@ -14,6 +14,9 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="plan-details">
+                        <div class="trainer-photo mb-4">
+                            <img src="@Url.Action("GetPicture", "Trainers", new { id = Model.Id })" alt="@Model.Name" class="trainer-photo__img" />
+                        </div>
                         <div class="detail-item mb-4">
                             <div class="d-flex align-items-center mb-2">
                                 <div class="icon-box me-3">
