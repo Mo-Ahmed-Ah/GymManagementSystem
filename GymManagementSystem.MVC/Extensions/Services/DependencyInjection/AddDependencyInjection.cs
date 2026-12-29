@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using GymManagementSystem.BLL.Localization;
 using GymManagementSystem.BLL.MappingProfiles;
@@ -108,6 +108,18 @@ public static class AddDependencyInjection
             {
                 options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
                 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+                // ASP.NET's own binding messages ("The value '' is invalid.") are English by
+                // default and appear under a field before any validator runs, so an Arabic form
+                // showed an English sentence no resource file could reach. These resolve in the
+                // request's language at the moment the error is created.
+                var binding = options.ModelBindingMessageProvider;
+                binding.SetValueIsInvalidAccessor(value => BindMessage("The value '{0}' is invalid.", "القيمة '{0}' غير صالحة.", value));
+                binding.SetValueMustNotBeNullAccessor(value => BindMessage("The value '{0}' is invalid.", "القيمة '{0}' غير صالحة.", value));
+                binding.SetMissingBindRequiredValueAccessor(name => BindMessage("A value for the '{0}' field was not provided.", "لم يتم إدخال قيمة للحقل '{0}'.", name));
+                binding.SetMissingKeyOrValueAccessor(() => BindMessage("A value is required.", "القيمة مطلوبة."));
+                binding.SetValueMustBeANumberAccessor(name => BindMessage("The field {0} must be a number.", "الحقل {0} يجب أن يكون رقمًا.", name));
+                binding.SetAttemptedValueIsInvalidAccessor((value, name) => BindMessage("The value {0} is not valid for {1}.", "القيمة {0} غير صالحة للحقل {1}.", value, name));
+                binding.SetUnknownValueIsInvalidAccessor(name => BindMessage("The supplied value is invalid for {0}.", "القيمة المُدخلة غير صالحة للحقل {0}.", name));
             })
                 .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
                 .AddDataAnnotationsLocalization(options =>
@@ -144,5 +156,12 @@ public static class AddDependencyInjection
         app.UseRequestLocalization(localizationOptions);
 
         return app;
+    }
+
+    /// <summary>Picks the Arabic or English text for the current request's language.</summary>
+    private static string BindMessage(string english, string arabic, params object?[] args)
+    {
+        var text = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? arabic : english;
+        return args.Length == 0 ? text : string.Format(CultureInfo.CurrentCulture, text, args);
     }
 }

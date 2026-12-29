@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using GymManagementSystem.BLL.ViewModels.MemberViewModels;
 using GymManagementSystem.DAL.Models;
 using GymManagementSystem.DAL.Models.Enums;
@@ -42,8 +42,8 @@ public class MemberMappingProfiles : Profile
 
                 if (dest.HealthRecord != null)
                 {
-                    dest.HealthRecord.Height = src.Height;
-                    dest.HealthRecord.Weight = src.Weight;
+                    dest.HealthRecord.Height = src.Height ?? 0;
+                    dest.HealthRecord.Weight = src.Weight ?? 0;
                     if (!string.IsNullOrWhiteSpace(src.BloodType))
                         dest.HealthRecord.BloodType = src.BloodType!;
                     dest.HealthRecord.Note = src.Note;

@@ -79,11 +79,11 @@ public class MemberToUpdateValidator : LocalizedAbstractValidator<MemberToUpdate
 
         RuleFor(m => m.Height)
             .InclusiveBetween(30m, 300m).WithMessage(ValidationMessage("HeightRange"))
-            .When(m => m.Height > 0);
+            .When(m => m.Height.HasValue && m.Height > 0);
 
         RuleFor(m => m.Weight)
             .InclusiveBetween(20m, 500m).WithMessage(ValidationMessage("WeightRange"))
-            .When(m => m.Weight > 0);
+            .When(m => m.Weight.HasValue && m.Weight > 0);
 
         RuleFor(m => m.BloodType)
             .MaximumLength(5).WithMessage(ValidationMessage("BloodTypeLength"));
