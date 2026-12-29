@@ -236,4 +236,6 @@
   <data name="This member already has an active membership, so this one cannot be restored." xml:space="preserve"><value>This member already has an active membership, so this one cannot be restored.</value></data>
   <data name="This session's category is deleted, so the session cannot be restored." xml:space="preserve"><value>This session's category is deleted, so the session cannot be restored.</value></data>
   <data name="Unknown record type." xml:space="preserve"><value>Unknown record type.</value></data>
+  <data name="Ends" xml:space="preserve"><value>Ends</value></data>
+  <data name="Session starts" xml:space="preserve"><value>Session starts</value></data>
 </root>

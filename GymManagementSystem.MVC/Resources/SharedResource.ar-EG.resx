@@ -542,4 +542,6 @@
   <data name="This member already has an active membership, so this one cannot be restored." xml:space="preserve"><value>هذا العضو لديه اشتراك ساري بالفعل، فلا يمكن استعادة هذا الاشتراك.</value></data>
   <data name="This session's category is deleted, so the session cannot be restored." xml:space="preserve"><value>فئة هذه الحصة محذوفة، فلا يمكن استعادة الحصة.</value></data>
   <data name="Unknown record type." xml:space="preserve"><value>نوع السجل غير معروف.</value></data>
+  <data name="Ends" xml:space="preserve"><value>ينتهي</value></data>
+  <data name="Session starts" xml:space="preserve"><value>تبدأ الحصة</value></data>
 </root>

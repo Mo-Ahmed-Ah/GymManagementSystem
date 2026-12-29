@@ -1,4 +1,4 @@
-namespace GymManagementSystem.BLL.ViewModels.RecycleBinViewModels;
+﻿namespace GymManagementSystem.BLL.ViewModels.RecycleBinViewModels;
 
 public class DeletedRecordViewModel
 {
@@ -6,6 +6,15 @@ public class DeletedRecordViewModel
     public string Title { get; set; } = string.Empty;
     public string? Subtitle { get; set; }
     public DateTime? DeletedAt { get; set; }
+
+    // The details column is composed by the view so the phrase, the date format and the money
+    // follow the page language. A single English sentence built here could not be translated
+    // and showed ISO dates and "EGP / 60 days" inside Arabic pages.
+    public string? DetailLabelKey { get; set; }
+    public DateTime? DetailDate { get; set; }
+    public bool DetailDateHasTime { get; set; }
+    public decimal? DetailPrice { get; set; }
+    public int? DetailDays { get; set; }
 }
 
 public class DeletedGroupViewModel

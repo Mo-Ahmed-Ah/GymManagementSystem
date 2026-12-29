@@ -80,7 +80,8 @@ public class RecycleBinService : IRecycleBinService
             {
                 Id = p.Id.ToString(),
                 Title = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(p.NameAr) ? p.NameAr! : p.Name,
-                Subtitle = BidiFormat.Ltr($"{p.Price:0.##} EGP / {p.DurationDays} days"),
+                DetailPrice = p.Price,
+                DetailDays = p.DurationDays,
                 DeletedAt = p.DeletedAt
             })
             .ToListAsync();
@@ -93,7 +94,8 @@ public class RecycleBinService : IRecycleBinService
             {
                 Id = m.Id.ToString(),
                 Title = m.Member.Name + " - " + m.Plan.Name,
-                Subtitle = BidiFormat.Ltr("Ends " + m.EndDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)),
+                DetailLabelKey = "Ends",
+                DetailDate = m.EndDate,
                 DeletedAt = m.DeletedAt
             })
             .ToListAsync();
@@ -106,7 +108,9 @@ public class RecycleBinService : IRecycleBinService
             {
                 Id = b.Id.ToString(),
                 Title = b.Member.Name + " - " + b.Session.Description,
-                Subtitle = BidiFormat.Ltr("Session starts " + b.Session.StartDate.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)),
+                DetailLabelKey = "Session starts",
+                DetailDate = b.Session.StartDate,
+                DetailDateHasTime = true,
                 DeletedAt = b.DeletedAt
             })
             .ToListAsync();

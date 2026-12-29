@@ -85,7 +85,23 @@ else if (TempData["ErrorMessage"] != null)
                                 {
                                     <tr>
                                         <td class="cell-title" class="ps-4 fw-semibold"><span class="cell-label">@SharedLocalizer["Name"]</span>@item.Title</td>
-                                        <td class="text-muted"><span class="cell-label">@SharedLocalizer["Details"]</span>@item.Subtitle</td>
+                                        <td class="text-muted"><span class="cell-label">@SharedLocalizer["Details"]</span>
+                                            @if (!string.IsNullOrWhiteSpace(item.DetailLabelKey))
+                                            {
+                                                <span>@SharedLocalizer[item.DetailLabelKey]</span>
+                                                <span>@(item.DetailDateHasTime ? BidiFormat.DateTime(item.DetailDate) : BidiFormat.Date(item.DetailDate))</span>
+                                            }
+                                            else if (item.DetailPrice.HasValue)
+                                            {
+                                                <span>@BidiFormat.Money(item.DetailPrice.Value, SharedLocalizer["EGP"])</span>
+                                                <span>/</span>
+                                                <span>@BidiFormat.Days(item.DetailDays ?? 0, SharedLocalizer["days"])</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Subtitle</span>
+                                            }
+                                        </td>
                                         <td class="text-muted"><span class="cell-label">@SharedLocalizer["Deleted At"]</span>@BidiFormat.DateTime(item.DeletedAt)</td>
                                         <td class="text-end pe-4 cell-actions"><span class="cell-label">@SharedLocalizer["Action"]</span>
                                             <form asp-action="Restore" method="post" class="d-inline"
