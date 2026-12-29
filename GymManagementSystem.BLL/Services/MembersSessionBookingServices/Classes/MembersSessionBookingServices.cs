@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.MembersSessionBookingServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.MemberSessionViewModel;
@@ -79,6 +79,19 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
         var result = await _unitOfWork.SaveChangesAsync() > 0;
         return result ? Result.Ok() : Result.Fail("Internal Server Error");
     }
+    /// <summary>The sessions this member is already booked into, so the booking list can show
+    /// Cancel instead of Book on those cards.</summary>
+    public async Task<IReadOnlyCollection<int>> GetBookedSessionIdsAsync(int? memberId)
+    {
+        if (memberId is null)
+            return Array.Empty<int>();
+
+        var bookings = await _unitOfWork.SessionMembersRepository
+            .GetAllAsync(b => b.MemberId == memberId.Value && !b.IsDeleted);
+
+        return bookings.Select(b => b.SessionId).Distinct().ToList();
+    }
+
     public async Task<Result> MarkAttend(int? memberId, int? sessionId)
     {
         if (memberId == null)

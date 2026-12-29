@@ -477,4 +477,15 @@
   <data name="Trainer photo" xml:space="preserve"><value>صورة المدرب</value></data>
   <data name="days" xml:space="preserve"><value>يوم</value></data>
   <data name="Quick actions" xml:space="preserve"><value>إجراءات سريعة</value></data>
+  <data name="Book this session" xml:space="preserve"><value>احجز هذه الحصة</value></data>
+  <data name="Your place goes back to the session and someone else can take it." xml:space="preserve"><value>يعود مكانك إلى الحصة ويمكن لغيرك أخذه.</value></data>
+  <data name="Sessions could not be loaded." xml:space="preserve"><value>تعذّر تحميل الحصص.</value></data>
+  <data name="Choose a session from the list first, then book the member into it." xml:space="preserve"><value>اختر حصة من القائمة أولًا ثم احجز العضو فيها.</value></data>
+  <data name="You are already booked into this session." xml:space="preserve"><value>أنت محجوز في هذه الحصة بالفعل.</value></data>
+  <data name="This session can not be booked right now." xml:space="preserve"><value>لا يمكن حجز هذه الحصة الآن.</value></data>
+  <data name="You can only book yourself into a session." xml:space="preserve"><value>يمكنك حجز نفسك فقط في الحصة.</value></data>
+  <data name="Booking created successfully." xml:space="preserve"><value>تم إنشاء الحجز بنجاح.</value></data>
+  <data name="Booking cancelled successfully." xml:space="preserve"><value>تم إلغاء الحجز بنجاح.</value></data>
+  <data name="Attendance recorded." xml:space="preserve"><value>تم تسجيل الحضور.</value></data>
+  <data name="Attendance undone." xml:space="preserve"><value>تم التراجع عن تسجيل الحضور.</value></data>
 </root>

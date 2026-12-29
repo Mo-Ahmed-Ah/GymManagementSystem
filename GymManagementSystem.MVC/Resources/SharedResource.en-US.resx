@@ -170,4 +170,16 @@
   <data name="Trainer photo" xml:space="preserve"><value>Trainer photo</value></data>
   <data name="days" xml:space="preserve"><value>days</value></data>
   <data name="Quick actions" xml:space="preserve"><value>Quick actions</value></data>
+  <data name="Keep booking" xml:space="preserve"><value>Keep booking</value></data>
+  <data name="Book this session" xml:space="preserve"><value>Book this session</value></data>
+  <data name="Your place goes back to the session and someone else can take it." xml:space="preserve"><value>Your place goes back to the session and someone else can take it.</value></data>
+  <data name="Sessions could not be loaded." xml:space="preserve"><value>Sessions could not be loaded.</value></data>
+  <data name="Choose a session from the list first, then book the member into it." xml:space="preserve"><value>Choose a session from the list first, then book the member into it.</value></data>
+  <data name="You are already booked into this session." xml:space="preserve"><value>You are already booked into this session.</value></data>
+  <data name="This session can not be booked right now." xml:space="preserve"><value>This session can not be booked right now.</value></data>
+  <data name="You can only book yourself into a session." xml:space="preserve"><value>You can only book yourself into a session.</value></data>
+  <data name="Booking created successfully." xml:space="preserve"><value>Booking created successfully.</value></data>
+  <data name="Booking cancelled successfully." xml:space="preserve"><value>Booking cancelled successfully.</value></data>
+  <data name="Attendance recorded." xml:space="preserve"><value>Attendance recorded.</value></data>
+  <data name="Attendance undone." xml:space="preserve"><value>Attendance undone.</value></data>
 </root>

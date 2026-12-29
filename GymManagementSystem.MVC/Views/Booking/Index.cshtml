@@ -5,7 +5,26 @@
 }
 
 <div class="gms-page">
-  
+
+    @{
+        var okMessage = TempData["SuccessMassage"] as string ?? TempData["SuccessMessage"] as string;
+        var errMessage = TempData["ErrorMessage"] as string;
+    }
+    @if (!string.IsNullOrWhiteSpace(okMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-1"></i>@okMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@SharedLocalizer["Close"]"></button>
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(errMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i>@errMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@SharedLocalizer["Close"]"></button>
+        </div>
+    }
+
     @if (Model.TotalCount > 0)
     {
 
@@ -83,6 +102,33 @@
                                     <a asp-action="GetMembersForUpcomingSession" asp-route-sessionId="@session.Id" class="btn btn-outline btn-sm">
                                         <i class="bi bi-eye me-1"></i> @SharedLocalizer["View Members"]
                                     </a>
+                                }
+                                else
+                                {
+                                    var mine = ViewBag.MySessionIds as IReadOnlyCollection<int> ?? Array.Empty<int>();
+                                    var myMemberId = ViewBag.MyMemberId as int?;
+                                    if (mine.Contains(session.Id) && myMemberId is not null)
+                                    {
+                                        <form method="post" asp-action="Cancel" class="m-0"
+                                              data-confirm-title="@SharedLocalizer["Cancel this booking?"]"
+                                              data-confirm-details="@session.Description|@session.DateDisplay"
+                                              data-confirm-body="@SharedLocalizer["Your place goes back to the session and someone else can take it."]"
+                                              data-confirm-ok="@SharedLocalizer["Cancel booking"]"
+                                              data-confirm-cancel="@SharedLocalizer["Keep booking"]"
+                                              data-confirm-danger="true">
+                                            <input type="hidden" name="memberId" value="@myMemberId" />
+                                            <input type="hidden" name="sessionId" value="@session.Id" />
+                                            <button type="submit" class="btn btn-danger btn-sm w-100">
+                                                <i class="bi bi-x-circle me-1"></i> @SharedLocalizer["Cancel booking"]
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="Create" asp-route-sessionId="@session.Id" class="btn btn-fill btn-sm">
+                                            <i class="bi bi-plus-circle me-1"></i> @SharedLocalizer["Book this session"]
+                                        </a>
+                                    }
                                 }
                             </div>
                         </div>

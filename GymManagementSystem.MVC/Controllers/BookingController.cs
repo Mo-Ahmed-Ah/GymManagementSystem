@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using GymManagementSystem.BLL.Services.MembersSessionBookingServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
@@ -9,6 +9,8 @@ using GymManagementSystem.BLL.ViewModels.SessionViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Localization;
+using GymManagementSystem.PL;
 using System.Security.Claims;
 
 namespace GymManagementSystem.PL.Controllers;
@@ -21,14 +23,17 @@ public class BookingController : Controller
     private readonly ISessionsServices _sessionsServices;
     private readonly IMemberServices _memberServices;
     private readonly ITrainersServices _trainersServices;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public BookingController(
         IMembersSessionBookingServices membersSessionBookingServices,
         ISessionsServices sessionsServices,
         IMemberServices memberServices,
         ITrainersServices trainersServices,
-        IValidator<CreateSessionBookingViewModel> createSessionBookingValidator)
+        IValidator<CreateSessionBookingViewModel> createSessionBookingValidator,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _localizer = localizer;
         _membersSessionBookingServices = membersSessionBookingServices;
         _sessionsServices = sessionsServices;
         _memberServices = memberServices;
@@ -49,9 +54,18 @@ public class BookingController : Controller
         var result = await _sessionsServices.GetSessionsPageAsync(
             includeDeletedTrainerSessions: false, q, page, 12, trainerId);
 
+        // A member books themselves, so the list needs to know which cards are already theirs:
+        // those show Cancel, the rest show Book.
+        if (User.IsInRole("Member") && CurrentUserId is not null)
+        {
+            var myMemberId = await _memberServices.GetMemberIdForUserAsync(CurrentUserId);
+            ViewBag.MyMemberId = myMemberId;
+            ViewBag.MySessionIds = await _membersSessionBookingServices.GetBookedSessionIdsAsync(myMemberId);
+        }
+
         if (!result.Success || result.Value is null)
         {
-            TempData["ErrorMessage"] = result.error ?? "Sessions could not be loaded.";
+            TempData["ErrorMessage"] = result.error ?? _localizer["Sessions could not be loaded."].Value;
             return View(new GymManagementSystem.BLL.Common.PagedList<SessionViewModel>());
         }
 
@@ -93,14 +107,27 @@ public class BookingController : Controller
     {
         if (sessionId is null || sessionId == 0)
         {
-            TempData["ErrorMessage"] = "Choose a session from the list first, then book the member into it.";
+            TempData["ErrorMessage"] = _localizer["Choose a session from the list first, then book the member into it."].Value;
             return RedirectToAction(nameof(Index));
+        }
+
+        // A member who is already booked is told plainly instead of being shown a form with no
+        // member left to choose.
+        if (User.IsInRole("Member") && CurrentUserId is not null)
+        {
+            var myMemberId = await _memberServices.GetMemberIdForUserAsync(CurrentUserId);
+            var mine = await _membersSessionBookingServices.GetBookedSessionIdsAsync(myMemberId);
+            if (mine.Contains(sessionId.Value))
+            {
+                TempData["ErrorMessage"] = _localizer["You are already booked into this session."].Value;
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         var result = await _membersSessionBookingServices.GetMembersForBookingSession(sessionId, CurrentMemberUserId());
         if (!result.Success || result.Value is null)
         {
-            TempData["ErrorMessage"] = result.error ?? "This session can not be booked right now.";
+            TempData["ErrorMessage"] = result.error ?? _localizer["This session can not be booked right now."].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -126,7 +153,7 @@ public class BookingController : Controller
         // A member may only book themselves; staff may book anyone.
         if (User.IsInRole("Member") && !await MemberIsCurrentUserAsync(model.MemberId))
         {
-            TempData["ErrorMessage"] = "You can only book yourself into a session.";
+            TempData["ErrorMessage"] = _localizer["You can only book yourself into a session."].Value;
             await ReloadBookingFormListsAsync(model.SessionId);
             return View(model);
         }
@@ -138,7 +165,14 @@ public class BookingController : Controller
             await ReloadBookingFormListsAsync(model.SessionId);
             return View(model);
         }
-        TempData["SuccessMassage"] = "Booking Created Successflly";
+        TempData["SuccessMassage"] = _localizer["Booking created successfully."].Value;
+
+        // The per-session attendee list is staff-only, so sending a member there right after
+        // a successful booking dropped them on an Access Denied page. Members go back to
+        // their own bookings list; staff keep the attendee list they came from.
+        if (User.IsInRole("Member"))
+            return RedirectToAction(nameof(Index));
+
         return RedirectToAction(nameof(GetMembersForUpcomingSession), new { sessionId = model.SessionId });
     }
 
@@ -154,7 +188,7 @@ public class BookingController : Controller
         if (!result.Success)
             TempData["ErrorMessage"] = result.error;
         else
-            TempData["SuccessMassage"] = "Booking Canceled Successflly";
+            TempData["SuccessMassage"] = _localizer["Booking cancelled successfully."].Value;
 
         if (User.IsInRole("Member"))
             return RedirectToAction(nameof(Index));
@@ -174,7 +208,7 @@ public class BookingController : Controller
         if (!result.Success)
             TempData["ErrorMessage"] = result.error;
         else
-            TempData["SuccessMassage"] = "Attenddance Recorded";
+            TempData["SuccessMassage"] = _localizer["Attendance recorded."].Value;
         return RedirectToAction(nameof(GetMembersForOngoingSessions), new { sessionId = sessionId });
     }
 
@@ -190,7 +224,7 @@ public class BookingController : Controller
         if (!result.Success)
             TempData["ErrorMessage"] = result.error;
         else
-            TempData["SuccessMassage"] = "Attendance undone";
+            TempData["SuccessMassage"] = _localizer["Attendance undone."].Value;
         return RedirectToAction(nameof(GetMembersForOngoingSessions), new { sessionId = sessionId });
     }
 

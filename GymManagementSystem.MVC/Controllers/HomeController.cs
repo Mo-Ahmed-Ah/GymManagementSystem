@@ -26,6 +26,11 @@ public class HomeController : Controller
         if (User.Identity?.IsAuthenticated != true)
             return View("Landing");
 
+        // The dashboard is gym-wide numbers for staff. A member's home is their own bookings,
+        // which is the only thing their role can act on.
+        if (User.IsInRole("Member"))
+            return RedirectToAction("Index", "Booking");
+
         _logger.LogInformation("User : {UserName} Start To Get Data To Display It In Analytics Page This User Is At {startTime}", User.Identity!.Name, DateTime.Now);
         var result = await _analyticsServices.GetAnalyticsAsync();
         _logger.LogInformation("Get Data To Display In Analytics Page Is Finshed In {FinshedTime}", DateTime.Now);
