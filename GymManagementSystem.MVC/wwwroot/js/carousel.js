@@ -1,5 +1,11 @@
 // The workouts carousel: one centred card, the neighbours lower and faded,
 // arrows, and an autoplay that yields to the person using it.
+//
+// It runs on a ring. The real cards are copied once on each side, so there is
+// always a card waiting in the direction you are moving; when the ring crosses
+// from the last real card into the copy of the first, or the other way round,
+// the track jumps silently to the real one at the same place on screen. The
+// movement never reverses and nothing flashes at the seam.
 (function () {
     'use strict';
 
@@ -7,15 +13,46 @@
 
     function initCarousel(root) {
         var track = root.querySelector('[data-carousel-track]');
-        var slides = root.querySelectorAll('[data-slide]');
+        var originals = root.querySelectorAll('[data-slide]:not([data-clone])');
         var prev = root.querySelector('[data-carousel-prev]');
         var next = root.querySelector('[data-carousel-next]');
-        if (!track || slides.length === 0) { return; }
+        if (!track || originals.length === 0) { return; }
 
-        var index = 0;
+        var count = originals.length;
+        var slides;
+
+        // One full copy of the set on each side of the real cards. Two cards or
+        // more always exist in the direction of travel, whatever the width.
+        function buildRing() {
+            var head = document.createDocumentFragment();
+            var tail = document.createDocumentFragment();
+            each(originals, function (slide) {
+                var before = slide.cloneNode(true);
+                var after = slide.cloneNode(true);
+                each([before, after], function (copy) {
+                    copy.setAttribute('data-clone', '');
+                    copy.setAttribute('aria-hidden', 'true');
+                    each(copy.querySelectorAll('a, button, input, select, textarea'), function (control) {
+                        control.setAttribute('tabindex', '-1');
+                    });
+                });
+                head.appendChild(before);
+                tail.appendChild(after);
+            });
+            track.insertBefore(head, track.firstChild);
+            track.appendChild(tail);
+            slides = track.querySelectorAll('[data-slide]');
+        }
+
+        buildRing();
+
+        var index = count;          // first real card
         var timer = null;
         var paused = false;
+        var settleTimer = null;
+        var movingUntil = 0;
         var DELAY = 5500;
+        var MOVE = 600;
 
         function rtl() {
             return getComputedStyle(document.documentElement).direction === 'rtl';
@@ -23,7 +60,6 @@
 
         function metrics() {
             var slide = slides[0];
-            var style = getComputedStyle(slide);
             var width = slide.getBoundingClientRect().width;
             var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0') || 0;
             var viewport = root.querySelector('[data-carousel-viewport]');
@@ -36,7 +72,7 @@
             var center = (m.viewport - m.width) / 2;
             var offset = center - index * (m.width + m.gap);
             var sign = rtl() ? -1 : 1;
-            track.style.transition = animate ? 'transform .6s cubic-bezier(.2,.7,.2,1)' : 'none';
+            track.style.transition = animate ? 'transform ' + MOVE + 'ms cubic-bezier(.2,.7,.2,1)' : 'none';
             track.style.transform = 'translate3d(' + (sign * offset).toFixed(2) + 'px,0,0)';
 
             each(slides, function (slide, i) {
@@ -46,10 +82,23 @@
             });
         }
 
+        // Put the ring back on the real card that sits at the same spot on
+        // screen, without animating, once the move has finished.
+        function settle() {
+            if (settleTimer) { window.clearTimeout(settleTimer); settleTimer = null; }
+            if (Date.now() < movingUntil) { return; }   // still travelling; the next end settles it
+            var moved = false;
+            if (index < count) { index += count; moved = true; }
+            else if (index >= count * 2) { index -= count; moved = true; }
+            if (moved) { paint(false); }
+        }
+
         function go(step, manual) {
-            var count = slides.length;
-            index = (index + step + count) % count;
+            settle();
+            index += step;
             paint(true);
+            movingUntil = Date.now() + MOVE;
+            settleTimer = window.setTimeout(settle, MOVE + 40);
             if (manual) { restart(); }
         }
 
@@ -57,13 +106,16 @@
             stop();
             timer = window.setInterval(function () {
                 if (paused || document.hidden) { return; }
-                index = (index + 1) % slides.length;
-                paint(true);
+                go(1, false);
             }, DELAY);
         }
 
         function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
         function restart() { stop(); start(); }
+
+        track.addEventListener('transitionend', function (event) {
+            if (event.propertyName === 'transform') { settle(); }
+        });
 
         // In RTL the "next" arrow points left and advances the same way round.
         if (prev) { prev.addEventListener('click', function () { go(rtl() ? 1 : -1, true); }); }
