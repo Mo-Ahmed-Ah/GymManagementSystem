@@ -1,4 +1,4 @@
-using GymManagementSystem.DAL.Data.Contexts;
+﻿using GymManagementSystem.DAL.Data.Contexts;
 using GymManagementSystem.DAL.Repositories.Classes;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 using GymManagementSystem.PL.Extensions.Services.DependencyInjection;
@@ -101,7 +101,7 @@ public class Program
 
             app.MapControllerRoute(
                     name: "default",
-                    pattern: "{controller=Account}/{action=Login}/{id?}")
+                    pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
             await app.RunAsync();

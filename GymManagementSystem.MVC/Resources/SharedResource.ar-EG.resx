@@ -476,4 +476,5 @@
   <data name="Toggle dark mode" xml:space="preserve"><value>تبديل الوضع الليلي</value></data>
   <data name="Trainer photo" xml:space="preserve"><value>صورة المدرب</value></data>
   <data name="days" xml:space="preserve"><value>يوم</value></data>
+  <data name="Quick actions" xml:space="preserve"><value>إجراءات سريعة</value></data>
 </root>

@@ -1,4 +1,4 @@
-using GymManagementSystem.BLL.Services.AnalyticsServices.Interfaces;
+﻿using GymManagementSystem.BLL.Services.AnalyticsServices.Interfaces;
 using GymManagementSystem.MVC.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -18,14 +18,26 @@ public class HomeController : Controller
         _analyticsServices = analyticsServices;
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
+        // The signed-in home is the dashboard; a visitor who opens the bare address gets the
+        // public marketing page instead of being bounced to the login form.
+        if (User.Identity?.IsAuthenticated != true)
+            return View("Landing");
+
         _logger.LogInformation("User : {UserName} Start To Get Data To Display It In Analytics Page This User Is At {startTime}", User.Identity!.Name, DateTime.Now);
         var result = await _analyticsServices.GetAnalyticsAsync();
         _logger.LogInformation("Get Data To Display In Analytics Page Is Finshed In {FinshedTime}", DateTime.Now);
         return View(result.Value);
     }
 
+
+    [AllowAnonymous]
+    public IActionResult Landing()
+    {
+        return View();
+    }
 
     public IActionResult About()
     {
