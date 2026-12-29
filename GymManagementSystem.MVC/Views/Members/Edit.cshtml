@@ -51,10 +51,28 @@
                             <hr class="mt-2">
                         </div>
                         <div class="row g-3 mb-4">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Name" class="form-label fw-semibold">@SharedLocalizer["Name"] <span class="text-danger">*</span></label>
                                 <input asp-for="Name" class="form-control" />
                                 <span asp-validation-for="Name" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Phone" class="form-label fw-semibold">@SharedLocalizer["Phone"] <span class="text-danger">*</span></label>
+                                <input asp-for="Phone" type="tel" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Email" class="form-label fw-semibold">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
+                                <input asp-for="Email" type="email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger d-block"></span>
+                                @if (ViewData["RestoreHint"] is true)
+                                {
+                                    <small class="d-block mt-1 restore-hint">
+                                        <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+                                        </a>
+                                    </small>
+                                }
                             </div>
                             <div class="col-md-6">
                                 <label asp-for="DateOfBirth" class="form-label fw-semibold">@SharedLocalizer["Date of Birth"] <span class="text-danger">*</span></label>
@@ -71,24 +89,6 @@
                                     }
                                 </select>
                                 <span asp-validation-for="Gender" class="text-danger d-block"></span>
-                            </div>
-                            <div class="col-md-6">
-                                <label asp-for="Email" class="form-label fw-semibold">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
-                                <input asp-for="Email" type="email" class="form-control" />
-                                <span asp-validation-for="Email" class="text-danger d-block"></span>
-                                @if (ViewData["RestoreHint"] is true)
-                                {
-                                    <small class="d-block mt-1 restore-hint">
-                                        <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
-                                            <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
-                                        </a>
-                                    </small>
-                                }
-                            </div>
-                            <div class="col-md-6">
-                                <label asp-for="Phone" class="form-label fw-semibold">@SharedLocalizer["Phone"] <span class="text-danger">*</span></label>
-                                <input asp-for="Phone" type="tel" class="form-control" />
-                                <span asp-validation-for="Phone" class="text-danger d-block"></span>
                             </div>
                         </div>
 
@@ -119,17 +119,17 @@
                             <hr class="mt-2">
                         </div>
                         <div class="row g-3 mb-4">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Height" class="form-label fw-semibold">@SharedLocalizer["Height (cm)"]</label>
                                 <input asp-for="Height" type="number" step="0.1" class="form-control" />
                                 <span asp-validation-for="Height" class="text-danger d-block"></span>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Weight" class="form-label fw-semibold">@SharedLocalizer["Weight (kg)"]</label>
                                 <input asp-for="Weight" type="number" step="0.1" class="form-control" />
                                 <span asp-validation-for="Weight" class="text-danger d-block"></span>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="BloodType" class="form-label fw-semibold">@SharedLocalizer["Blood Type"]</label>
                                 @{
                                     var bloodTypes = new[] { "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" };
