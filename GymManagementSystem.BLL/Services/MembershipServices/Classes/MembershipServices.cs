@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.MembershipServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
@@ -76,6 +76,26 @@ public class MembershipServices : IMembershipServices
         if (await _unitOfWork.SaveChangesAsync() > 0)
             return Result.Ok();
         return Result.Fail("Internal Server Error");
+    }
+
+    public async Task<PagedList<MembershipViewModel>> GetMembershipsPageAsync(
+        string? search, string? state, int page, int pageSize, CancellationToken cancellationToken = default)
+    {
+        if (page < 1) page = 1;
+        if (pageSize is < 1 or > 100) pageSize = 12;
+
+        var (items, total) = await _unitOfWork.MembershipRepository
+            .GetPageWithRelatedDataAsync(search, state, page, pageSize, cancellationToken);
+
+        return new PagedList<MembershipViewModel>
+        {
+            Items = _mapper.Map<List<MembershipViewModel>>(items),
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total,
+            Search = search,
+            Filter = state
+        };
     }
 
     public async Task<IEnumerable<MembershipViewModel>> GetAllAsync(CancellationToken cancellationToken = default)

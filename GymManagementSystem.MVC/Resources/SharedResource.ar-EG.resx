@@ -437,4 +437,10 @@
   <data name="Search plans" xml:space="preserve"><value>بحث في الخطط</value></data>
   <data name="plans found" xml:space="preserve"><value>خطة</value></data>
   <data name="Search by name or description" xml:space="preserve"><value>ابحث بالاسم أو الوصف</value></data>
+  <data name="Search memberships" xml:space="preserve"><value>بحث في الاشتراكات</value></data>
+  <data name="memberships found" xml:space="preserve"><value>اشتراك</value></data>
+  <data name="Search by member or plan" xml:space="preserve"><value>ابحث بالعضو أو الخطة</value></data>
+  <data name="Membership state" xml:space="preserve"><value>حالة الاشتراك</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Expired" xml:space="preserve"><value>منتهي</value></data>
 </root>

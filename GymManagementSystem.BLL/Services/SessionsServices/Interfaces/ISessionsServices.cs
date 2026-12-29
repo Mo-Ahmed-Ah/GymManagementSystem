@@ -7,7 +7,7 @@ public interface ISessionsServices
 {
     public Task<int?> GetSessionTrainerIdAsync(int? sessionId);
     public Task<Result<IEnumerable<SessionViewModel>?>> GetSessionsAsync(bool includeDeletedTrainerSessions = false);
-    public Task<Result<PagedList<SessionViewModel>>> GetSessionsPageAsync(bool includeDeletedTrainerSessions, string? search, int page, int pageSize);
+    public Task<Result<PagedList<SessionViewModel>>> GetSessionsPageAsync(bool includeDeletedTrainerSessions, string? search, int page, int pageSize, int? trainerId = null);
     public Task<Result> CreateSeassionAsync(CreateSessionViewModel model);
     public Task<Result<SessionViewModel>> GetSessionDetailsAsync(int? sessionId);
     public Task<Result<UpdateSessionViewModel>> GetSessionToUpdateAsync(int? sessionId);

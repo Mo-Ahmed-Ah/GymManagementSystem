@@ -36,34 +36,26 @@ public class BookingController : Controller
         _createSessionBookingValidator = createSessionBookingValidator;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q, int page = 1)
     {
-        var result = await _sessionsServices.GetSessionsAsync();
+        int? trainerId = null;
+        if (User.IsInRole("Trainer"))
+        {
+            trainerId = await CurrentTrainerIdAsync();
+            if (trainerId is null)
+                return Forbid();
+        }
+
+        var result = await _sessionsServices.GetSessionsPageAsync(
+            includeDeletedTrainerSessions: false, q, page, 12, trainerId);
+
         if (!result.Success || result.Value is null)
         {
             TempData["ErrorMessage"] = result.error ?? "Sessions could not be loaded.";
-            return View(Enumerable.Empty<SessionViewModel>());
+            return View(new GymManagementSystem.BLL.Common.PagedList<SessionViewModel>());
         }
 
-        var sessions = result.Value;
-
-        // A trainer only sees the sessions they run.
-        if (User.IsInRole("Trainer"))
-        {
-            var trainerId = await CurrentTrainerIdAsync();
-            if (trainerId is null)
-                return Forbid();
-
-            var mine = new List<SessionViewModel>();
-            foreach (var session in sessions)
-            {
-                if (await _sessionsServices.GetSessionTrainerIdAsync(session.Id) == trainerId)
-                    mine.Add(session);
-            }
-            sessions = mine;
-        }
-
-        return View(sessions);
+        return View(result.Value);
     }
 
     [Authorize(Roles = "SuperAdmin , Admin , Trainer")]

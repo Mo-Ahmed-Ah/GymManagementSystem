@@ -2914,3 +2914,26 @@ body.pf .pf-pager__pages {
     font-size: .9rem;
     font-variant-numeric: tabular-nums;
 }
+
+/* ---------- 36. filter tabs that sit inside the list toolbar ---------- */
+body.pf .pf-filter-tabs {
+    display: inline-flex;
+    gap: .25rem;
+    padding: .2rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 999px;
+    background: var(--pf-surface-2);
+}
+body.pf .pf-filter-tab {
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    color: var(--pf-muted);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+}
+body.pf .pf-filter-tab:hover { color: var(--pf-ink); }
+body.pf .pf-filter-tab.is-active {
+    background: var(--pf-red);
+    color: #fff;
+}

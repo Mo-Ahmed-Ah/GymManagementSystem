@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Services.MembershipServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
@@ -25,9 +25,9 @@ public class MembershipsController : Controller
         _membershipValidator = membershipValidator;
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(string? q, string? state, int page = 1, CancellationToken cancellationToken = default)
     {
-        return View(await _membershipServices.GetAllAsync(cancellationToken));
+        return View(await _membershipServices.GetMembershipsPageAsync(q, state, page, 12, cancellationToken));
     }
     public async Task<IActionResult> Create()
     {

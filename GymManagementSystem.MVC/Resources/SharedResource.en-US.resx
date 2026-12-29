@@ -134,4 +134,6 @@
   <data name="sessions found" xml:space="preserve"><value>sessions</value></data>
   <data name="Search plans" xml:space="preserve"><value>Search plans</value></data>
   <data name="plans found" xml:space="preserve"><value>plans</value></data>
+  <data name="Search memberships" xml:space="preserve"><value>Search memberships</value></data>
+  <data name="memberships found" xml:space="preserve"><value>memberships</value></data>
 </root>

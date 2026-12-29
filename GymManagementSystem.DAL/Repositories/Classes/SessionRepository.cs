@@ -10,7 +10,7 @@ public class SessionRepository : Repository<Session>, ISessionRepository
 {
     public SessionRepository(GymDbContext dbContext) : base(dbContext) { }
     public async Task<(IReadOnlyList<Session> Items, int Total)> GetPageWithTrainerAndCategoryAsync(
-        string? search, int page, int pageSize, bool includeDeletedTrainers = false)
+        string? search, int page, int pageSize, bool includeDeletedTrainers = false, int? trainerId = null)
     {
         if (page < 1) page = 1;
         if (pageSize < 1) pageSize = 12;
@@ -22,6 +22,9 @@ public class SessionRepository : Repository<Session>, ISessionRepository
 
         if (includeDeletedTrainers)
             query = query.IgnoreQueryFilters().Where(s => !s.IsDeleted);
+
+        if (trainerId is not null)
+            query = query.Where(s => s.TrainerId == trainerId.Value);
 
         if (!string.IsNullOrWhiteSpace(search))
         {

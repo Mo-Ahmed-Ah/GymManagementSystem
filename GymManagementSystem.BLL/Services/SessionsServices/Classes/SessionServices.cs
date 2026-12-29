@@ -31,13 +31,13 @@ public class SessionServices : ISessionsServices
         return Result<IEnumerable<SessionViewModel>?>.Ok(MapedSession);
     }
 
-    public async Task<Result<PagedList<SessionViewModel>>> GetSessionsPageAsync(bool includeDeletedTrainerSessions, string? search, int page, int pageSize)
+    public async Task<Result<PagedList<SessionViewModel>>> GetSessionsPageAsync(bool includeDeletedTrainerSessions, string? search, int page, int pageSize, int? trainerId = null)
     {
         if (page < 1) page = 1;
         if (pageSize is < 1 or > 100) pageSize = 12;
 
         var (items, total) = await _unitOfWork.SessionRepository
-            .GetPageWithTrainerAndCategoryAsync(search, page, pageSize, includeDeletedTrainers: includeDeletedTrainerSessions);
+            .GetPageWithTrainerAndCategoryAsync(search, page, pageSize, includeDeletedTrainers: includeDeletedTrainerSessions, trainerId: trainerId);
 
         var mapped = _mapper.Map<List<SessionViewModel>>(items);
         foreach (var session in mapped)

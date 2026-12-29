@@ -11,6 +11,7 @@ public sealed class PagedList<T>
     public int PageSize { get; init; } = 12;
     public int TotalCount { get; init; }
     public string? Search { get; init; }
+    public string? Filter { get; init; }
 
     public int TotalPages => PageSize <= 0 ? 1 : Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
     public bool HasPrevious => Page > 1;
