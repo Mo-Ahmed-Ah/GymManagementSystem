@@ -2952,3 +2952,11 @@ body.pf {
 body.pf > .site-footer {
     margin-top: auto;
 }
+
+/* The dashboard's six cards carry the height the page has to spare, so the block ends closer
+   to the footer instead of leaving a band of empty background under it. Same six cards, same
+   numbers - only the cards are taller. */
+body.pf .stat-grid--tall .stat-card .card-body {
+    min-height: clamp(170px, 24vh, 250px);
+    justify-content: center;
+}

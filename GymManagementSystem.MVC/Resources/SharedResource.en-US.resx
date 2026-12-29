@@ -183,4 +183,26 @@
   <data name="Attendance recorded." xml:space="preserve"><value>Attendance recorded.</value></data>
   <data name="Attendance undone." xml:space="preserve"><value>Attendance undone.</value></data>
   <data name="This session is full" xml:space="preserve"><value>This session is full</value></data>
+  <data name="Member created successfully." xml:space="preserve"><value>Member created successfully.</value></data>
+  <data name="Member Updated successfully." xml:space="preserve"><value>Member Updated successfully.</value></data>
+  <data name="Member delete successfully." xml:space="preserve"><value>Member delete successfully.</value></data>
+  <data name="Membership Create Successfully" xml:space="preserve"><value>Membership Create Successfully</value></data>
+  <data name="Membership Renewed Successfully" xml:space="preserve"><value>Membership Renewed Successfully</value></data>
+  <data name="Membership Ended Successfully" xml:space="preserve"><value>Membership Ended Successfully</value></data>
+  <data name="Membership Cancelled Successfully" xml:space="preserve"><value>Membership Cancelled Successfully</value></data>
+  <data name="Plan Created successfully." xml:space="preserve"><value>Plan Created successfully.</value></data>
+  <data name="Plan Updated successfully." xml:space="preserve"><value>Plan Updated successfully.</value></data>
+  <data name="Plan deleted. You can restore it from the Recycle Bin." xml:space="preserve"><value>Plan deleted. You can restore it from the Recycle Bin.</value></data>
+  <data name="Plan Status Updated successfully." xml:space="preserve"><value>Plan Status Updated successfully.</value></data>
+  <data name="Record restored." xml:space="preserve"><value>Record restored.</value></data>
+  <data name="Session Created successfully." xml:space="preserve"><value>Session Created successfully.</value></data>
+  <data name="Session Updated successfully." xml:space="preserve"><value>Session Updated successfully.</value></data>
+  <data name="Session deleted successfully." xml:space="preserve"><value>Session deleted successfully.</value></data>
+  <data name="Trainer Created Successfully." xml:space="preserve"><value>Trainer Created Successfully.</value></data>
+  <data name="Trainer Updated Successfully." xml:space="preserve"><value>Trainer Updated Successfully.</value></data>
+  <data name="Trainer Delete Successfully." xml:space="preserve"><value>Trainer Delete Successfully.</value></data>
+  <data name="Your profile was updated." xml:space="preserve"><value>Your profile was updated.</value></data>
+  <data name="Your profile picture was updated." xml:space="preserve"><value>Your profile picture was updated.</value></data>
+  <data name="Your password was changed." xml:space="preserve"><value>Your password was changed.</value></data>
+  <data name="Your account was deleted." xml:space="preserve"><value>Your account was deleted.</value></data>
 </root>

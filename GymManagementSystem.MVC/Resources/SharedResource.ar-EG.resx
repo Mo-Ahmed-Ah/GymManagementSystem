@@ -489,4 +489,26 @@
   <data name="Attendance recorded." xml:space="preserve"><value>تم تسجيل الحضور.</value></data>
   <data name="Attendance undone." xml:space="preserve"><value>تم التراجع عن تسجيل الحضور.</value></data>
   <data name="This session is full" xml:space="preserve"><value>هذه الحصة مكتملة</value></data>
+  <data name="Member created successfully." xml:space="preserve"><value>تم إضافة العضو بنجاح.</value></data>
+  <data name="Member Updated successfully." xml:space="preserve"><value>تم تحديث بيانات العضو بنجاح.</value></data>
+  <data name="Member delete successfully." xml:space="preserve"><value>تم حذف العضو بنجاح.</value></data>
+  <data name="Membership Create Successfully" xml:space="preserve"><value>تم إنشاء الاشتراك بنجاح.</value></data>
+  <data name="Membership Renewed Successfully" xml:space="preserve"><value>تم تجديد الاشتراك بنجاح.</value></data>
+  <data name="Membership Ended Successfully" xml:space="preserve"><value>تم إنهاء الاشتراك بنجاح.</value></data>
+  <data name="Membership Cancelled Successfully" xml:space="preserve"><value>تم إلغاء الاشتراك بنجاح.</value></data>
+  <data name="Plan Created successfully." xml:space="preserve"><value>تم إنشاء الخطة بنجاح.</value></data>
+  <data name="Plan Updated successfully." xml:space="preserve"><value>تم تحديث الخطة بنجاح.</value></data>
+  <data name="Plan deleted. You can restore it from the Recycle Bin." xml:space="preserve"><value>تم حذف الخطة. يمكنك استعادتها من سلة المحذوفات.</value></data>
+  <data name="Plan Status Updated successfully." xml:space="preserve"><value>تم تحديث حالة الخطة بنجاح.</value></data>
+  <data name="Record restored." xml:space="preserve"><value>تمت استعادة السجل.</value></data>
+  <data name="Session Created successfully." xml:space="preserve"><value>تم إنشاء الحصة بنجاح.</value></data>
+  <data name="Session Updated successfully." xml:space="preserve"><value>تم تحديث الحصة بنجاح.</value></data>
+  <data name="Session deleted successfully." xml:space="preserve"><value>تم حذف الحصة بنجاح.</value></data>
+  <data name="Trainer Created Successfully." xml:space="preserve"><value>تم إضافة المدرب بنجاح.</value></data>
+  <data name="Trainer Updated Successfully." xml:space="preserve"><value>تم تحديث بيانات المدرب بنجاح.</value></data>
+  <data name="Trainer Delete Successfully." xml:space="preserve"><value>تم حذف المدرب بنجاح.</value></data>
+  <data name="Your profile was updated." xml:space="preserve"><value>تم تحديث ملفك الشخصي.</value></data>
+  <data name="Your profile picture was updated." xml:space="preserve"><value>تم تحديث صورتك الشخصية.</value></data>
+  <data name="Your password was changed." xml:space="preserve"><value>تم تغيير كلمة المرور.</value></data>
+  <data name="Your account was deleted." xml:space="preserve"><value>تم حذف حسابك.</value></data>
 </root>

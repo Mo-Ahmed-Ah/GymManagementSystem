@@ -108,6 +108,7 @@ public static class AddDependencyInjection
             {
                 options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
                 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+                options.Filters.Add<GymManagementSystem.PL.Localization.LocalizedTempDataFilter>();
                 // ASP.NET's own binding messages ("The value '' is invalid.") are English by
                 // default and appear under a field before any validator runs, so an Arabic form
                 // showed an English sentence no resource file could reach. These resolve in the

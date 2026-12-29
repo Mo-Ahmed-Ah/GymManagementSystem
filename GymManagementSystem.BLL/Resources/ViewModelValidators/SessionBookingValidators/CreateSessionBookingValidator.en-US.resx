@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <data name="MemberIdRequired" xml:space="preserve"><value>Member is required.</value></data>
   <data name="SessionIdRequired" xml:space="preserve"><value>Session is required.</value></data>
+	<data name="MemberNotFound" xml:space="preserve"><value>Member not found.</value></data>
+	<data name="SessionNotFound" xml:space="preserve"><value>Session not found.</value></data>
+	<data name="SessionAlreadyStarted" xml:space="preserve"><value>A session that has started or ended cannot be booked.</value></data>
+	<data name="MemberHasNoActiveMembership" xml:space="preserve"><value>This member has no active membership.</value></data>
+	<data name="AlreadyBookedForThisSession" xml:space="preserve"><value>This member is already booked into this session.</value></data>
+	<data name="SessionIsFull" xml:space="preserve"><value>This session is full, no places are left.</value></data>
 </root>

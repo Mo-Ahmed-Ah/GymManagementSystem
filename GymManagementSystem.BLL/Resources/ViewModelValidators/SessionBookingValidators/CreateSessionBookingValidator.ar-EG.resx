@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <data name="MemberIdRequired" xml:space="preserve"><value>العضو مطلوب.</value></data>
   <data name="SessionIdRequired" xml:space="preserve"><value>الحصة التدريبية مطلوبة.</value></data>
+	<data name="MemberNotFound" xml:space="preserve"><value>العضو غير موجود.</value></data>
+	<data name="SessionNotFound" xml:space="preserve"><value>الحصة غير موجودة.</value></data>
+	<data name="SessionAlreadyStarted" xml:space="preserve"><value>لا يمكن الحجز في حصة بدأت أو انتهت.</value></data>
+	<data name="MemberHasNoActiveMembership" xml:space="preserve"><value>هذا العضو ليس لديه اشتراك ساري.</value></data>
+	<data name="AlreadyBookedForThisSession" xml:space="preserve"><value>هذا العضو محجوز في هذه الحصة بالفعل.</value></data>
+	<data name="SessionIsFull" xml:space="preserve"><value>هذه الحصة مكتملة، لا توجد أماكن متاحة.</value></data>
 </root>
