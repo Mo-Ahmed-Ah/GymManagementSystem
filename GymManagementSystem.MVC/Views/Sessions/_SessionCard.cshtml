@@ -1,4 +1,4 @@
-@model SessionViewModel
+﻿@model SessionViewModel
 @{
     var headerClass = Model.Status == "Ongoing" ? "is-ongoing" : Model.Status == "Upcoming" ? "is-upcoming" : "is-ended";
 }
@@ -38,13 +38,13 @@
                 </div>
                 <div class="info-item">
                     <i class="bi bi-people text-primary-color me-2"></i>
-                    <strong>@SharedLocalizer["Capacity"]:</strong> @Model.AvailableSlots/@Model.Capacity @SharedLocalizer["slots"]
+                    <strong>@SharedLocalizer["Capacity"]:</strong> @BidiFormat.Ratio(Model.AvailableSlots, Model.Capacity) @SharedLocalizer["slots"]
                 </div>
             </div>
         </div>
         <div class="card-footer pf-session-foot border-0">
             <div class="d-grid gap-2">
-                <a asp-action="Details" asp-route-sessionId="@Model.Id" class="btn btn-outline btn-sm">
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline btn-sm">
                     <i class="bi bi-eye me-1"></i>@SharedLocalizer["View Details"]
                 </a>
                 @if (Model.TrainerIsDeleted)
@@ -56,10 +56,10 @@
                 else if (Model.Status == "Upcoming" && (User.IsInRole("SuperAdmin") || User.IsInRole("Admin")))
                 {
                     <div class="d-flex gap-2">
-                        <a asp-action="Edit" asp-route-sessionId="@Model.Id" class="btn btn-outline btn-sm flex-fill">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline btn-sm flex-fill">
                             <i class="bi bi-pencil me-1"></i>@SharedLocalizer["Edit"]
                         </a>
-                        <a asp-action="Delete" asp-route-sessionId="@Model.Id" class="btn btn-outline text-danger btn-sm flex-fill">
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline text-danger btn-sm flex-fill">
                             <i class="bi bi-trash me-1"></i>@SharedLocalizer["Delete"]
                         </a>
                     </div>

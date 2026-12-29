@@ -1,4 +1,4 @@
-@model GymManagementSystem.BLL.Common.PagedList<MemberViewModel>
+﻿@model GymManagementSystem.BLL.Common.PagedList<MemberViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Members"].Value;
     ViewData["PfTheme"] = true;
@@ -108,7 +108,7 @@
                                 </td>
                                     <td><span class="cell-label">@SharedLocalizer["Email"]</span><span>@member.Email</span></td>
                                     <td><span class="cell-label">@SharedLocalizer["Gender"]</span><span>@(string.IsNullOrWhiteSpace(member.Gender) || member.Gender == "0" ? "—" : SharedLocalizer[member.Gender])</span></td>
-                                    <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span>@member.Phone</span></td>
+                                    <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span dir="ltr">@member.Phone</span></td>
                                 <td class="action position-relative"><span class="cell-label">@SharedLocalizer["Action"]</span>
                                     <div class="dropdown">
                                         <button class="btn btn-link p-0 border-0" type="button"
@@ -206,7 +206,7 @@
                         <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
                     }
 
-                    <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+                    <span class="pf-pager__pages">@BidiFormat.Ratio(Model.Page, Model.TotalPages)</span>
 
                     @if (Model.HasNext)
                     {

@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.CategoriesServices.Interfaces;
 using GymManagementSystem.BLL.Services.SessionsServices.Interfaces;
@@ -28,9 +28,9 @@ public class SessionsController : Controller
         _createSessionValidator = createSessionValidator;
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
-    public async Task<IActionResult> Edit(int? sessionId)
+    public async Task<IActionResult> Edit(int? id)
     {
-        var result = await _sessionServices.GetSessionToUpdateAsync(sessionId);
+        var result = await _sessionServices.GetSessionToUpdateAsync(id);
         if (result.Success)
         {
             await LodaingTrainersAndCategoriesForSelectedListAsync(result.Value.TrainerId, result.Value.CategoryId);
@@ -72,9 +72,9 @@ public class SessionsController : Controller
         var result = await _sessionServices.GetSessionsPageAsync(includeDeletedTrainerSessions, q, page, 12);
         return View(result.Value);
     }
-    public async Task<IActionResult> Details(int? sessionId)
+    public async Task<IActionResult> Details(int? id)
     {
-        var result = await _sessionServices.GetSessionDetailsAsync(sessionId);
+        var result = await _sessionServices.GetSessionDetailsAsync(id);
         if (result.Success)
         {
             return View(result.Value);
@@ -113,15 +113,15 @@ public class SessionsController : Controller
         return View(model);
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
-    public async Task<IActionResult> Delete(int? sessionId)
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (sessionId == null || sessionId == 0)
+        if (id == null || id == 0)
         {
             TempData["ErrorMessage"] = "No session was selected. Open a session from the list and use its delete button.";
             return RedirectToAction(nameof(Index));
         }
 
-        var result = await _sessionServices.GetSessionDetailsAsync(sessionId);
+        var result = await _sessionServices.GetSessionDetailsAsync(id);
         if (!result.Success || result.Value is null)
         {
             TempData["ErrorMessage"] = result.error;
@@ -130,16 +130,16 @@ public class SessionsController : Controller
 
         return View(new DeleteConfirmationViewModel
         {
-            Id = sessionId.Value,
+            Id = id.Value,
             Title = result.Value.Description,
             Subtitle = $"{result.Value.CategoryName} - {result.Value.TrainerName}"
         });
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
     [HttpPost]
-    public async Task<IActionResult> DeleteConfirmed(int? sessionId)
+    public async Task<IActionResult> DeleteConfirmed(int? id)
     {
-        var result = await _sessionServices.DeleteSessionAsync(sessionId);
+        var result = await _sessionServices.DeleteSessionAsync(id);
         if (result.Success)
         {
             TempData["SuccessMessage"] = "Session deleted successfully.";

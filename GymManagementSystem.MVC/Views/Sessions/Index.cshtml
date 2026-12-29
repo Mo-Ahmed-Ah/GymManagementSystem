@@ -1,4 +1,4 @@
-@model GymManagementSystem.BLL.Common.PagedList<SessionViewModel>
+﻿@model GymManagementSystem.BLL.Common.PagedList<SessionViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Sessions"].Value;
     // Layout = "~/Views/Shared/_Layout.cshtml";
@@ -124,7 +124,7 @@ else if (TempData["ErrorMessage"] != null)
             {
                 <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
             }
-            <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+            <span class="pf-pager__pages">@BidiFormat.Ratio(Model.Page, Model.TotalPages)</span>
             @if (Model.HasNext)
             {
                 <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page + 1)">@SharedLocalizer["Next"]</a>

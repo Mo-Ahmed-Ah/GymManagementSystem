@@ -13,7 +13,7 @@ public class SessionViewModel
     public bool TrainerIsDeleted { get; set; }
 
     // Computed properties
-    public string DateDisplay => $"{StartDate:MMM dd , yyyy}";
+    public string DateDisplay => GymManagementSystem.BLL.Common.BidiFormat.Date(StartDate);
     public string TimeRangeDisplay => $"{StartDate:hh:mm tt} - {EndDate:hh:mm tt}";
     public TimeSpan Duration => EndDate - StartDate;
     public string Status

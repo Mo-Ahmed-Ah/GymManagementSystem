@@ -1,4 +1,4 @@
-@model AnalyticsViewModel
+﻿@model AnalyticsViewModel
 @{
 
     ViewData["Title"] = SharedLocalizer["Home"].Value;
@@ -50,7 +50,7 @@
         <p class="gms-page-head__sub">@SharedLocalizer["Members, coaches and the sessions on the floor, at a glance"]</p>
     </div>
     <div class="gms-page-head__actions">
-        <span class="gms-date-chip"><i class="bi bi-calendar3"></i>@DateTime.Now.ToString("ddd, d MMM yyyy")</span>
+        <span class="gms-date-chip"><i class="bi bi-calendar3"></i>@BidiFormat.LongDate(DateTime.Now)</span>
     </div>
 </header>
 

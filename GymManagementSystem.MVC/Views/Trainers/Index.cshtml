@@ -1,4 +1,4 @@
-@model GymManagementSystem.BLL.Common.PagedList<TrainerViewModel>
+﻿@model GymManagementSystem.BLL.Common.PagedList<TrainerViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Trainers"].Value;
 }
@@ -86,7 +86,7 @@
                                 }
                             </td>
                             <td><span class="cell-label">@SharedLocalizer["Email"]</span><span>@trainer.Email</span></td>
-                            <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span>@trainer.Phone</span></td>
+                            <td><span class="cell-label">@SharedLocalizer["Phone"]</span><span dir="ltr">@trainer.Phone</span></td>
                             <td><span class="cell-label">@SharedLocalizer["Specialization"]</span>
                                 <span class="badge bg-primary-color">@(string.IsNullOrWhiteSpace(trainer.Specialties) ? "—" : SharedLocalizer[trainer.Specialties.ToString() == "GeneralFitness" ? "General Fitness" : trainer.Specialties.ToString()])</span>
                             </td>
@@ -157,7 +157,7 @@
             {
                 <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
             }
-            <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+            <span class="pf-pager__pages">@BidiFormat.Ratio(Model.Page, Model.TotalPages)</span>
             @if (Model.HasNext)
             {
                 <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page + 1)">@SharedLocalizer["Next"]</a>

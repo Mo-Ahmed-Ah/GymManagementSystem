@@ -47,7 +47,7 @@
                                     </div>
                                     <div>
                                         <small class="text-muted d-block">@SharedLocalizer["Capacity"]</small>
-                                        <strong>@Model.AvailableSlots / @Model.Capacity @SharedLocalizer["spots"]</strong>
+                                        <strong>@BidiFormat.Ratio(Model.AvailableSlots, Model.Capacity) @SharedLocalizer["spots"]</strong>
                                     </div>
                                 </div>
                             </div>

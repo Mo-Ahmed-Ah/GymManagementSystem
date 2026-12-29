@@ -82,8 +82,8 @@
                             <tr>
                                 <td class="cell-title"><span class="cell-label">@SharedLocalizer["Member"]</span>@item.MemberName</td>
                                 <td><span class="cell-label">@SharedLocalizer["Plan"]</span>@item.PlanDisplayName</td>
-                                <td><span class="cell-label">@SharedLocalizer["Start Date"]</span>@item.StartDate.ToString("MMM dd, yyyy")</td>
-                                <td><span class="cell-label">@SharedLocalizer["End Date"]</span>@item.EndDate.ToString("MMM dd, yyyy")</td>
+                                <td><span class="cell-label">@SharedLocalizer["Start Date"]</span>@BidiFormat.Date(item.StartDate)</td>
+                                <td><span class="cell-label">@SharedLocalizer["End Date"]</span>@BidiFormat.Date(item.EndDate)</td>
                                 <td class="cell-actions"><span class="cell-label">@SharedLocalizer["Actions"]</span>
                                     <div class="d-flex gap-1">
                                         @{ var isRunning = item.EndDate > DateTime.Now; }
@@ -91,7 +91,7 @@
                                         {
                                             <form method="post" asp-action="Renew" class="m-0"
                                                   data-confirm-title="@SharedLocalizer["Renew this membership?"]"
-                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@BidiFormat.Date(item.EndDate)"
                                                   data-confirm-body="@SharedLocalizer["A full plan period is added to the current end date."]"
                                                   data-confirm-ok="@SharedLocalizer["Renew membership"]"
                                                   data-confirm-cancel="@SharedLocalizer["Keep membership"]">
@@ -102,7 +102,7 @@
                                             </form>
                                             <form method="post" asp-action="End" class="m-0"
                                                   data-confirm-title="@SharedLocalizer["End this membership?"]"
-                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@BidiFormat.Date(item.EndDate)"
                                                   data-confirm-body="@SharedLocalizer["The membership ends now and stays in the list as expired."]"
                                                   data-confirm-ok="@SharedLocalizer["End membership"]"
                                                   data-confirm-cancel="@SharedLocalizer["Keep membership"]"
@@ -117,7 +117,7 @@
                                         {
                                             <form method="post" asp-action="Renew" class="m-0"
                                                   data-confirm-title="@SharedLocalizer["Renew this membership?"]"
-                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@BidiFormat.Date(item.EndDate)"
                                                   data-confirm-body="@SharedLocalizer["The new period starts today, not from the old end date."]"
                                                   data-confirm-ok="@SharedLocalizer["Renew membership"]"
                                                   data-confirm-cancel="@SharedLocalizer["Keep membership"]">
@@ -128,7 +128,7 @@
                                             </form>
                                             <form method="post" asp-action="Cancel" class="m-0"
                                                   data-confirm-title="@SharedLocalizer["Cancel this membership?"]"
-                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@BidiFormat.Date(item.EndDate)"
                                                   data-confirm-body="@SharedLocalizer["The membership moves to the Recycle Bin, where you can restore it."]"
                                                   data-confirm-ok="@SharedLocalizer["Cancel membership"]"
                                                   data-confirm-cancel="@SharedLocalizer["Keep membership"]"
@@ -169,7 +169,7 @@
             {
                 <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
             }
-            <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+            <span class="pf-pager__pages">@BidiFormat.Ratio(Model.Page, Model.TotalPages)</span>
             @if (Model.HasNext)
             {
                 <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-state="@Model.Filter" asp-route-page="@(Model.Page + 1)">@SharedLocalizer["Next"]</a>

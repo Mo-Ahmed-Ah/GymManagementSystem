@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AccountServices.Interfaces;
 using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
@@ -35,6 +35,11 @@ public class AccountController : Controller
 
     public IActionResult Login()
     {
+        // The site root is the login page, so a signed-in user who opens the bare address
+        // would otherwise be asked to sign in again. Send them to the dashboard instead.
+        if (User.Identity?.IsAuthenticated == true)
+            return RedirectToAction("Index", "Home");
+
         return View();
     }
     [HttpPost]

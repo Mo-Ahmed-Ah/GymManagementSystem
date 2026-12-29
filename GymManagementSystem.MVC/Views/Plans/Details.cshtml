@@ -1,4 +1,4 @@
-@model PLanDetailsViewModel
+﻿@model PLanDetailsViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Plan Details"].Value;
 }
@@ -41,11 +41,11 @@
                 <div class="profile-grid">
                     <div class="profile-grid__item">
                         <span class="profile-grid__label">@SharedLocalizer["Duration"]</span>
-                        <span class="profile-grid__value">@Model.DurationDays @SharedLocalizer["days"]</span>
+                        <span class="profile-grid__value">@BidiFormat.Days(Model.DurationDays, SharedLocalizer["days"])</span>
                     </div>
                     <div class="profile-grid__item">
                         <span class="profile-grid__label">@SharedLocalizer["Price"]</span>
-                        <span class="profile-grid__value">@Model.Price @SharedLocalizer["EGP"]</span>
+                        <span class="profile-grid__value">@BidiFormat.Money(Model.Price, SharedLocalizer["EGP"])</span>
                     </div>
                     <div class="profile-grid__item">
                         <span class="profile-grid__label">@SharedLocalizer["Status"]</span>

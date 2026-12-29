@@ -1,4 +1,4 @@
-@model DeleteConfirmationViewModel
+﻿@model DeleteConfirmationViewModel
 @{
     ViewData["Title"] = SharedLocalizer["Delete Session"].Value;
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -28,7 +28,7 @@
                     </div>
                 </div>
 
-                <form asp-action="DeleteConfirmed" asp-route-sessionId="@Model.Id" method="post">
+                <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
                     <div class="danger-card__actions">
                         <a asp-action="Index" class="btn btn-muted-cancel">
                             <i class="bi bi-x-lg me-1"></i>@SharedLocalizer["Cancel"]
