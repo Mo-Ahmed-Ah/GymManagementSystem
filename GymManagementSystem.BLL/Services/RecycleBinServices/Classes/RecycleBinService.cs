@@ -1,4 +1,4 @@
-using GymManagementSystem.BLL.Common;
+﻿using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.RecycleBinServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.RecycleBinViewModels;
 using GymManagementSystem.DAl.Models;
@@ -31,10 +31,10 @@ public class RecycleBinService : IRecycleBinService
 
     public async Task<RecycleBinViewModel> GetDeletedRecordsAsync(string? search = null)
     {
-        var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim().ToLowerInvariant();
 
         var members = await _recycleBin.All<Member>()
-            .Where(m => m.IsDeleted && (term == null || (m.Name.Contains(term) || m.Email.Contains(term))))
+            .Where(m => m.IsDeleted && (term == null || (m.Name.ToLower().Contains(term) || m.Email.ToLower().Contains(term))))
             .OrderByDescending(m => m.DeletedAt)
             .Take(50)
             .Select(m => new DeletedRecordViewModel
@@ -47,7 +47,7 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var trainers = await _recycleBin.All<Trainer>()
-            .Where(t => t.IsDeleted && (term == null || (t.Name.Contains(term) || t.Email.Contains(term))))
+            .Where(t => t.IsDeleted && (term == null || (t.Name.ToLower().Contains(term) || t.Email.ToLower().Contains(term))))
             .OrderByDescending(t => t.DeletedAt)
             .Take(50)
             .Select(t => new DeletedRecordViewModel
@@ -60,7 +60,7 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var sessions = await _recycleBin.All<Session>()
-            .Where(s => s.IsDeleted && (term == null || s.Description.Contains(term)))
+            .Where(s => s.IsDeleted && (term == null || s.Description.ToLower().Contains(term)))
             .OrderByDescending(s => s.DeletedAt)
             .Take(50)
             .Select(s => new DeletedRecordViewModel
@@ -73,7 +73,7 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var plans = await _recycleBin.All<Plan>()
-            .Where(p => p.IsDeleted && (term == null || (p.Name.Contains(term) || p.Description.Contains(term))))
+            .Where(p => p.IsDeleted && (term == null || (p.Name.ToLower().Contains(term) || p.Description.ToLower().Contains(term))))
             .OrderByDescending(p => p.DeletedAt)
             .Take(50)
             .Select(p => new DeletedRecordViewModel
@@ -99,7 +99,7 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var bookings = await _recycleBin.All<MemberSession>()
-            .Where(b => b.IsDeleted)
+            .Where(b => b.IsDeleted && (term == null || (b.Member.Name.ToLower().Contains(term) || b.Session.Description.ToLower().Contains(term))))
             .OrderByDescending(b => b.DeletedAt)
             .Take(50)
             .Select(b => new DeletedRecordViewModel
@@ -112,7 +112,7 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var users = await _recycleBin.All<ApplicationUser>()
-            .Where(u => u.IsDeleted)
+            .Where(u => u.IsDeleted && (term == null || ((u.FristName + " " + u.LastName).ToLower().Contains(term) || u.Email.ToLower().Contains(term))))
             .OrderByDescending(u => u.DeletedAt)
             .Take(50)
             .Select(u => new DeletedRecordViewModel
