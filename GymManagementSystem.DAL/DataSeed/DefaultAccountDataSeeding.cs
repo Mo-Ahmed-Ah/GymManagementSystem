@@ -37,7 +37,7 @@ public static class DefaultAccountDataSeeding
         new("Admin", "admin@gym.demo", "Gym", "Admin", "01000000002",
             new DateOnly(1992, 3, 15), Gender.Female),
         new("Trainer", "trainer@gym.demo", "Demo", "Trainer", "01000000003",
-            new DateOnly(1995, 6, 20), Gender.Male, Specialty.GeneralFitness),
+            new DateOnly(1995, 6, 20), Gender.Male, Specialty.Strength),
         new("Member", "member@gym.demo", "Demo", "Member", "01000000004",
             new DateOnly(2000, 9, 12), Gender.Male)
     ];
@@ -65,6 +65,52 @@ public static class DefaultAccountDataSeeding
                     break;
             }
         }
+
+        await RepairSeededCategoriesAndSpecialtiesAsync(db, logger);
+    }
+
+    /// <summary>
+    /// The categories and the Specialty enum have to agree, because a session may only be
+    /// created when the trainer's specialty matches the category name. Two things drifted:
+    /// the "Boxing" category was seeded as "Bocing", and the demo trainer sat on
+    /// GeneralFitness, which no category parses to, so a fresh database could not create a
+    /// single session. This only touches the seeded category row and the demo trainer, and
+    /// only when they are still in the state the seed left them in.
+    /// </summary>
+    private static async Task RepairSeededCategoriesAndSpecialtiesAsync(GymDbContext db, ILogger logger)
+    {
+        var typo = await db.Categories.IgnoreQueryFilters().FirstOrDefaultAsync(c => c.CategoryName == "Bocing");
+        if (typo is not null)
+        {
+            var already = await db.Categories.IgnoreQueryFilters().AnyAsync(c => c.CategoryName == "Boxing");
+            if (already)
+            {
+                typo.IsDeleted = true;
+                typo.DeletedAt = DateTime.Now;
+                logger.LogInformation("Default accounts: retired the duplicate 'Bocing' category");
+            }
+            else
+            {
+                typo.CategoryName = "Boxing";
+                logger.LogInformation("Default accounts: renamed the category 'Bocing' to 'Boxing'");
+            }
+            await db.SaveChangesAsync();
+        }
+
+        var categories = await db.Categories.IgnoreQueryFilters().Select(c => c.CategoryName).ToListAsync();
+        var demo = await db.Trainers.IgnoreQueryFilters()
+            .FirstOrDefaultAsync(t => t.Email == "trainer@gym.demo");
+        if (demo is null || demo.Specialty != Specialty.GeneralFitness)
+            return;
+
+        var matchesSomething = categories.Any(name =>
+            Enum.TryParse<Specialty>(name, ignoreCase: true, out var parsed) && parsed == demo.Specialty);
+        if (matchesSomething)
+            return;
+
+        demo.Specialty = Specialty.Strength;
+        await db.SaveChangesAsync();
+        logger.LogInformation("Default accounts: gave the demo trainer the Strength specialty so sessions can be created");
     }
 
     private static async Task SeedRoleAsync(RoleManager<IdentityRole> roleManager, string role, ILogger logger)

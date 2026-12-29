@@ -1,9 +1,11 @@
-﻿namespace GymManagementSystem.DAL.Models.Enums;
+namespace GymManagementSystem.DAL.Models.Enums;
 
 public enum Specialty : byte
 {
     GeneralFitness,
     Yoga,
     Boxing,
-    CrossFit
+    CrossFit,
+    Strength,
+    Cardio
 }

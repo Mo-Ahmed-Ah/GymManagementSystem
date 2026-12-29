@@ -51,6 +51,11 @@ else if (TempData["ErrorMessage"] != null)
 
         foreach (var group in groups)
         {
+            if (group.Items.Count == 0)
+            {
+                continue;
+            }
+
             <section class="session-group @group.Accent mb-5">
                 <header class="session-group__head d-flex align-items-center gap-2 mb-3">
                     <i class="bi @group.Icon"></i>
@@ -58,19 +63,12 @@ else if (TempData["ErrorMessage"] != null)
                     <span class="session-group__count">@group.Items.Count</span>
                 </header>
 
-                @if (group.Items.Count == 0)
-                {
-                    <p class="session-group__empty text-muted mb-0">@SharedLocalizer["No sessions in this group."]</p>
-                }
-                else
-                {
-                    <div class="row g-4">
-                        @foreach (var session in group.Items)
-                        {
-                            <partial name="_SessionCard" model="session" />
-                        }
-                    </div>
-                }
+                <div class="row g-4">
+                    @foreach (var session in group.Items)
+                    {
+                        <partial name="_SessionCard" model="session" />
+                    }
+                </div>
             </section>
         }
     }

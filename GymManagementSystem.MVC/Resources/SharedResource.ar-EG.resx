@@ -271,6 +271,8 @@
   <data name="Male" xml:space="preserve"><value>ذكر</value></data>
   <data name="Female" xml:space="preserve"><value>أنثى</value></data>
   <data name="General Fitness" xml:space="preserve"><value>اللياقة العامة</value></data>
+  <data name="Strength" xml:space="preserve"><value>القوة</value></data>
+  <data name="Cardio" xml:space="preserve"><value>الكارديو</value></data>
   <data name="Yoga" xml:space="preserve"><value>اليوغا</value></data>
   <data name="Boxing" xml:space="preserve"><value>الملاكمة</value></data>
   <data name="CrossFit" xml:space="preserve"><value>كروس فيت</value></data>

@@ -2797,3 +2797,59 @@ body.pf .card > input.btn {
     body.pf .card > button.btn,
     body.pf .card > input.btn { align-self: stretch; width: 100%; }
 }
+
+/* ---------- 34. session cards: one theme, no violet, status reads from a pill ---------- */
+body.pf .session-card {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-line) !important;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+}
+body.pf .session-card .pf-session-head {
+    background: var(--pf-surface-2);
+    color: var(--pf-ink);
+    border: 0;
+    border-bottom: 1px solid var(--pf-line);
+    border-inline-start: 3px solid var(--pf-red);
+    padding: .85rem 1rem;
+}
+body.pf .session-card .pf-session-head.is-ongoing { border-inline-start-color: var(--pf-red-2); }
+body.pf .session-card .pf-session-head.is-ended { border-inline-start-color: var(--pf-line-strong); }
+body.pf .session-card .pf-session-head h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pf-ink);
+}
+body.pf .pf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: var(--pf-surface-3);
+    color: var(--pf-ink-2);
+    border: 1px solid var(--pf-line);
+}
+body.pf .pf-pill--upcoming { color: var(--pf-red-2); border-color: rgba(226, 58, 46, .45); }
+body.pf .pf-pill--ongoing { color: var(--pf-ink); border-color: var(--pf-line-strong); }
+body.pf .session-card .card-body { color: var(--pf-ink-2); }
+body.pf .session-card .card-body p { color: var(--pf-muted) !important; }
+body.pf .session-card .info-item strong { color: var(--pf-ink); font-weight: 600; }
+body.pf .session-card .pf-session-foot {
+    background: transparent;
+    border-top: 1px solid var(--pf-line) !important;
+}
+body.pf .session-card .pf-session-foot .btn { width: 100%; }
+
+/* redesign.css still forces the old violet gradient on session headers with !important */
+body.pf .session-card .card-header,
+body.pf .session-card .pf-session-head {
+    background: var(--pf-surface-2) !important;
+    background-image: none !important;
+    color: var(--pf-ink) !important;
+}

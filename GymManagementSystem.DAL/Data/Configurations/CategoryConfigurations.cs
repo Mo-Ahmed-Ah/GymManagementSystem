@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Models;
+using GymManagementSystem.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -19,7 +19,7 @@ public class CategoryConfigurations : IEntityTypeConfiguration<Category>
             new Category() { Id = 1, CategoryName = "Strength" },
             new Category() { Id = 2, CategoryName = "Cardio" },
             new Category() { Id = 3, CategoryName = "Yoga" },
-            new Category() { Id = 4, CategoryName = "Bocing" },
+            new Category() { Id = 4, CategoryName = "Boxing" },
             new Category() { Id = 5, CategoryName = "CrossFit" }
             );
     }
