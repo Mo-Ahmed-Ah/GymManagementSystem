@@ -1957,3 +1957,116 @@ body.pf .table .btn-outline-danger:hover {
     border-color: var(--pf-red) !important;
     color: #ffd9d5 !important;
 }
+
+/* ---------- 26. Workouts carousel (item 27) ---------- */
+
+body.pf .pf-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(.5rem, 1.4vw, 1.2rem);
+    margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+body.pf .pf-carousel__viewport {
+    flex: 1 1 auto;
+    overflow: hidden;
+    padding-block: 2.4rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+body.pf .pf-carousel__track {
+    display: flex;
+    gap: clamp(.8rem, 1.6vw, 1.4rem);
+    will-change: transform;
+}
+
+body.pf .pf-carousel__slide {
+    flex: 0 0 clamp(230px, 27%, 380px);
+    opacity: .45;
+    filter: blur(2px) saturate(.8);
+    transform: translateY(18px) scale(.94);
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .5s ease, filter .5s ease;
+    pointer-events: none;
+}
+
+body.pf .pf-carousel__slide.is-near {
+    opacity: .72;
+    filter: blur(.8px) saturate(.95);
+    transform: translateY(8px) scale(.97);
+    pointer-events: auto;
+}
+
+body.pf .pf-carousel__slide.is-active {
+    opacity: 1;
+    filter: none;
+    transform: translateY(-8px) scale(1.03);
+    z-index: 2;
+    pointer-events: auto;
+}
+
+body.pf .pf-carousel__slide .gms-workout-card {
+    height: 100%;
+    border: 1px solid var(--pf-line);
+    background: var(--pf-black);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+body.pf .pf-carousel__slide.is-active .gms-workout-card {
+    border-color: rgba(226, 58, 46, .55);
+    box-shadow: 0 40px 80px -50px rgba(226, 58, 46, .9);
+}
+
+body.pf .pf-carousel__arrow {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: transparent;
+    color: var(--pf-ink);
+    font-size: 1.05rem;
+    transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+
+body.pf .pf-carousel__arrow:hover,
+body.pf .pf-carousel__arrow:focus-visible {
+    border-color: var(--pf-red);
+    color: var(--pf-red-2);
+    background: rgba(226, 58, 46, .08);
+    outline: 0;
+}
+
+[dir="rtl"] body.pf .pf-carousel__arrow i {
+    transform: scaleX(-1);
+}
+
+body.pf .pf-carousel__link {
+    display: inline-block;
+    margin-top: .6rem;
+    color: var(--pf-red-2);
+    font-size: .68rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+@media (max-width: 767px) {
+    body.pf .pf-carousel__slide {
+        flex: 0 0 82%;
+    }
+
+    body.pf .pf-carousel__viewport {
+        padding-block: 1.6rem;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    body.pf .pf-carousel__arrow {
+        width: 40px;
+        height: 40px;
+    }
+}

@@ -121,4 +121,10 @@
   <data name="Remove photo" xml:space="preserve"><value>Remove photo</value></data>
   <data name="14 El Geish Road, Smouha" xml:space="preserve"><value>14 El Geish Road, Smouha</value></data>
   <data name="Alexandria, Egypt" xml:space="preserve"><value>Alexandria, Egypt</value></data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
 </root>
