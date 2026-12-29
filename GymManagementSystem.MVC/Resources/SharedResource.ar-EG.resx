@@ -443,4 +443,10 @@
   <data name="Membership state" xml:space="preserve"><value>حالة الاشتراك</value></data>
   <data name="All" xml:space="preserve"><value>الكل</value></data>
   <data name="Expired" xml:space="preserve"><value>منتهي</value></data>
+  <data name="Search deleted records by name or email" xml:space="preserve"><value>ابحث في المحذوفات بالاسم أو البريد</value></data>
+  <data name="Search the recycle bin" xml:space="preserve"><value>بحث في سلة المحذوفات</value></data>
+  <data name="Newest 50 of each type are listed" xml:space="preserve"><value>يظهر أحدث 50 من كل نوع</value></data>
+  <data name="No deleted records match this search" xml:space="preserve"><value>مفيش محذوفات مطابقة للبحث</value></data>
+  <data name="The recycle bin is empty" xml:space="preserve"><value>سلة المحذوفات فاضية</value></data>
+  <data name="Deleted records appear here, and you can restore them." xml:space="preserve"><value>أي سجل تحذفه يظهر هنا، وتقدر ترجعه.</value></data>
 </root>

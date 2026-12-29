@@ -136,4 +136,10 @@
   <data name="plans found" xml:space="preserve"><value>plans</value></data>
   <data name="Search memberships" xml:space="preserve"><value>Search memberships</value></data>
   <data name="memberships found" xml:space="preserve"><value>memberships</value></data>
+  <data name="Search deleted records by name or email" xml:space="preserve"><value>Search deleted records by name or email</value></data>
+  <data name="Search the recycle bin" xml:space="preserve"><value>Search the recycle bin</value></data>
+  <data name="Newest 50 of each type are listed" xml:space="preserve"><value>Newest 50 of each type are listed</value></data>
+  <data name="No deleted records match this search" xml:space="preserve"><value>No deleted records match this search</value></data>
+  <data name="The recycle bin is empty" xml:space="preserve"><value>The recycle bin is empty</value></data>
+  <data name="Deleted records appear here, and you can restore them." xml:space="preserve"><value>Deleted records appear here, and you can restore them.</value></data>
 </root>

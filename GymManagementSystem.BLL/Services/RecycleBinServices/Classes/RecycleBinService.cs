@@ -29,11 +29,14 @@ public class RecycleBinService : IRecycleBinService
         _recycleBin = recycleBin;
     }
 
-    public async Task<RecycleBinViewModel> GetDeletedRecordsAsync()
+    public async Task<RecycleBinViewModel> GetDeletedRecordsAsync(string? search = null)
     {
+        var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+
         var members = await _recycleBin.All<Member>()
-            .Where(m => m.IsDeleted)
+            .Where(m => m.IsDeleted && (term == null || (m.Name.Contains(term) || m.Email.Contains(term))))
             .OrderByDescending(m => m.DeletedAt)
+            .Take(50)
             .Select(m => new DeletedRecordViewModel
             {
                 Id = m.Id.ToString(),
@@ -44,8 +47,9 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var trainers = await _recycleBin.All<Trainer>()
-            .Where(t => t.IsDeleted)
+            .Where(t => t.IsDeleted && (term == null || (t.Name.Contains(term) || t.Email.Contains(term))))
             .OrderByDescending(t => t.DeletedAt)
+            .Take(50)
             .Select(t => new DeletedRecordViewModel
             {
                 Id = t.Id.ToString(),
@@ -56,8 +60,9 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var sessions = await _recycleBin.All<Session>()
-            .Where(s => s.IsDeleted)
+            .Where(s => s.IsDeleted && (term == null || s.Description.Contains(term)))
             .OrderByDescending(s => s.DeletedAt)
+            .Take(50)
             .Select(s => new DeletedRecordViewModel
             {
                 Id = s.Id.ToString(),
@@ -68,8 +73,9 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var plans = await _recycleBin.All<Plan>()
-            .Where(p => p.IsDeleted)
+            .Where(p => p.IsDeleted && (term == null || (p.Name.Contains(term) || p.Description.Contains(term))))
             .OrderByDescending(p => p.DeletedAt)
+            .Take(50)
             .Select(p => new DeletedRecordViewModel
             {
                 Id = p.Id.ToString(),
@@ -80,8 +86,9 @@ public class RecycleBinService : IRecycleBinService
             .ToListAsync();
 
         var memberships = await _recycleBin.All<MemberShip>()
-            .Where(m => m.IsDeleted)
+            .Where(m => m.IsDeleted && (term == null || m.Member.Name.Contains(term) || m.Plan.Name.Contains(term)))
             .OrderByDescending(m => m.DeletedAt)
+            .Take(50)
             .Select(m => new DeletedRecordViewModel
             {
                 Id = m.Id.ToString(),
@@ -94,6 +101,7 @@ public class RecycleBinService : IRecycleBinService
         var bookings = await _recycleBin.All<MemberSession>()
             .Where(b => b.IsDeleted)
             .OrderByDescending(b => b.DeletedAt)
+            .Take(50)
             .Select(b => new DeletedRecordViewModel
             {
                 Id = b.Id.ToString(),
@@ -106,6 +114,7 @@ public class RecycleBinService : IRecycleBinService
         var users = await _recycleBin.All<ApplicationUser>()
             .Where(u => u.IsDeleted)
             .OrderByDescending(u => u.DeletedAt)
+            .Take(50)
             .Select(u => new DeletedRecordViewModel
             {
                 Id = u.Id,

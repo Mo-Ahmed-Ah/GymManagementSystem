@@ -14,9 +14,10 @@ public class RecycleBinController : Controller
         _recycleBinService = recycleBinService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q)
     {
-        var model = await _recycleBinService.GetDeletedRecordsAsync();
+        ViewData["Search"] = q;
+        var model = await _recycleBinService.GetDeletedRecordsAsync(q);
         return View(model);
     }
 

@@ -28,7 +28,39 @@ else if (TempData["ErrorMessage"] != null)
         </div>
     </header>
 
-    @foreach (var group in Model.Groups)
+    <form method="get" asp-action="Index" class="pf-list-toolbar">
+        <div class="pf-list-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="q" value="@(ViewData["Search"] as string)" class="form-control"
+                   placeholder="@SharedLocalizer["Search deleted records by name or email"]"
+                   aria-label="@SharedLocalizer["Search the recycle bin"]" />
+        </div>
+        <button type="submit" class="btn btn-fill">@SharedLocalizer["Search"]</button>
+        @if (!string.IsNullOrWhiteSpace(ViewData["Search"] as string))
+        {
+            <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+        }
+        <span class="pf-list-count">@SharedLocalizer["Newest 50 of each type are listed"]</span>
+    </form>
+
+    @if (!Model.Groups.Any(g => g.Items.Any()))
+    {
+        <div class="empty-state">
+            <i class="bi bi-trash3" aria-hidden="true"></i>
+            @if (!string.IsNullOrWhiteSpace(ViewData["Search"] as string))
+            {
+                <h4>@SharedLocalizer["No deleted records match this search"]</h4>
+                <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+            }
+            else
+            {
+                <h4>@SharedLocalizer["The recycle bin is empty"]</h4>
+                <p>@SharedLocalizer["Deleted records appear here, and you can restore them."]</p>
+            }
+        </div>
+    }
+
+    @foreach (var group in Model.Groups.Where(g => g.Items.Any()))
     {
         <div class="card border-0 shadow-sm mb-4 recycle-group">
             <div class="recycle-group__head">
