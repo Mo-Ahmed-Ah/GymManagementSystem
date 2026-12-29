@@ -2705,3 +2705,54 @@ body.pf .profile-rows__row dd {
     font-weight: 700;
     color: var(--pf-ink);
 }
+
+/* ---------- 31. booking member pages: same theme, no blue band, no banner buttons ---------- */
+header.bg-primary {
+    background: var(--pf-surface) !important;
+    color: var(--pf-ink) !important;
+    border: 1px solid var(--pf-line);
+    border-top: 3px solid var(--pf-red);
+    border-radius: 16px;
+    box-shadow: none;
+}
+header.bg-primary h2 { color: var(--pf-ink); }
+header.bg-primary p,
+header.bg-primary .opacity-75 { color: var(--pf-muted) !important; opacity: 1 !important; }
+header.bg-primary .btn-light {
+    background: var(--pf-red);
+    border: 1px solid var(--pf-red);
+    color: #fff;
+}
+header.bg-primary .btn-light:hover { background: var(--pf-red-2); border-color: var(--pf-red-2); }
+
+.card .table { color: var(--pf-ink-2); }
+.card .table > :not(caption) > * > * { border-color: var(--pf-line); }
+.card .table thead th {
+    color: var(--pf-muted);
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.card .table-striped > tbody > tr:nth-of-type(odd) > * { background: var(--pf-surface-2); }
+.card .table-hover > tbody > tr:hover > * { background: var(--pf-surface-3); }
+
+@media (min-width: 769px) {
+    .card a.btn.w-100,
+    .card button.btn.w-100 {
+        width: auto !important;
+        min-width: 200px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ---------- 32. tagline strip reads at a comfortable speed (item 51) ---------- */
+body.pf .gms-marquee__track,
+[dir="rtl"] body.pf .gms-marquee__track {
+    animation-duration: 45s;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.pf .gms-marquee__track { animation: none !important; }
+}
