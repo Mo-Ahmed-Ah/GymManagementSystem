@@ -3,241 +3,184 @@
     ViewData["Title"] = SharedLocalizer["Add Member"].Value;
 }
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        @TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-<div class="container">
-    <main role="main" class="pb-3">
+<div class="container mt-4">
+    <header class="mb-4">
+        <h3 class="text-primary-color">@SharedLocalizer["Add Member"]</h3>
+        <p class="text-muted mb-0">@SharedLocalizer["A member, their address and their health record in one screen."]</p>
+    </header>
 
-        <header class="mb-4">
-            <h3 class="text-primary-color">@SharedLocalizer["Add Member"]</h3>
-        </header>
-        <form asp-controller="Members" asp-action="Create" method="post" enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" id="formSummary" class="alert alert-danger" role="alert"></div>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
 
-            <!-- Step navigation -->
-            <ul class="nav nav-tabs mb-4" id="addMemberTabs" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="member-tab" data-bs-toggle="tab" data-bs-target="#member-info"
-                            type="button" role="tab">
-                        @SharedLocalizer["Member Info"]
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="health-tab" data-bs-toggle="tab" data-bs-target="#health-info"
-                            type="button" role="tab">
-                        @SharedLocalizer["Health Data"]
-                    </button>
-                </li>
-            </ul>
+    <form asp-controller="Members" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div asp-validation-summary="ModelOnly" id="formSummary" class="alert alert-danger" role="alert"></div>
 
-            <!-- Tab content -->
-            <div class="tab-content">
-                <!-- Member Info -->
-                <div class="tab-pane fade show active" id="member-info" role="tabpanel" aria-labelledby="member-tab">
-                    <div class="section-header mb-3">
-                        <h5 class="text-primary fw-bold">@SharedLocalizer["Personal Information"]</h5>
-                        <hr class="mt-2">
-                    </div>
-
-                    <div class="mt-2">
-                        <img id="photoPreview" src="#" alt="@SharedLocalizer["Photo preview"]" style="max-width:200px; display:none" />
-
-                    </div>
-                    <label asp-for="PhotoFile" class="control-label">@SharedLocalizer["Profile Photo"] <span class="text-muted small">(optional)</span></label>
-                    <input asp-for="PhotoFile" type="file" class="form-control" accept="image/*" id="photoInput" />
-                    <span asp-validation-for="PhotoFile" class="text-danger"></span>
-                    <small class="form-text text-muted">Max file size: 5 MB. Allowed formats: JPG, PNG, GIF. Leave it empty and the member gets the default avatar.</small>
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label asp-for="Name" class="form-label">@SharedLocalizer["Name"]</label>
-                            <input asp-for="Name" class="form-control" />
-                            <span asp-validation-for="Name" class="text-danger"></span>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="Email" class="form-label">@SharedLocalizer["Email"]</label>
-                            <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger d-block"></span>
-                            @if (ViewData["RestoreHint"] is true)
-                            {
-                                <small class="d-block mt-1 restore-hint">
-    <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
-        <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
-    </a>
-</small>
-                            }
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="Phone" class="form-label">@SharedLocalizer["Phone"]</label>
-                            <input asp-for="Phone" class="form-control" />
-                            <span asp-validation-for="Phone" class="text-danger"></span>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="DateOfBirth" class="form-label">@SharedLocalizer["Date of Birth"]</label>
-                            <input asp-for="DateOfBirth" type="date" />
-                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="Gender" class="form-label">@SharedLocalizer["Gender"]</label>
-                            <select asp-for="Gender" class="form-select" asp-items="Html.GetEnumSelectList<Gender>().Select(item => new SelectListItem(SharedLocalizer[item.Text].Value, item.Value))">
-                                <option value="">@SharedLocalizer["-- Select Gender --"]</option>
-                            </select>
-                            <span asp-validation-for="Gender" class="text-danger"></span>
-                        </div>
-                    </div>
-                    <div class="section-header mb-3 mt-4">
-                        <h5 class="text-primary fw-bold">@SharedLocalizer["Address Information"]</h5>
-                        <hr class="mt-2">
-                    </div>
-                    <div class="row g-3">
-
-                        <div class="col-12 col-md-6">
-                            <label asp-for="BuildingNumber" class="form-label">@SharedLocalizer["Building Number"]</label>
-                            <input asp-for="BuildingNumber" class="form-control" />
-                            <span asp-validation-for="BuildingNumber" class="text-danger"></span>
+                        <div class="photo-editor mb-4">
+                            <label for="photoInput" class="avatar-picker" title="@SharedLocalizer["Change picture"]">
+                                <img id="photoPreview" src="@Url.Content("~/images/m-profile.png")" alt="@SharedLocalizer["Photo preview"]" class="avatar-picker__img" />
+                                <span class="avatar-picker__hint"><i class="bi bi-camera"></i></span>
+                            </label>
+                            <div class="photo-editor__text">
+                                <h6 class="mb-1">@SharedLocalizer["Profile picture"]</h6>
+                                <p class="text-muted small mb-2">@SharedLocalizer["JPG, PNG or GIF up to 5 MB. Leave it empty and the member gets the default avatar."]</p>
+                                <input asp-for="PhotoFile" type="file" class="avatar-file-input" accept="image/png,image/jpeg,image/gif" id="photoInput" tabindex="-1" aria-hidden="true" />
+                                <span asp-validation-for="PhotoFile" class="text-danger d-block small"></span>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label asp-for="Street" class="form-label">@SharedLocalizer["Street"]</label>
-                            <input asp-for="Street" class="form-control" />
-                               <span asp-validation-for="Street" class="text-danger"></span>
+                        <div class="section-header mb-3">
+                            <h5 class="text-primary fw-bold">@SharedLocalizer["Personal Information"]</h5>
+                            <hr class="mt-2">
                         </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="City" class="form-label">@SharedLocalizer["City"]</label>
-                            <input asp-for="City" class="form-control" />
-                            <span asp-validation-for="City" class="text-danger"></span>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="Name" class="form-label fw-semibold">@SharedLocalizer["Name"] <span class="text-danger">*</span></label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Phone" class="form-label fw-semibold">@SharedLocalizer["Phone"] <span class="text-danger">*</span></label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span asp-validation-for="Phone" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Email" class="form-label fw-semibold">@SharedLocalizer["Email"] <span class="text-danger">*</span></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger d-block"></span>
+                                @if (ViewData["RestoreHint"] is true)
+                                {
+                                    <small class="d-block mt-1 restore-hint">
+                                        <a asp-controller="RecycleBin" asp-action="Index" class="restore-hint__link">
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i>@SharedLocalizer["Restore it from the Recycle Bin"]
+                                        </a>
+                                    </small>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label fw-semibold">@SharedLocalizer["Date of Birth"] <span class="text-danger">*</span></label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label fw-semibold">@SharedLocalizer["Gender"] <span class="text-danger">*</span></label>
+                                <select asp-for="Gender" class="form-select" asp-items="Html.GetEnumSelectList<Gender>().Select(item => new SelectListItem(SharedLocalizer[item.Text].Value, item.Value))">
+                                    <option value="">@SharedLocalizer["-- Select Gender --"]</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger d-block"></span>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Health Data -->
-                <div class="tab-pane fade" id="health-info" role="tabpanel" aria-labelledby="health-tab">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label asp-for="HealthRecordViewModel.Height" class="form-label">@SharedLocalizer["Height"]</label>
-                            <input asp-for="HealthRecordViewModel.Height" class="form-control" />
-                            <span asp-validation-for="HealthRecordViewModel.Height" class="text-danger"></span>
+                        <div class="section-header mb-3">
+                            <h5 class="text-primary fw-bold">@SharedLocalizer["Address Information"]</h5>
+                            <hr class="mt-2">
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="BuildingNumber" class="form-label fw-semibold">@SharedLocalizer["Building Number"]</label>
+                                <input asp-for="BuildingNumber" class="form-control" />
+                                <span asp-validation-for="BuildingNumber" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Street" class="form-label fw-semibold">@SharedLocalizer["Street"]</label>
+                                <input asp-for="Street" class="form-control" />
+                                <span asp-validation-for="Street" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="City" class="form-label fw-semibold">@SharedLocalizer["City"]</label>
+                                <input asp-for="City" class="form-control" />
+                                <span asp-validation-for="City" class="text-danger d-block"></span>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label asp-for="HealthRecordViewModel.Weight" class="form-label">@SharedLocalizer["Weight"]</label>
-                            <input asp-for="HealthRecordViewModel.Weight" class="form-control" />
-                            <span asp-validation-for="HealthRecordViewModel.Weight" class="text-danger"></span>
+                        <div class="section-header mb-3">
+                            <h5 class="text-primary fw-bold">@SharedLocalizer["Health Data"]</h5>
+                            <hr class="mt-2">
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="HealthRecordViewModel.Height" class="form-label fw-semibold">@SharedLocalizer["Height (cm)"]</label>
+                                <input asp-for="HealthRecordViewModel.Height" type="number" step="0.1" class="form-control" />
+                                <span asp-validation-for="HealthRecordViewModel.Height" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="HealthRecordViewModel.Weight" class="form-label fw-semibold">@SharedLocalizer["Weight (kg)"]</label>
+                                <input asp-for="HealthRecordViewModel.Weight" type="number" step="0.1" class="form-control" />
+                                <span asp-validation-for="HealthRecordViewModel.Weight" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="HealthRecordViewModel.BloodType" class="form-label fw-semibold">@SharedLocalizer["Blood Type"]</label>
+                                <select asp-for="HealthRecordViewModel.BloodType" class="form-select">
+                                    <option value="">@SharedLocalizer["Unknown"]</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                </select>
+                                <span asp-validation-for="HealthRecordViewModel.BloodType" class="text-danger d-block"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="HealthRecordViewModel.Note" class="form-label fw-semibold">@SharedLocalizer["Note"]</label>
+                                <textarea asp-for="HealthRecordViewModel.Note" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="HealthRecordViewModel.Note" class="text-danger d-block"></span>
+                            </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label asp-for="HealthRecordViewModel.BloodType" class="form-label">@SharedLocalizer["Blood Type"]</label>
-                            <select asp-for="HealthRecordViewModel.BloodType" class="form-select">
-                                <option value="">@SharedLocalizer["Select"]</option>
-                                <option>A+</option>
-                                <option>A-</option>
-                                <option>B+</option>
-                                <option>B-</option>
-                                <option>O+</option>
-                                <option>O-</option>
-                                <option>AB+</option>
-                                <option>AB-</option>
-                            </select>
-                            <span asp-validation-for="HealthRecordViewModel.BloodType" class="text-danger"></span>  
-                        </div>
-                        <div class="col-12 col-md-6">
-                            <label asp-for="HealthRecordViewModel.Note" class="form-label">@SharedLocalizer["Note"]</label>
-                            <input asp-for="HealthRecordViewModel.Note" class="form-control" />
-                            <span asp-validation-for="HealthRecordViewModel.Note" class="text-danger"></span>
+                        <div class="form-actions">
+                            <a asp-controller="Members" asp-action="Index" class="btn btn-outline">
+                                <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Back to List"]
+                            </a>
+                            <button type="submit" class="btn btn-fill">
+                                <i class="bi bi-plus-lg me-1"></i>@SharedLocalizer["Add"]
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <footer class="d-flex justify-content-end gap-3 mt-4">
-                <a asp-controller="Members" asp-action="Index" class="btn btn-outline-secondary px-4">
-                    <i class="bi bi-arrow-left me-2"></i> @SharedLocalizer["Back to List"]
-                </a>
-
-                <button type="submit" class="btn btn-primary px-4">
-                    <i class="bi bi-plus-circle me-2"></i> @SharedLocalizer["Add"]
-                </button>
-            </footer>
-
-        </form>
-
-    </main>
+        </div>
+    </form>
 </div>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial.cshtml" />
     <partial name="_Alert.cshtml" />
 
     <script>
-        // If a required field lives in a hidden tab, show that tab instead of failing silently.
+        // The form summary only shows when the server put something in it.
         (function () {
-            var form = document.querySelector('form');
-            if (!form) return;
-
-            function activatePane(pane) {
-                var trigger = document.querySelector('[data-bs-target="#' + pane.id + '"]');
-                if (trigger && window.bootstrap) {
-                    new bootstrap.Tab(trigger).show();
-                } else {
-                    pane.classList.add('show', 'active');
-                }
-            }
-
-            // Tab that holds the first visible validation error, if any.
-            function showErrorTab() {
-                var panes = document.querySelectorAll('.tab-pane');
-                for (var i = 0; i < panes.length; i++) {
-                    var pane = panes[i];
-                    if (pane.classList.contains('active')) continue;
-                    if (pane.querySelector('.field-validation-error, .input-validation-error')) {
-                        activatePane(pane);
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            // Native constraint validation (input required/min/max attributes).
-            form.addEventListener('invalid', function (e) {
-                var pane = e.target.closest('.tab-pane');
-                if (!pane || pane.classList.contains('active')) return;
-                activatePane(pane);
-                e.target.focus();
-            }, true);
-
-            // jQuery unobtrusive validation and server-rendered errors.
-            form.addEventListener('submit', function () {
-                setTimeout(showErrorTab, 60);
-            }, true);
-
-            // Errors rendered by the server on postback.
-            document.addEventListener('DOMContentLoaded', showErrorTab);
-            showErrorTab();
-
-            // Hide the summary when there is nothing in it.
             var summary = document.getElementById('formSummary');
-            if (summary) {
-                var list = summary.querySelector('ul');
-                if (!list || !list.children.length) summary.style.display = 'none';
-            }
+            if (!summary) return;
+            var list = summary.querySelector('ul');
+            if (!list || !list.children.length) summary.style.display = 'none';
         })();
 
-        // Preview photo before upload
-        document.getElementById('photoInput').addEventListener('change', function (e) {
-            var file = e.target.files[0];
-            if (file) {
+        // Preview the chosen photo before it is uploaded.
+        (function () {
+            var input = document.getElementById('photoInput');
+            var preview = document.getElementById('photoPreview');
+            if (!input || !preview) return;
+            var original = preview.getAttribute('src');
+            input.addEventListener('change', function () {
+                var file = input.files && input.files[0];
+                if (!file) { preview.src = original; return; }
+                if (!file.type || file.type.indexOf('image/') !== 0) { input.value = ''; return; }
                 var reader = new FileReader();
-                reader.onload = function (e) {
-                    var preview = document.getElementById('photoPreview');
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
-                }
+                reader.onload = function (event) { preview.src = event.target.result; };
                 reader.readAsDataURL(file);
-            }
-        });
+            });
+        })();
     </script>
 }

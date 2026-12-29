@@ -1,52 +1,71 @@
-﻿@model CreateMemberShipViewModel
+@model CreateMemberShipViewModel
 
 @{
     ViewData["Title"] = SharedLocalizer["Create Membership"].Value;
 }
-@if (TempData["ErrorMessage"] != null)
-{
-    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
-        <i class="bi bi-check-circle-fill me-2"></i>
-        @TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
-                    <h4>@ViewData["Title"]</h4>
-                </div>
-                <div class="card-body">
-                    <form asp-action="Create">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="mb-3">
-                            <label asp-for="MemberId" class="form-label">@SharedLocalizer["Member"]</label>
-                            <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
-                                <option value="">@SharedLocalizer["-- Select Member --"]</option>
-                            </select>
-                            <span asp-validation-for="MemberId" class="text-danger"></span>
+<div class="container mt-4">
+    <header class="mb-4">
+        <h3 class="text-primary-color">@SharedLocalizer["Create Membership"]</h3>
+        <p class="text-muted">@SharedLocalizer["Put a member on a plan."]</p>
+    </header>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form asp-action="Create">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="section-header mb-3">
+                            <h5 class="text-primary fw-bold">@SharedLocalizer["Membership"]</h5>
+                            <hr class="mt-2">
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="PlanId" class="form-label">@SharedLocalizer["Plan"]</label>
-                            <select asp-for="PlanId" asp-items="ViewBag.Plans" class="form-select">
-                                <option value="">@SharedLocalizer["-- Select Plan --"]</option>
-                            </select>
-                            <span asp-validation-for="PlanId" class="text-danger"></span>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="MemberId" class="form-label fw-semibold">
+                                    @SharedLocalizer["Member"] <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
+                                    <option value="">@SharedLocalizer["-- Select Member --"]</option>
+                                </select>
+                                <span asp-validation-for="MemberId" class="text-danger d-block"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PlanId" class="form-label fw-semibold">
+                                    @SharedLocalizer["Plan"] <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="PlanId" asp-items="ViewBag.Plans" class="form-select">
+                                    <option value="">@SharedLocalizer["-- Select Plan --"]</option>
+                                </select>
+                                <span asp-validation-for="PlanId" class="text-danger d-block"></span>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <button type="submit" class="btn btn-primary">@SharedLocalizer["Create Membership"]</button>
-                            <a asp-action="Index" class="btn btn-secondary">@SharedLocalizer["Cancel"]</a>
+                        <div class="form-actions">
+                            <a asp-action="Index" class="btn btn-outline">
+                                <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Cancel"]
+                            </a>
+                            <button type="submit" class="btn btn-fill">
+                                <i class="bi bi-check-lg me-1"></i>@SharedLocalizer["Create Membership"]
+                            </button>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 </div>
 
 @section Scripts {

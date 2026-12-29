@@ -24,7 +24,7 @@
 
                         <input hidden="hidden" asp-for="Id" value="@Model.Id" />
                         <div class="row g-3 mb-4">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="TrainerId" class="form-label fw-semibold">
                                     @SharedLocalizer["Trainer"] <span class="text-danger">*</span>
                                 </label>
@@ -34,7 +34,7 @@
                                 <span asp-validation-for="TrainerId" class="text-danger"></span>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="CategoryId" class="form-label fw-semibold">
                                     @SharedLocalizer["Category"] <span class="text-danger">*</span>
                                 </label>
@@ -44,7 +44,7 @@
                                 <span asp-validation-for="CategoryId" class="text-danger"></span>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Capacity" class="form-label fw-semibold">
                                     @SharedLocalizer["Capacity"] <span class="text-danger">*</span>
                                 </label>
@@ -85,7 +85,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                        <div class="form-actions">
                             <a asp-action="Index" class="btn btn-outline">
                                 <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Cancel"]
                             </a>

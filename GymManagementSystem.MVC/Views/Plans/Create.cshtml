@@ -33,7 +33,7 @@
                         </div>
 
                         <div class="row g-3 mb-4">
-                            <div class="col-12">
+                            <div class="col-md-6">
                                 <label asp-for="Name" class="form-label fw-semibold">
                                     @SharedLocalizer["Plan Name"] <span class="text-danger">*</span>
                                 </label>
@@ -41,7 +41,7 @@
                                 <span asp-validation-for="Name" class="text-danger"></span>
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-md-6">
                                 <label asp-for="Description" class="form-label fw-semibold">
                                     @SharedLocalizer["Description"] <span class="text-danger">*</span>
                                 </label>
@@ -55,7 +55,7 @@
                                 <input asp-for="NameAr" class="form-control" dir="rtl" maxlength="50" />
                             </div>
 
-                            <div class="col-12">
+                            <div class="col-md-6">
                                 <label asp-for="DescriptionAr" class="form-label fw-semibold">@SharedLocalizer["Description (Arabic)"]</label>
                                 <textarea asp-for="DescriptionAr" class="form-control" dir="rtl" rows="3" maxlength="200"></textarea>
                             </div>
@@ -89,7 +89,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                        <div class="form-actions">
                             <a asp-action="Index" class="btn btn-outline">
                                 <i class="bi bi-arrow-left me-1"></i>@SharedLocalizer["Cancel"]
                             </a>

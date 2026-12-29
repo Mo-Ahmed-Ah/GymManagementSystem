@@ -2146,3 +2146,562 @@ body.pf .trainer-photo__img {
     border-radius: 2px;
     border: 1px solid var(--pf-line-strong);
 }
+
+/* ============================================================================
+   Round four (Dec 29): one theme for every page, one grid for every form and
+   details page, and motion on everything you can press.
+   ========================================================================= */
+
+/* ---------- 23. Page titles stay inside the viewport ---------- */
+
+body.pf .gms-page-head__title,
+body.pf .profile-head__title {
+    font-size: clamp(1.5rem, 1.05rem + 1.35vw, 2.3rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    font-weight: 900;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+body.pf .gms-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    border-bottom: 1px solid var(--pf-line);
+    padding-block-end: 1.1rem;
+}
+
+body.pf .gms-page-head__sub {
+    max-width: 62ch;
+}
+
+body.pf .gms-page-head__actions,
+body.pf .gms-page-head > .btn {
+    flex: 0 0 auto;
+}
+
+/* ---------- 24. Member profile hero: near-black with the red rule ---------- */
+
+body.pf .profile-card {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+}
+
+body.pf .profile-card__hero {
+    position: relative;
+    background-image: none;
+    background-color: var(--pf-surface-2);
+    color: var(--pf-ink);
+    border-bottom: 1px solid var(--pf-line);
+    padding: 1.5rem;
+    gap: 1.1rem;
+}
+
+body.pf .profile-card__hero::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 72px;
+    height: 3px;
+    background: var(--pf-red);
+}
+
+body.pf .profile-card__avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background-color: var(--pf-surface-3);
+    object-fit: cover;
+}
+
+body.pf .profile-card__identity h2 {
+    color: var(--pf-ink);
+    font-size: 1.45rem;
+    letter-spacing: -.02em;
+}
+
+body.pf .profile-card__plan {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .35rem;
+    padding: .22rem .6rem;
+    border: 1px solid rgba(226, 58, 46, .4);
+    border-radius: 2px;
+    background: rgba(226, 58, 46, .1);
+    color: var(--pf-red-2);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+/* ---------- 25. One detail grid for every details page ---------- */
+
+body.pf .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: .85rem;
+}
+
+body.pf .profile-grid__item {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface-2);
+    padding: .85rem 1rem;
+    min-width: 0;
+}
+
+body.pf .profile-grid__label {
+    display: block;
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+    margin-bottom: .35rem;
+}
+
+body.pf .profile-grid__value {
+    display: block;
+    color: var(--pf-ink);
+    font-weight: 700;
+    word-break: break-word;
+}
+
+body.pf .detail-section {
+    margin-bottom: 1.75rem;
+}
+
+body.pf .detail-section:last-child {
+    margin-bottom: 0;
+}
+
+body.pf .detail-section__title {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+    padding-bottom: .6rem;
+    margin-bottom: .9rem;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+/* Price block on a plan, and the status pill that sits with it */
+body.pf .detail-price {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface-2);
+    margin-bottom: 1.5rem;
+}
+
+body.pf .detail-price__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: 1;
+    color: var(--pf-ink);
+}
+
+body.pf .detail-price__unit {
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+}
+
+body.pf .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .7rem;
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--pf-ink-2);
+    background: var(--pf-surface-3);
+}
+
+body.pf .status-pill--on {
+    border-color: rgba(226, 58, 46, .45);
+    background: rgba(226, 58, 46, .12);
+    color: var(--pf-red-2);
+}
+
+/* Details page actions sit next to the heading, never as a full-width banner */
+body.pf .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+body.pf .detail-actions .btn {
+    flex: 0 0 auto;
+    min-height: 42px;
+}
+
+/* ---------- 26. One even grid for every form ---------- */
+
+body.pf .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+body.pf .form-grid > .span-2 {
+    grid-column: 1 / -1;
+}
+
+body.pf .form-grid .form-label {
+    margin-bottom: .35rem;
+}
+
+body.pf .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pf-line);
+    background: none;
+}
+
+body.pf .form-actions .btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+}
+
+body.pf .form-card {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface);
+    padding: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+    body.pf .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.pf .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    body.pf .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ---------- 27. Dropdown lists, phone and number fields ---------- */
+
+body.pf .form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e23a2e' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 12px 8px;
+    background-position: right .95rem center;
+}
+
+[dir="rtl"] body.pf .form-select {
+    background-position: left .95rem center;
+}
+
+body.pf .form-select option,
+body.pf .form-select optgroup {
+    background-color: var(--pf-surface-2);
+    color: var(--pf-ink);
+}
+
+body.pf .form-select option:checked {
+    background-color: var(--pf-red);
+    color: #fff;
+}
+
+body.pf input[type="tel"],
+body.pf input[type="number"],
+body.pf input[type="date"],
+body.pf input[type="datetime-local"],
+body.pf input[type="time"] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+body.pf input[type="tel"] {
+    direction: ltr;
+    text-align: start;
+    letter-spacing: .04em;
+}
+
+body.pf input[type="number"] {
+    text-align: start;
+}
+
+body.pf input[type="tel"]::placeholder {
+    direction: rtl;
+    text-align: start;
+}
+
+body.pf input[type="number"]::-webkit-outer-spin-button,
+body.pf input[type="number"]::-webkit-inner-spin-button {
+    opacity: .45;
+}
+
+body.pf input[type="date"]::-webkit-calendar-picker-indicator,
+body.pf input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(.65) sepia(1) saturate(4) hue-rotate(-15deg);
+    cursor: pointer;
+}
+
+html:not([data-bs-theme="dark"]) body.pf input[type="date"]::-webkit-calendar-picker-indicator,
+html:not([data-bs-theme="dark"]) body.pf input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: none;
+}
+
+/* ---------- 28. Motion and press feedback everywhere ---------- */
+
+body.pf .btn,
+body.pf .pf-carousel__arrow,
+body.pf .avatar-picker,
+body.pf .gms-page-head .btn {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+                transform .12s ease, box-shadow .2s ease;
+}
+
+body.pf .btn:active,
+body.pf .pf-carousel__arrow:active {
+    transform: translateY(1px) scale(.99);
+    box-shadow: none;
+}
+
+body.pf a {
+    transition: color .16s ease, opacity .16s ease;
+}
+
+body.pf .card,
+body.pf .table tbody tr,
+body.pf .list-group-item {
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .2s ease;
+}
+
+body.pf .table tbody tr:hover,
+body.pf .list-group-item:hover {
+    background-color: var(--pf-surface-3);
+}
+
+body.pf .card:hover {
+    border-color: var(--pf-line-strong);
+}
+
+body.pf .avatar-picker:hover .avatar-picker__img {
+    transform: scale(1.02);
+}
+
+body.pf .avatar-picker__img {
+    transition: transform .2s ease;
+}
+
+body.pf :focus-visible {
+    outline: 2px solid var(--pf-red);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.pf *,
+    body.pf *::before,
+    body.pf *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* ---------- 29. Session groups, empty states and the recycle bin ---------- */
+
+body.pf .session-group {
+    border-top: 1px solid var(--pf-line);
+    padding-top: 1.25rem;
+}
+
+body.pf .session-group__head h4 {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pf-ink-2);
+}
+
+body.pf .session-group__head i {
+    color: var(--pf-red);
+    font-size: .95rem;
+}
+
+body.pf .session-group__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.4rem;
+    padding: 0 .45rem;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 2px;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--pf-muted);
+}
+
+body.pf .session-group__empty {
+    border: 1px dashed var(--pf-line-strong);
+    border-radius: 2px;
+    padding: 1.1rem 1.25rem;
+    font-size: .92rem;
+}
+
+body.pf .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .6rem;
+    text-align: center;
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface);
+    padding: 3rem 1.5rem;
+    margin-top: 1.5rem;
+}
+
+body.pf .empty-state > i {
+    font-size: 2.2rem;
+    color: var(--pf-red);
+}
+
+body.pf .empty-state h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--pf-ink);
+}
+
+body.pf .empty-state p {
+    margin: 0;
+    color: var(--pf-muted);
+    max-width: 46ch;
+}
+
+body.pf .empty-state .btn {
+    margin-top: .5rem;
+}
+
+/* Recycle bin: a titled section per record type, and a quiet empty line */
+body.pf .recycle-group {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+}
+
+body.pf .recycle-group__head {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+body.pf .recycle-group__head h5 {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pf-ink-2);
+}
+
+body.pf .recycle-group__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    height: 1.35rem;
+    padding: 0 .45rem;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 2px;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--pf-muted);
+}
+
+body.pf .recycle-group__empty {
+    margin: 0;
+    padding: 1.35rem 1.25rem;
+    color: var(--pf-muted);
+    font-size: .92rem;
+}
+
+/* Tables inside a themed card keep one rhythm */
+body.pf .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--pf-ink-2);
+    --bs-table-border-color: var(--pf-line);
+    margin-bottom: 0;
+}
+
+body.pf .table thead th {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+    border-bottom-color: var(--pf-line-strong);
+}
+
+body.pf .table > :not(caption) > * > * {
+    background-color: transparent;
+}
+
+/* ---------- 30. Profile rows: one parallel edge for every value ---------- */
+
+body.pf .profile-rows {
+    padding: 0 1.25rem;
+}
+
+body.pf .profile-rows__row {
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+}
+
+body.pf .profile-rows__row dt {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+}
+
+[dir="rtl"] body.pf .profile-rows__row dd {
+    text-align: right;
+}
+
+[dir="ltr"] body.pf .profile-rows__row dd {
+    text-align: left;
+}
+
+body.pf .profile-rows__row dd {
+    font-weight: 700;
+    color: var(--pf-ink);
+}

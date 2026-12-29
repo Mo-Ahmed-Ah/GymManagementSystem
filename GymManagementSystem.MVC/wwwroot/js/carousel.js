@@ -83,19 +83,26 @@
         }
 
         // Put the ring back on the real card that sits at the same spot on
-        // screen, without animating, once the move has finished.
+        // screen, without animating. The modulo keeps this right however far
+        // a burst of clicks has pushed the index, so the track can never run
+        // off the end of the copies and leave an empty strip.
+        function rebase() {
+            var canonical = count + (((index % count) + count) % count);
+            if (canonical !== index) { index = canonical; paint(false); }
+        }
+
         function settle() {
             if (settleTimer) { window.clearTimeout(settleTimer); settleTimer = null; }
             if (Date.now() < movingUntil) { return; }   // still travelling; the next end settles it
-            var moved = false;
-            if (index < count) { index += count; moved = true; }
-            else if (index >= count * 2) { index -= count; moved = true; }
-            if (moved) { paint(false); }
+            rebase();
         }
 
         function go(step, manual) {
             settle();
             index += step;
+            // A burst of clicks can outrun the animation; land on the matching
+            // real card before painting so the strip is never empty.
+            if (index < 0 || index >= count * 3) { rebase(); }
             paint(true);
             movingUntil = Date.now() + MOVE;
             settleTimer = window.setTimeout(settle, MOVE + 40);
