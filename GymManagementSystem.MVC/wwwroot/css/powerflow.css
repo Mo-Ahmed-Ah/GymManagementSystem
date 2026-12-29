@@ -2937,3 +2937,18 @@ body.pf .pf-filter-tab.is-active {
     background: var(--pf-red);
     color: #fff;
 }
+
+/* ---------- Short pages: footer sits at the bottom of the window ----------
+   A page whose content is shorter than the screen used to end with a band of empty
+   background above the footer, which read as a hole under the last card. Making the page a
+   column and pushing the footer down turns that band into ordinary page background: the
+   content ends where it ends and the footer is still where people expect it. */
+body.pf {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.pf > .site-footer {
+    margin-top: auto;
+}
