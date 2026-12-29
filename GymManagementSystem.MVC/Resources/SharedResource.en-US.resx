@@ -211,4 +211,29 @@
   <data name="PlanPriceLocked" xml:space="preserve"><value>The price or duration of this plan cannot change while members are subscribed to it. Create a new plan with the new price or duration.</value></data>
   <data name="Membership State" xml:space="preserve"><value>Membership State</value></data>
   <data name="No membership yet" xml:space="preserve"><value>No membership yet</value></data>
+  <data name="Invalid booking id." xml:space="preserve"><value>Invalid booking id.</value></data>
+  <data name="Invalid member id." xml:space="preserve"><value>Invalid member id.</value></data>
+  <data name="Invalid membership id." xml:space="preserve"><value>Invalid membership id.</value></data>
+  <data name="Invalid plan id." xml:space="preserve"><value>Invalid plan id.</value></data>
+  <data name="Invalid session id." xml:space="preserve"><value>Invalid session id.</value></data>
+  <data name="Invalid trainer id." xml:space="preserve"><value>Invalid trainer id.</value></data>
+  <data name="Restore the member first: this booking belongs to a deleted member." xml:space="preserve"><value>Restore the member first: this booking belongs to a deleted member.</value></data>
+  <data name="Restore the member first: this membership belongs to a deleted member." xml:space="preserve"><value>Restore the member first: this membership belongs to a deleted member.</value></data>
+  <data name="Restore the session first: this booking belongs to a deleted session." xml:space="preserve"><value>Restore the session first: this booking belongs to a deleted session.</value></data>
+  <data name="Restore the trainer first: this booking's session belongs to a deleted trainer." xml:space="preserve"><value>Restore the trainer first: this booking's session belongs to a deleted trainer.</value></data>
+  <data name="Restore the trainer first: this session's trainer is still deleted." xml:space="preserve"><value>Restore the trainer first: this session's trainer is still deleted.</value></data>
+  <data name="That account is not in the recycle bin." xml:space="preserve"><value>That account is not in the recycle bin.</value></data>
+  <data name="That booking is not in the recycle bin." xml:space="preserve"><value>That booking is not in the recycle bin.</value></data>
+  <data name="That member has no active membership, so the booking cannot be restored." xml:space="preserve"><value>That member has no active membership, so the booking cannot be restored.</value></data>
+  <data name="That member is already booked on this session." xml:space="preserve"><value>That member is already booked on this session.</value></data>
+  <data name="That member is not in the recycle bin." xml:space="preserve"><value>That member is not in the recycle bin.</value></data>
+  <data name="That membership is not in the recycle bin." xml:space="preserve"><value>That membership is not in the recycle bin.</value></data>
+  <data name="That plan is not in the recycle bin." xml:space="preserve"><value>That plan is not in the recycle bin.</value></data>
+  <data name="That session has already started, so the booking cannot be restored." xml:space="preserve"><value>That session has already started, so the booking cannot be restored.</value></data>
+  <data name="That session is full, so the booking cannot be restored." xml:space="preserve"><value>That session is full, so the booking cannot be restored.</value></data>
+  <data name="That session is not in the recycle bin." xml:space="preserve"><value>That session is not in the recycle bin.</value></data>
+  <data name="That trainer is not in the recycle bin." xml:space="preserve"><value>That trainer is not in the recycle bin.</value></data>
+  <data name="This member already has an active membership, so this one cannot be restored." xml:space="preserve"><value>This member already has an active membership, so this one cannot be restored.</value></data>
+  <data name="This session's category is deleted, so the session cannot be restored." xml:space="preserve"><value>This session's category is deleted, so the session cannot be restored.</value></data>
+  <data name="Unknown record type." xml:space="preserve"><value>Unknown record type.</value></data>
 </root>

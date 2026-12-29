@@ -79,7 +79,7 @@ public class RecycleBinService : IRecycleBinService
             .Select(p => new DeletedRecordViewModel
             {
                 Id = p.Id.ToString(),
-                Title = p.Name,
+                Title = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" && !string.IsNullOrWhiteSpace(p.NameAr) ? p.NameAr! : p.Name,
                 Subtitle = BidiFormat.Ltr($"{p.Price:0.##} EGP / {p.DurationDays} days"),
                 DeletedAt = p.DeletedAt
             })

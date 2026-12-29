@@ -1,6 +1,8 @@
-using GymManagementSystem.BLL.Services.RecycleBinServices.Interfaces;
+﻿using GymManagementSystem.BLL.Services.RecycleBinServices.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
+using GymManagementSystem.PL;
 
 namespace GymManagementSystem.MVC.Controllers;
 
@@ -8,10 +10,21 @@ namespace GymManagementSystem.MVC.Controllers;
 public class RecycleBinController : Controller
 {
     private readonly IRecycleBinService _recycleBinService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public RecycleBinController(IRecycleBinService recycleBinService)
+    public RecycleBinController(IRecycleBinService recycleBinService, IStringLocalizer<SharedResource> localizer)
     {
         _recycleBinService = recycleBinService;
+        _localizer = localizer;
+    }
+
+    /// <summary>Restore failures come back as English sentences; show them in the page language.</summary>
+    private string LocalizedError(string? error)
+    {
+        if (string.IsNullOrWhiteSpace(error))
+            return string.Empty;
+        var localized = _localizer[error];
+        return localized.ResourceNotFound ? error : localized.Value;
     }
 
     public async Task<IActionResult> Index(string? q)
@@ -28,7 +41,7 @@ public class RecycleBinController : Controller
         if (result.Success)
             TempData["SuccessMessage"] = "Record restored.";
         else
-            TempData["ErrorMessage"] = result.error;
+            TempData["ErrorMessage"] = LocalizedError(result.error);
         return RedirectToAction(nameof(Index));
     }
 }

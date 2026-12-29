@@ -517,4 +517,29 @@
   <data name="PlanPriceLocked" xml:space="preserve"><value>لا يمكن تغيير سعر الخطة أو مدتها الآن لأن هناك أعضاء مشتركون فيها. أنشئ خطة جديدة بالسعر أو المدة الجديدة.</value></data>
   <data name="Membership State" xml:space="preserve"><value>حالة الاشتراك</value></data>
   <data name="No membership yet" xml:space="preserve"><value>لا يوجد اشتراك بعد</value></data>
+  <data name="Invalid booking id." xml:space="preserve"><value>رقم الحجز غير صالح.</value></data>
+  <data name="Invalid member id." xml:space="preserve"><value>رقم العضو غير صالح.</value></data>
+  <data name="Invalid membership id." xml:space="preserve"><value>رقم الاشتراك غير صالح.</value></data>
+  <data name="Invalid plan id." xml:space="preserve"><value>رقم الخطة غير صالح.</value></data>
+  <data name="Invalid session id." xml:space="preserve"><value>رقم الحصة غير صالح.</value></data>
+  <data name="Invalid trainer id." xml:space="preserve"><value>رقم المدرب غير صالح.</value></data>
+  <data name="Restore the member first: this booking belongs to a deleted member." xml:space="preserve"><value>استعد العضو أولًا: هذا الحجز يخص عضوًا محذوفًا.</value></data>
+  <data name="Restore the member first: this membership belongs to a deleted member." xml:space="preserve"><value>استعد العضو أولًا: هذا الاشتراك يخص عضوًا محذوفًا.</value></data>
+  <data name="Restore the session first: this booking belongs to a deleted session." xml:space="preserve"><value>استعد الحصة أولًا: هذا الحجز يخص حصة محذوفة.</value></data>
+  <data name="Restore the trainer first: this booking's session belongs to a deleted trainer." xml:space="preserve"><value>استعد المدرب أولًا: حصة هذا الحجز تخص مدربًا محذوفًا.</value></data>
+  <data name="Restore the trainer first: this session's trainer is still deleted." xml:space="preserve"><value>استعد المدرب أولًا: مدرب هذه الحصة ما زال محذوفًا.</value></data>
+  <data name="That account is not in the recycle bin." xml:space="preserve"><value>هذا الحساب غير موجود في سلة المحذوفات.</value></data>
+  <data name="That booking is not in the recycle bin." xml:space="preserve"><value>هذا الحجز غير موجود في سلة المحذوفات.</value></data>
+  <data name="That member has no active membership, so the booking cannot be restored." xml:space="preserve"><value>هذا العضو ليس لديه اشتراك ساري، فلا يمكن استعادة الحجز.</value></data>
+  <data name="That member is already booked on this session." xml:space="preserve"><value>هذا العضو محجوز في هذه الحصة بالفعل.</value></data>
+  <data name="That member is not in the recycle bin." xml:space="preserve"><value>هذا العضو غير موجود في سلة المحذوفات.</value></data>
+  <data name="That membership is not in the recycle bin." xml:space="preserve"><value>هذا الاشتراك غير موجود في سلة المحذوفات.</value></data>
+  <data name="That plan is not in the recycle bin." xml:space="preserve"><value>هذه الخطة غير موجودة في سلة المحذوفات.</value></data>
+  <data name="That session has already started, so the booking cannot be restored." xml:space="preserve"><value>هذه الحصة بدأت بالفعل، فلا يمكن استعادة الحجز.</value></data>
+  <data name="That session is full, so the booking cannot be restored." xml:space="preserve"><value>هذه الحصة مكتملة، فلا يمكن استعادة الحجز.</value></data>
+  <data name="That session is not in the recycle bin." xml:space="preserve"><value>هذه الحصة غير موجودة في سلة المحذوفات.</value></data>
+  <data name="That trainer is not in the recycle bin." xml:space="preserve"><value>هذا المدرب غير موجود في سلة المحذوفات.</value></data>
+  <data name="This member already has an active membership, so this one cannot be restored." xml:space="preserve"><value>هذا العضو لديه اشتراك ساري بالفعل، فلا يمكن استعادة هذا الاشتراك.</value></data>
+  <data name="This session's category is deleted, so the session cannot be restored." xml:space="preserve"><value>فئة هذه الحصة محذوفة، فلا يمكن استعادة الحصة.</value></data>
+  <data name="Unknown record type." xml:space="preserve"><value>نوع السجل غير معروف.</value></data>
 </root>
