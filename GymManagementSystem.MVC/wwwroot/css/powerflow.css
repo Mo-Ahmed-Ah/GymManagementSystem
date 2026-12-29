@@ -2753,6 +2753,10 @@ body.pf .gms-marquee__track,
 [dir="rtl"] body.pf .gms-marquee__track {
     animation-duration: 45s;
 }
+/* the Arabic strip is narrower, so it gets a shorter cycle to read at the same pace */
+[dir="rtl"] body.pf .gms-marquee__track {
+    animation-duration: 28s;
+}
 @media (prefers-reduced-motion: reduce) {
     body.pf .gms-marquee__track { animation: none !important; }
 }
