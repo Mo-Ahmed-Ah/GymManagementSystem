@@ -26,6 +26,12 @@ public class HomeController : Controller
         return View(result.Value);
     }
 
+
+    public IActionResult About()
+    {
+        return View();
+    }
+
     public IActionResult Privacy()
     {
         return View();

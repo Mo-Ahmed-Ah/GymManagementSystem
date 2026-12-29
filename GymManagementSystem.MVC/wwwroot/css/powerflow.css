@@ -1345,3 +1345,615 @@ body.pf .plan-card .btn {
 body.pf .plan-card .btn i {
     margin-inline-end: .3rem !important;
 }
+
+/* ============================================================================
+   Round three: the whole app on the PowerFlow identity, and the fixes the user
+   listed. Everything below is scoped to body.pf.
+   ========================================================================= */
+
+/* ---------- 18. Inputs: hover and focus motion (item 1) ---------- */
+
+body.pf .form-control,
+body.pf .form-select,
+body.pf textarea.form-control {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: var(--pf-surface-2);
+    color: var(--pf-ink);
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+body.pf .form-control:hover,
+body.pf .form-select:hover {
+    border-color: rgba(226, 58, 46, .55);
+    background: var(--pf-surface-3);
+}
+
+body.pf .form-control:focus,
+body.pf .form-select:focus {
+    border-color: var(--pf-red);
+    background: var(--pf-surface-2);
+    box-shadow: 0 0 0 3px rgba(226, 58, 46, .16);
+    transform: translateY(-1px);
+    outline: 0;
+}
+
+body.pf .form-floating > label {
+    color: var(--pf-muted);
+    font-size: .86rem;
+}
+
+body.pf .form-label {
+    color: var(--pf-muted);
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: .45rem;
+}
+
+body.pf .form-text,
+body.pf .form-check-label {
+    color: var(--pf-muted);
+}
+
+body.pf .input-group-text {
+    background: var(--pf-surface-3);
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 2px;
+    color: var(--pf-muted);
+}
+
+body.pf .form-check-input {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background-color: transparent;
+}
+
+body.pf .form-check-input:checked {
+    background-color: var(--pf-red);
+    border-color: var(--pf-red);
+}
+
+body.pf .form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(226, 58, 46, .18);
+}
+
+/* ---------- 19. Navigation that fits on one line (item 2) ---------- */
+
+body.pf .gms-navbar-inner {
+    flex-wrap: nowrap;
+    gap: .5rem;
+}
+
+body.pf .navbar-collapse {
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+body.pf .gms-nav-links {
+    flex-wrap: nowrap;
+    gap: 0;
+    min-width: 0;
+}
+
+body.pf .gms-nav-links .nav-link {
+    white-space: nowrap;
+    padding-inline: .55rem !important;
+    margin-inline: 0 !important;
+    font-size: .66rem !important;
+    letter-spacing: .1em;
+}
+
+body.pf .gms-nav-actions {
+    flex-wrap: nowrap;
+    gap: .35rem;
+}
+
+body.pf .gms-account-name {
+    max-width: 9.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1399.98px) {
+    body.pf .gms-nav-links .nav-link {
+        padding-inline: .4rem !important;
+        font-size: .62rem !important;
+        letter-spacing: .08em;
+    }
+
+    body.pf .gms-account-name {
+        max-width: 6rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    body.pf .gms-navbar-inner,
+    body.pf .navbar-collapse,
+    body.pf .gms-nav-links {
+        flex-wrap: wrap;
+    }
+
+    body.pf .gms-nav-links .nav-link {
+        font-size: .72rem !important;
+        letter-spacing: .12em;
+        padding-inline: .7rem !important;
+    }
+}
+
+/* ---------- 20. Tables: no hover paint over an open menu (item 3) ---------- */
+
+body.pf .table tbody tr:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+body.pf .table td.action,
+body.pf .table td .dropdown {
+    position: relative;
+    z-index: 3;
+}
+
+body.pf .table .dropdown-menu {
+    z-index: 1055;
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: var(--pf-surface);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9);
+}
+
+body.pf .table tbody tr.show,
+body.pf .table tbody tr:focus-within {
+    position: relative;
+    z-index: 4;
+}
+
+/* ---------- 21. Marquee direction (item 4) ---------- */
+
+body.pf .gms-marquee__track {
+    animation-name: gms-marquee-ltr;
+}
+
+@keyframes gms-marquee-ltr {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes gms-marquee-rtl {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ---------- 22. One confirmation dialog everywhere (items 6, 11, 17, 22, 26) ---------- */
+
+body.pf .gms-modal {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: var(--pf-surface);
+    box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .95);
+}
+
+body.pf .gms-modal__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    color: var(--pf-ink);
+}
+
+body.pf .gms-modal__body,
+body.pf .gms-modal__detail {
+    color: var(--pf-muted);
+}
+
+body.pf .gms-modal__details {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface-2);
+}
+
+body.pf .gms-modal__icon {
+    color: var(--pf-red);
+    background: rgba(226, 58, 46, .12);
+    border-radius: 2px;
+}
+
+body.pf .gms-modal__actions {
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+body.pf .gms-modal__cancel {
+    background: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+    border-radius: 2px;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    min-height: 44px;
+    padding-inline: 1.2rem;
+}
+
+body.pf .gms-modal__cancel:hover {
+    border-color: var(--pf-ink);
+    background: transparent;
+    color: var(--pf-ink);
+}
+
+body.pf .gms-modal__ok {
+    background: var(--pf-red);
+    border: 1px solid var(--pf-red);
+    color: #fff;
+    border-radius: 2px;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    min-height: 44px;
+    padding-inline: 1.2rem;
+}
+
+body.pf .gms-modal__ok:hover {
+    background: var(--pf-red-2);
+    border-color: var(--pf-red-2);
+}
+
+body.pf .gms-modal__ok--danger {
+    background: var(--pf-red);
+    border-color: var(--pf-red);
+}
+
+body.pf .gms-modal-backdrop {
+    background: rgba(4, 4, 6, .72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+/* ---------- 23. Every page on the same system ---------- */
+
+/* Page shells and section headings */
+body.pf .gms-page {
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+body.pf .gms-main header h2.text-primary-color,
+body.pf .gms-main header h3.text-primary-color {
+    color: var(--pf-red) !important;
+    letter-spacing: -.02em;
+}
+
+/* Cards, headers, footers */
+body.pf .card-header {
+    border-bottom: 1px solid var(--pf-line);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+body.pf .card-footer {
+    border-top: 1px solid var(--pf-line);
+}
+
+body.pf .session-card .card-header {
+    background-image: none;
+    background-color: var(--pf-surface-2);
+    border-bottom: 1px solid var(--pf-line);
+}
+
+/* Detail pages: icon tiles, price, labels */
+body.pf .icon-box,
+body.pf .detail-box {
+    border-radius: 2px;
+    background: var(--pf-surface-2);
+    border: 1px solid var(--pf-line);
+    color: var(--pf-red);
+}
+
+body.pf .icon-box i {
+    color: var(--pf-red);
+}
+
+body.pf .detail-box {
+    padding: 1rem 1.1rem;
+}
+
+body.pf .card-body .display-4,
+body.pf .card-body .display-5,
+body.pf .card-body .display-6 {
+    color: var(--pf-ink);
+}
+
+/* Badges and pills */
+body.pf .badge {
+    border-radius: 2px;
+    font-size: .64rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: .45em .7em;
+}
+
+body.pf .badge.bg-primary,
+body.pf .badge.bg-success {
+    background-image: none !important;
+    background-color: var(--pf-red) !important;
+    color: #fff;
+}
+
+body.pf .badge.bg-warning {
+    background-color: rgba(255, 176, 32, .16) !important;
+    color: #ffc978 !important;
+}
+
+body.pf .badge.bg-danger {
+    background-color: rgba(226, 58, 46, .16) !important;
+    color: #ff9c92 !important;
+}
+
+body.pf .badge.bg-secondary {
+    background-color: transparent !important;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-muted) !important;
+}
+
+/* Action rows at the bottom of a form */
+body.pf .gms-main form > .d-flex:last-child,
+body.pf .gms-main .form-actions,
+body.pf .gms-main .card-footer.d-flex {
+    background: transparent !important;
+    border-top: 1px solid var(--pf-line);
+    padding-top: 1.2rem;
+}
+
+body.pf .gms-main .bg-light,
+body.pf .gms-main .bg-body-tertiary,
+body.pf .gms-main .bg-secondary.bg-opacity-10 {
+    background: transparent !important;
+}
+
+/* "Back to List" and other secondary actions read as quiet outlines */
+body.pf .btn-fill.btn-block,
+body.pf .gms-main .btn.btn-secondary {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+    box-shadow: none;
+}
+
+body.pf .gms-main .btn.btn-secondary:hover {
+    border-color: var(--pf-red);
+    color: var(--pf-red-2);
+    background-color: transparent;
+}
+
+/* Restore pill in the recycle bin: sits inside the row, quiet destructive */
+body.pf .table .btn-sm,
+body.pf .table .badge + .btn {
+    border-radius: 2px;
+}
+
+body.pf .table td form.d-inline .btn,
+body.pf .table td .btn-restore {
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    padding: .45rem .7rem;
+    min-height: 34px;
+}
+
+body.pf .table td form.d-inline .btn:hover {
+    border-color: var(--pf-red);
+    color: var(--pf-red-2);
+    background-color: transparent;
+}
+
+/* Profile: detail rows become a proper table-like card */
+body.pf .profile-details,
+body.pf .card-details ul {
+    border: 1px solid var(--pf-line);
+    border-radius: 2px;
+    background: var(--pf-surface);
+}
+
+body.pf .card-details ul li,
+body.pf .info-item {
+    border-bottom: 1px solid var(--pf-line);
+    padding-block: .9rem;
+    color: var(--pf-ink-2);
+}
+
+body.pf .card-details ul li:last-child {
+    border-bottom: 0;
+}
+
+body.pf .card-details ul li strong,
+body.pf .info-item strong {
+    color: var(--pf-ink);
+    font-weight: 700;
+}
+
+/* Bootstrap modals (edit profile, change password, create membership) */
+body.pf .modal-content {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    background: var(--pf-surface);
+    box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .95);
+}
+
+body.pf .modal-header,
+body.pf .modal-footer {
+    border-color: var(--pf-line);
+}
+
+body.pf .modal-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    color: var(--pf-ink);
+}
+
+body.pf .modal-body {
+    padding: 1.4rem;
+}
+
+body.pf .modal-footer .btn {
+    min-width: 8rem;
+}
+
+body.pf .modal-footer .btn-secondary,
+body.pf .modal-footer .btn-outline-secondary {
+    background: transparent;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-ink);
+}
+
+body.pf .modal-footer .btn-secondary:hover {
+    border-color: var(--pf-red);
+    color: var(--pf-red-2);
+    background: transparent;
+}
+
+body.pf .modal-backdrop.show {
+    opacity: .7;
+}
+
+/* Trainers list: same table language as members, photo first */
+body.pf .table td img.rounded-circle,
+body.pf .table td .avatar img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* Pagination, alerts, empty states */
+body.pf .pagination .page-link {
+    background: transparent;
+    border-color: var(--pf-line);
+    color: var(--pf-ink-2);
+    border-radius: 2px;
+}
+
+body.pf .pagination .page-item.active .page-link {
+    background: var(--pf-red);
+    border-color: var(--pf-red);
+    color: #fff;
+}
+
+body.pf .alert {
+    border-radius: 2px;
+    border: 1px solid var(--pf-line-strong);
+    border-inline-start-width: 3px;
+    background: var(--pf-surface-2);
+    color: var(--pf-ink-2);
+    box-shadow: none;
+}
+
+body.pf .alert-success { border-inline-start-color: #2fbf71; }
+body.pf .alert-danger { border-inline-start-color: var(--pf-red); }
+body.pf .alert-warning { border-inline-start-color: #ffb020; }
+body.pf .alert-info { border-inline-start-color: #4a90e2; }
+
+body.pf .empty-state {
+    border: 1px dashed var(--pf-line-strong);
+    border-radius: 2px;
+    background: var(--pf-surface-2);
+    color: var(--pf-muted);
+}
+
+/* Section count badges in the recycle bin */
+body.pf h2 .badge,
+body.pf h3 .badge,
+body.pf .gms-page-head .badge {
+    background-color: transparent !important;
+    border: 1px solid var(--pf-line-strong);
+    color: var(--pf-muted) !important;
+}
+
+/* ---------- 24. One merged footer ---------- */
+
+body.pf .site-footer.gms-footer-merged {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--pf-line);
+    background-image: none;
+    background-color: var(--pf-black);
+}
+
+body.pf .site-footer .footer-content {
+    padding-block: clamp(2.2rem, 5vw, 3.6rem) 0;
+}
+
+body.pf .gms-footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem 1.4rem;
+    margin-top: clamp(1.6rem, 4vw, 2.6rem);
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--pf-line);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+}
+
+body.pf .gms-footer-base__copy {
+    color: var(--pf-muted);
+}
+
+body.pf .gms-footer-base .gms-site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .9rem;
+}
+
+body.pf .gms-footer-base .gms-site-footer__links a {
+    color: var(--pf-ink-2);
+    text-decoration: none;
+}
+
+body.pf .gms-footer-base .gms-site-footer__links a:hover {
+    color: var(--pf-red-2);
+}
+
+/* ---------- 25. About page ---------- */
+
+body.pf .pf-about-page {
+    padding-block: clamp(2rem, 4.5vw, 3.6rem);
+}
+
+body.pf .pf-about-photo {
+    min-height: clamp(320px, 46vw, 620px);
+    background-image: linear-gradient(180deg, rgba(7, 7, 8, .12), rgba(7, 7, 8, .5)),
+        url('https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1400');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--pf-line);
+}
+
+/* Row-level destructive actions stay quiet (memberships cancel, deletes). */
+body.pf .table .btn-danger,
+body.pf .table .btn-outline-danger,
+body.pf .table .btn.bg-danger {
+    background: transparent !important;
+    border: 1px solid rgba(226, 58, 46, .5) !important;
+    color: #ff9c92 !important;
+    box-shadow: none !important;
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .45rem .8rem;
+}
+
+body.pf .table .btn-danger:hover,
+body.pf .table .btn-outline-danger:hover {
+    background: rgba(226, 58, 46, .14) !important;
+    border-color: var(--pf-red) !important;
+    color: #ffd9d5 !important;
+}

@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = SharedLocalizer["About Us"].Value;
+    var services = new[]
+    {
+        new { Title = "Personal training", Text = "One coach, one plan, built around your goals and your schedule." },
+        new { Title = "Group Classes", Text = "Train in a small group with a coach who keeps the energy high and the form right." },
+        new { Title = "Nutrition Coaching", Text = "Practical meal guidance that fits your life, reviewed with you every two weeks." },
+        new { Title = "Online Training", Text = "Follow your programme from anywhere, with form checks and weekly check-ins." }
+    };
+}
+
+<section class="about pf-about-page">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-12 col-lg-6">
+                <div class="characters pf-about-photo"></div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="title d-flex justify-content-start align-items-start gap-2">
+                    <h2>@SharedLocalizer["About Us"]</h2>
+                </div>
+
+                <header>
+                    <p class="fw-bolder display-6 mb-4">
+                        @SharedLocalizer["Empowering you to achieve"]
+                        <span class="text-primary-color">@SharedLocalizer["your fitness"]</span> @SharedLocalizer["goals"]
+                    </p>
+                    <p class="text">
+                        @SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]
+                    </p>
+                </header>
+
+                <div class="features">
+                    <div class="row row-cols-1 row-cols-sm-2 gx-4 gy-4">
+                        @foreach (var service in services)
+                        {
+                            <div class="feature">
+                                <div class="inner">
+                                    <div class="title">
+                                        <h3 class="fw-bold">@SharedLocalizer[service.Title]</h3>
+                                    </div>
+                                    <div class="info">
+                                        <p>@SharedLocalizer[service.Text]</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <a class="btn btn-fill mt-4" asp-controller="Home" asp-action="Index">@SharedLocalizer["Get Started"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
