@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.AccountProvisioningServices.Interfaces;
 using GymManagementSystem.BLL.Services.AttachmentServices.Interfaces;
@@ -114,12 +114,19 @@ public class MemberServices : IMemberServices
         var memberShips = await _unitOfWork.GetRepository<MemberShip>().GetAllAsync();
         if (memberShips.Any())
         {
-            var membershipsActive = memberShips.Where(ms => ms.MemberId == id && ms.IsActive).FirstOrDefault();
-            if (membershipsActive != null)
+            // Show the running membership when there is one, and otherwise the most recent one
+            // that has ended: the member's page used to show dashes after a membership ended,
+            // as if the person had never been on a plan.
+            var mine = memberShips.Where(ms => ms.MemberId == id).ToList();
+            var membership = mine.Where(ms => ms.IsActive).OrderByDescending(ms => ms.EndDate).FirstOrDefault()
+                             ?? mine.OrderByDescending(ms => ms.EndDate).FirstOrDefault();
+
+            if (membership is not null)
             {
-                model.MembershipStartDate = membershipsActive.CreatedAt.ToString("yyyy-MM-dd");
-                model.MembershipEndDate = membershipsActive.EndDate.ToString("yyyy-MM-dd");
-                var plan = await _unitOfWork.GetRepository<Plan>().GetByIdAsync(membershipsActive.PlanId);
+                model.MembershipStartDate = membership.CreatedAt.ToString("yyyy-MM-dd");
+                model.MembershipEndDate = membership.EndDate.ToString("yyyy-MM-dd");
+                model.MembershipIsActive = membership.IsActive;
+                var plan = await _unitOfWork.GetRepository<Plan>().GetByIdAsync(membership.PlanId);
                 if (plan != null)
                     model.PlanName = plan?.Name;
             }

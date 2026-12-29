@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
@@ -100,9 +100,13 @@ public class PlanServices : IPlanServices
             if (plan == null)
                 return Result.Fail("Plan Not Found");
 
+            // Only the money is locked while people are subscribed: a price or duration change
+            // would apply to memberships already running. The name and description are wording
+            // and can always be corrected.
             var memberShips = await _unitOfWork.GetRepository<MemberShip>().GetAllAsync();
-            if (memberShips.Any(m => m.PlanId == model.Id && m.CreatedAt < DateTime.Now && m.EndDate >= DateTime.Now))
-                return Result.Fail("This plan Has Got Active Sessions Now");
+            var hasRunningMemberships = memberShips.Any(m => m.PlanId == model.Id && m.CreatedAt < DateTime.Now && m.EndDate >= DateTime.Now);
+            if (hasRunningMemberships && (plan.Price != model.Price || plan.DurationDays != model.DurationDays))
+                return Result.Fail("PlanPriceLocked");
 
             await _unitOfWork.GetRepository<Plan>().UpdateAsync(_mapper.Map(model, plan));
             var result = await _unitOfWork.SaveChangesAsync() > 0;

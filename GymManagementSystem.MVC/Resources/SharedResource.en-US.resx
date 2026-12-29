@@ -205,7 +205,10 @@
   <data name="Your profile picture was updated." xml:space="preserve"><value>Your profile picture was updated.</value></data>
   <data name="Your password was changed." xml:space="preserve"><value>Your password was changed.</value></data>
   <data name="Your account was deleted." xml:space="preserve"><value>Your account was deleted.</value></data>
-  <data name="This plan Has Got Active Sessions Now" xml:space="preserve"><value>This plan Has Got Active Sessions Now</value></data>
-  <data name="Plan can not be updated" xml:space="preserve"><value>Plan can not be updated</value></data>
-  <data name="Plan Not Found" xml:space="preserve"><value>Plan Not Found</value></data>
+  <data name="This plan Has Got Active Sessions Now" xml:space="preserve"><value>This plan has running memberships.</value></data>
+  <data name="Plan can not be updated" xml:space="preserve"><value>The plan could not be updated.</value></data>
+  <data name="Plan Not Found" xml:space="preserve"><value>The plan was not found.</value></data>
+  <data name="PlanPriceLocked" xml:space="preserve"><value>The price or duration of this plan cannot change while members are subscribed to it. Create a new plan with the new price or duration.</value></data>
+  <data name="Membership State" xml:space="preserve"><value>Membership State</value></data>
+  <data name="No membership yet" xml:space="preserve"><value>No membership yet</value></data>
 </root>

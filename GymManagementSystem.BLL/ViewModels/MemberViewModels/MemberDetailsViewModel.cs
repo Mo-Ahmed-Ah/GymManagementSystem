@@ -1,4 +1,4 @@
-namespace GymManagementSystem.BLL.ViewModels.MemberViewModels;
+﻿namespace GymManagementSystem.BLL.ViewModels.MemberViewModels;
 
 public class MemberDetailsViewModel
 {
@@ -11,6 +11,7 @@ public class MemberDetailsViewModel
     public string? PlanName { get; set; }
     public string? MembershipStartDate { get; set; }
     public string? MembershipEndDate { get; set; }
+    public bool MembershipIsActive { get; set; }
     public string? DateOfBirth { get; set; }
 
     public string Address { get; set; } = default!;
