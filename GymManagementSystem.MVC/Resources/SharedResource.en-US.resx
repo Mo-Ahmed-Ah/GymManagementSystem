@@ -128,4 +128,10 @@
     <value>Next</value>
   </data>
   <data name="members found" xml:space="preserve"><value>members</value></data>
+  <data name="Search trainers" xml:space="preserve"><value>Search trainers</value></data>
+  <data name="trainers found" xml:space="preserve"><value>trainers</value></data>
+  <data name="Search sessions" xml:space="preserve"><value>Search sessions</value></data>
+  <data name="sessions found" xml:space="preserve"><value>sessions</value></data>
+  <data name="Search plans" xml:space="preserve"><value>Search plans</value></data>
+  <data name="plans found" xml:space="preserve"><value>plans</value></data>
 </root>

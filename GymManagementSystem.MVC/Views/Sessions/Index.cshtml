@@ -1,4 +1,4 @@
-@model IEnumerable<SessionViewModel>
+@model GymManagementSystem.BLL.Common.PagedList<SessionViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Sessions"].Value;
     // Layout = "~/Views/Shared/_Layout.cshtml";
@@ -36,11 +36,32 @@ else if (TempData["ErrorMessage"] != null)
         
     </header>
 
-    @if (Model != null && Model.Any())
+    <form method="get" asp-action="Index" class="pf-list-toolbar">
+        <div class="pf-list-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="q" value="@Model.Search" class="form-control"
+                   placeholder="@SharedLocalizer["Search by trainer, category or description"]"
+                   aria-label="@SharedLocalizer["Search sessions"]" />
+        </div>
+        <button type="submit" class="btn btn-fill">@SharedLocalizer["Search"]</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+        }
+        <span class="pf-list-count">
+            @Model.TotalCount @SharedLocalizer["sessions found"]
+            @if (Model.TotalPages > 1)
+            {
+                <text>· @Model.FirstOnPage–@Model.LastOnPage</text>
+            }
+        </span>
+    </form>
+
+    @if (Model.TotalCount > 0)
     {
-        var ongoing = Model.Where(s => s.Status == "Ongoing").OrderBy(s => s.StartDate).ToList();
-        var upcoming = Model.Where(s => s.Status == "Upcoming").OrderBy(s => s.StartDate).ToList();
-        var ended = Model.Where(s => s.Status == "Completed").OrderByDescending(s => s.StartDate).ToList();
+        var ongoing = Model.Items.Where(s => s.Status == "Ongoing").OrderBy(s => s.StartDate).ToList();
+        var upcoming = Model.Items.Where(s => s.Status == "Upcoming").OrderBy(s => s.StartDate).ToList();
+        var ended = Model.Items.Where(s => s.Status == "Completed").OrderByDescending(s => s.StartDate).ToList();
 
         var groups = new[]
         {
@@ -90,6 +111,29 @@ else if (TempData["ErrorMessage"] != null)
                 <p>@SharedLocalizer["We will add sessions in the future"]</p>
             }
         </div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="pf-pager" aria-label="@SharedLocalizer["Pages"]">
+            @if (Model.HasPrevious)
+            {
+                <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page - 1)">@SharedLocalizer["Previous"]</a>
+            }
+            else
+            {
+                <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
+            }
+            <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+            @if (Model.HasNext)
+            {
+                <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page + 1)">@SharedLocalizer["Next"]</a>
+            }
+            else
+            {
+                <span class="pf-pager__step is-disabled">@SharedLocalizer["Next"]</span>
+            }
+        </nav>
     }
 </div>
 

@@ -66,10 +66,10 @@ public class SessionsController : Controller
         TempData["ErrorMessage"] = result.error;
         return View(model);
     }
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q, int page = 1)
     {
         var includeDeletedTrainerSessions = User.IsInRole("SuperAdmin") || User.IsInRole("Admin");
-        var result = await _sessionServices.GetSessionsAsync(includeDeletedTrainerSessions);
+        var result = await _sessionServices.GetSessionsPageAsync(includeDeletedTrainerSessions, q, page, 12);
         return View(result.Value);
     }
     public async Task<IActionResult> Details(int? sessionId)

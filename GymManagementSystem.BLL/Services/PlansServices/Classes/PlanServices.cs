@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
@@ -51,6 +51,28 @@ public class PlanServices : IPlanServices
     {
         var plans = await _unitOfWork.GetRepository<Plan>().GetAllAsync();
         return Result<IEnumerable<PlanViewModel>>.Ok(_mapper.Map<IEnumerable<PlanViewModel>>(plans));
+    }
+
+    public async Task<Result<PagedList<PlanViewModel>>> GetPlansPageAsync(string? search, int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize is < 1 or > 100) pageSize = 12;
+
+        var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        var (items, total) = await _unitOfWork.GetRepository<Plan>().GetPagedAsync(
+            term is null ? null : p => p.Name.Contains(term) || p.Description.Contains(term),
+            q => q.OrderBy(p => p.Name),
+            page,
+            pageSize);
+
+        return Result<PagedList<PlanViewModel>>.Ok(new PagedList<PlanViewModel>
+        {
+            Items = _mapper.Map<List<PlanViewModel>>(items),
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total,
+            Search = search
+        });
     }
 
     public async Task<IEnumerable<PlanForDropDownListViewModel>> GetPlansForDropDownListAsync()

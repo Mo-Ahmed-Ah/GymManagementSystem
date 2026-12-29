@@ -92,6 +92,30 @@ public class TrainersServices : ITrainersServices
             return Result<IEnumerable<TrainerViewModel>>.Ok(_mapper.Map<IEnumerable<TrainerViewModel>>(trainers));
         return Result<IEnumerable<TrainerViewModel>>.NotFound("Not Found Any Trainers");
     }
+    public async Task<Result<PagedList<TrainerViewModel>>> GetTrainersPageAsync(string? search, int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize is < 1 or > 100) pageSize = 12;
+
+        var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+        var (items, total) = await _unitOfWork.GetRepository<Trainer>().GetPagedAsync(
+            term is null
+                ? null
+                : t => t.Name.Contains(term) || t.Email.Contains(term) || t.Phone.Contains(term),
+            q => q.OrderBy(t => t.Name),
+            page,
+            pageSize);
+
+        return Result<PagedList<TrainerViewModel>>.Ok(new PagedList<TrainerViewModel>
+        {
+            Items = _mapper.Map<List<TrainerViewModel>>(items),
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total,
+            Search = search
+        });
+    }
+
     public async Task<Result<IEnumerable<TrainerSelectedViewModel>>> GetTrainersForDropDownListAsync()
     {
         var result = _unitOfWork.GetRepository<Trainer>().GetAll();

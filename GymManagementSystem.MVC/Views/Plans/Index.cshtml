@@ -1,4 +1,4 @@
-@model IEnumerable<PlanViewModel>
+@model GymManagementSystem.BLL.Common.PagedList<PlanViewModel>
 
 @{
     ViewData["Title"] = SharedLocalizer["Plans"].Value;
@@ -41,11 +41,32 @@
         </div>
         }
     </header>
-    @if (Model.Count() > 0)
+
+    <form method="get" asp-action="Index" class="pf-list-toolbar">
+        <div class="pf-list-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="q" value="@Model.Search" class="form-control"
+                   placeholder="@SharedLocalizer["Search by name or description"]"
+                   aria-label="@SharedLocalizer["Search plans"]" />
+        </div>
+        <button type="submit" class="btn btn-fill">@SharedLocalizer["Search"]</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+        }
+        <span class="pf-list-count">
+            @Model.TotalCount @SharedLocalizer["plans found"]
+            @if (Model.TotalPages > 1)
+            {
+                <text>· @Model.FirstOnPage–@Model.LastOnPage</text>
+            }
+        </span>
+    </form>
+    @if (Model.TotalCount > 0)
     {
         <div class="row g-4">
             @* Loop Through Plans and Display Each Plan in a Card *@
-            @foreach (var plan in Model)
+            @foreach (var plan in Model.Items)
             {
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card h-100 shadow-sm border-0 plan-card">
@@ -134,6 +155,29 @@
     }
 
                     
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="pf-pager" aria-label="@SharedLocalizer["Pages"]">
+            @if (Model.HasPrevious)
+            {
+                <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page - 1)">@SharedLocalizer["Previous"]</a>
+            }
+            else
+            {
+                <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
+            }
+            <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+            @if (Model.HasNext)
+            {
+                <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page + 1)">@SharedLocalizer["Next"]</a>
+            }
+            else
+            {
+                <span class="pf-pager__step is-disabled">@SharedLocalizer["Next"]</span>
+            }
+        </nav>
+    }
 </div>
 @section Scripts {
 

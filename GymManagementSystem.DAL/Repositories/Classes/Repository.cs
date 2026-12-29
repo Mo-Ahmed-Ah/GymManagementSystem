@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Data.Contexts;
+using GymManagementSystem.DAL.Data.Contexts;
 using GymManagementSystem.DAL.Models;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +39,31 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : BaseEnti
     {
         _set.Remove(entity);
         return Task.CompletedTask;
+    }
+
+    public async Task<(IReadOnlyList<TEntity> Items, int Total)> GetPagedAsync(
+        Expression<Func<TEntity, bool>>? condition,
+        Func<IQueryable<TEntity>, IOrderedQueryable<TEntity>> orderBy,
+        int page,
+        int pageSize,
+        params Expression<Func<TEntity, object>>[] includes)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 12;
+
+        IQueryable<TEntity> query = _set.AsNoTracking();
+        if (condition is not null)
+            query = query.Where(condition);
+        foreach (var include in includes)
+            query = query.Include(include);
+
+        var total = await query.CountAsync();
+        var items = await orderBy(query)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (items, total);
     }
 
     public async Task<TEntity?> FristOrDefaultAsync(Expression<Func<TEntity, bool>>? condition = null, CancellationToken cancellationToken = default, bool tracking = false)

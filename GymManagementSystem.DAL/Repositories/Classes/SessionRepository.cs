@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Data.Contexts;
+using GymManagementSystem.DAL.Data.Contexts;
 using GymManagementSystem.DAL.Models;
 using GymManagementSystem.DAL.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +9,38 @@ namespace GymManagementSystem.DAL.Repositories.Classes;
 public class SessionRepository : Repository<Session>, ISessionRepository
 {
     public SessionRepository(GymDbContext dbContext) : base(dbContext) { }
+    public async Task<(IReadOnlyList<Session> Items, int Total)> GetPageWithTrainerAndCategoryAsync(
+        string? search, int page, int pageSize, bool includeDeletedTrainers = false)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 12;
+
+        IQueryable<Session> query = _context.Sessions
+            .AsNoTracking()
+            .Include(x => x.Trainer)
+            .Include(x => x.Category);
+
+        if (includeDeletedTrainers)
+            query = query.IgnoreQueryFilters().Where(s => !s.IsDeleted);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(s => s.Description.Contains(term)
+                                  || s.Category.CategoryName.Contains(term)
+                                  || s.Trainer.Name.Contains(term));
+        }
+
+        var total = await query.CountAsync();
+        var items = await query
+            .OrderBy(s => s.StartDate)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (items, total);
+    }
+
     public async Task<IEnumerable<Session>> GetAllSessiosWithTrainerAndCategoryAsync(Expression<Func<Session, bool>> expression = null!, bool includeDeletedTrainers = false)
     {
         IQueryable<Session> query = _context.Sessions

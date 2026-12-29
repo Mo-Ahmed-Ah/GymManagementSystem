@@ -429,4 +429,12 @@
   <data name="No members match this search" xml:space="preserve"><value>لا يوجد أعضاء مطابقون لهذا البحث</value></data>
   <data name="Try a different name, email or phone." xml:space="preserve"><value>جرّب اسمًا أو بريدًا إلكترونيًا أو رقم هاتف آخر.</value></data>
   <data name="members found" xml:space="preserve"><value>عضو</value></data>
+  <data name="Search trainers" xml:space="preserve"><value>بحث في المدربين</value></data>
+  <data name="trainers found" xml:space="preserve"><value>مدرب</value></data>
+  <data name="Search sessions" xml:space="preserve"><value>بحث في الحصص</value></data>
+  <data name="sessions found" xml:space="preserve"><value>حصة</value></data>
+  <data name="Search by trainer, category or description" xml:space="preserve"><value>ابحث بالمدرب أو الفئة أو الوصف</value></data>
+  <data name="Search plans" xml:space="preserve"><value>بحث في الخطط</value></data>
+  <data name="plans found" xml:space="preserve"><value>خطة</value></data>
+  <data name="Search by name or description" xml:space="preserve"><value>ابحث بالاسم أو الوصف</value></data>
 </root>

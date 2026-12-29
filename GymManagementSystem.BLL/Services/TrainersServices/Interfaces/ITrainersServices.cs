@@ -6,6 +6,7 @@ namespace GymManagementSystem.BLL.Services.TrainersServices.Interfaces;
 public interface ITrainersServices
 {
     public Task<Result<IEnumerable<TrainerViewModel>>> GetTrainersAsync();
+    public Task<Result<PagedList<TrainerViewModel>>> GetTrainersPageAsync(string? search, int page, int pageSize);
     public Task<Result<TrainerDetailsViewModel?>> GetTrainerDetailsAsync(int? id);
     public Task<Result<int>> AddTrainerAsync(CreateTrainerViewModel model);
     public Task<Result<TrainerToUpdateViewModel?>> GetTrainerToUpdateAsync(int? id);

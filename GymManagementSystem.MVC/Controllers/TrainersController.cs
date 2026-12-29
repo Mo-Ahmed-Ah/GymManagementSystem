@@ -32,9 +32,9 @@ public class TrainersController : Controller
         _updateTrainerValidator = updateTrainerValidator;
         _createTrainerValidator = createTrainerValidator;
     }
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q, int page = 1)
     {
-        var result = await _trainerServices.GetTrainersAsync();
+        var result = await _trainerServices.GetTrainersPageAsync(q, page, 12);
         if (!result.Success)
         {
             if (result.Kind != ResultKind.NotFound)

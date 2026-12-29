@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
 using GymManagementSystem.BLL.ViewModels.PlanViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -19,9 +19,9 @@ public class PlansController : Controller
         _planToCreateValidator = planToCreateValidator;
         _planToUpdateValidator = planToUpdateValidator;
     }
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q, int page = 1)
     {
-        var result = await _planServices.GetPLansAsync();
+        var result = await _planServices.GetPlansPageAsync(q, page, 12);
         if (result.Success)
             return View(result.Value);
         return RedirectToAction(nameof(Index), nameof(HomeController));

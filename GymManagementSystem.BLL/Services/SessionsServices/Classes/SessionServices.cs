@@ -31,6 +31,28 @@ public class SessionServices : ISessionsServices
         return Result<IEnumerable<SessionViewModel>?>.Ok(MapedSession);
     }
 
+    public async Task<Result<PagedList<SessionViewModel>>> GetSessionsPageAsync(bool includeDeletedTrainerSessions, string? search, int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize is < 1 or > 100) pageSize = 12;
+
+        var (items, total) = await _unitOfWork.SessionRepository
+            .GetPageWithTrainerAndCategoryAsync(search, page, pageSize, includeDeletedTrainers: includeDeletedTrainerSessions);
+
+        var mapped = _mapper.Map<List<SessionViewModel>>(items);
+        foreach (var session in mapped)
+            session.AvailableSlots = session.Capacity - await _unitOfWork.SessionRepository.GetCountOfBookedSlotsAsync(session.Id);
+
+        return Result<PagedList<SessionViewModel>>.Ok(new PagedList<SessionViewModel>
+        {
+            Items = mapped,
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total,
+            Search = search
+        });
+    }
+
     public async Task<Result> CreateSeassionAsync(CreateSessionViewModel model)
     {
         try
