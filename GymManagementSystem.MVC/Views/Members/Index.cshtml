@@ -1,4 +1,4 @@
-@model IEnumerable<MemberViewModel>
+@model GymManagementSystem.BLL.Common.PagedList<MemberViewModel>
 @{
     ViewData["Title"] = SharedLocalizer["Members"].Value;
     ViewData["PfTheme"] = true;
@@ -41,9 +41,30 @@
                 </div>
             </header>
 
+            <form method="get" asp-action="Index" class="pf-list-toolbar">
+                <div class="pf-list-search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" name="q" value="@Model.Search" class="form-control"
+                           placeholder="@SharedLocalizer["Search by name, email or phone"]"
+                           aria-label="@SharedLocalizer["Search members"]" />
+                </div>
+                <button type="submit" class="btn btn-fill">@SharedLocalizer["Search"]</button>
+                @if (!string.IsNullOrWhiteSpace(Model.Search))
+                {
+                    <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+                }
+                <span class="pf-list-count">
+                    @Model.TotalCount @SharedLocalizer["members found"]
+                    @if (Model.TotalPages > 1)
+                    {
+                        <text>· @Model.FirstOnPage–@Model.LastOnPage</text>
+                    }
+                </span>
+            </form>
+
             @* Page Content*@
             @* Show Member List if Members Exist *@
-            @if (Model.Count() > 0)
+            @if (Model.TotalCount > 0)
             {
                 <div class="table-responsive " style="overflow: visible;">
                     <table class="table table-borderless">
@@ -59,7 +80,7 @@
                         </thead>
                         <tbody>
                             @* loop through members and display their data *@
-                            @foreach(var member in Model)
+                            @foreach(var member in Model.Items)
                             {
                               <tr>
                                 <td class="cell-photo">
@@ -151,11 +172,54 @@
             @* Show Message if No Members Available *@
             else
             {
-                <div class="text-center py-5">
-                    <i class="bi bi-person-workspace display-1 text-muted"></i>
-                    <h4 class="mt-3 text-muted">@SharedLocalizer["No Members Available"]</h4>
-                    <p class="text-muted">@SharedLocalizer["Add your first member to get started"]</p>
+                <div class="empty-state">
+                    <i class="bi bi-person-workspace" aria-hidden="true"></i>
+                    @if (!string.IsNullOrWhiteSpace(Model.Search))
+                    {
+                        <h4>@SharedLocalizer["No members match this search"]</h4>
+                        <p>@SharedLocalizer["Try a different name, email or phone."]</p>
+                        <a asp-action="Index" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+                    }
+                    else
+                    {
+                        <h4>@SharedLocalizer["No Members Available"]</h4>
+                        <p>@SharedLocalizer["Add your first member to get started"]</p>
+                        <a asp-action="Create" class="btn btn-fill">
+                            <i class="bi bi-plus-lg"></i>@SharedLocalizer["Add Member"]
+                        </a>
+                    }
                 </div>
+            }
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="pf-pager" aria-label="@SharedLocalizer["Pages"]">
+                    @if (Model.HasPrevious)
+                    {
+                        <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page - 1)">
+                            <i class="bi bi-chevron-@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "right" : "left")"></i>
+                            @SharedLocalizer["Previous"]
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="pf-pager__step is-disabled">@SharedLocalizer["Previous"]</span>
+                    }
+
+                    <span class="pf-pager__pages">@Model.Page / @Model.TotalPages</span>
+
+                    @if (Model.HasNext)
+                    {
+                        <a class="pf-pager__step" asp-action="Index" asp-route-q="@Model.Search" asp-route-page="@(Model.Page + 1)">
+                            @SharedLocalizer["Next"]
+                            <i class="bi bi-chevron-@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "left" : "right")"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="pf-pager__step is-disabled">@SharedLocalizer["Next"]</span>
+                    }
+                </nav>
             }
 
         </div>

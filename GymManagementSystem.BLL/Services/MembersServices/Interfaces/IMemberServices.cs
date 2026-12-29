@@ -6,6 +6,7 @@ namespace GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 public interface IMemberServices
 {
     public Task<Result<IEnumerable<MemberViewModel>>> GetMemoriesAsync();
+    public Task<Result<PagedList<MemberViewModel>>> GetMembersPageAsync(string? search, int page, int pageSize);
     public Task<Result<int>> AddMemberAsync(CreateMemberViewModel model);
     public Task<Result<MemberDetailsViewModel>> GetMemberDetailsAsync(int? id);
     public Task<Result<HealthRecordViewModel?>> GetHealthRecordDetailsAsync(int? id);

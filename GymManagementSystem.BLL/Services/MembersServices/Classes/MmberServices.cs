@@ -34,6 +34,23 @@ public class MemberServices : IMemberServices
 
     }
 
+    public async Task<Result<PagedList<MemberViewModel>>> GetMembersPageAsync(string? search, int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize is < 1 or > 100) pageSize = 12;
+
+        var (items, total) = await _unitOfWork.MemberRepository.GetPageAsync(search, page, pageSize);
+
+        return Result<PagedList<MemberViewModel>>.Ok(new PagedList<MemberViewModel>
+        {
+            Items = _mapper.Map<List<MemberViewModel>>(items),
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = total,
+            Search = search
+        });
+    }
+
     public async Task<Result<int>> AddMemberAsync(CreateMemberViewModel viewModel)
     {
         string? photoName = null;

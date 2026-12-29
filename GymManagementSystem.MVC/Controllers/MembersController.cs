@@ -29,9 +29,9 @@ public class MembersController : Controller
         this.validationResultUpdate = validationResultUpdate;
     }
     [Authorize(Roles = "SuperAdmin , Admin")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? q, int page = 1)
     {
-        var result = await _memberServices.GetMemoriesAsync();
+        var result = await _memberServices.GetMembersPageAsync(q, page, 12);
         if (result.Success)
             return View(result.Value);
         return RedirectToAction(nameof(Index), nameof(HomeController));

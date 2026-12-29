@@ -2853,3 +2853,64 @@ body.pf .session-card .pf-session-head {
     background-image: none !important;
     color: var(--pf-ink) !important;
 }
+
+/* ---------- 35. list toolbar and pager, shared by every list page ---------- */
+body.pf .pf-list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 1.25rem;
+    padding: .85rem 1rem;
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-line);
+    border-radius: 14px;
+}
+body.pf .pf-list-search {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 220px;
+}
+body.pf .pf-list-search .bi-search {
+    position: absolute;
+    inset-inline-start: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pf-muted);
+    pointer-events: none;
+}
+body.pf .pf-list-search .form-control {
+    padding-inline-start: 2.35rem;
+}
+body.pf .pf-list-toolbar .btn { min-width: 0; }
+body.pf .pf-list-count {
+    margin-inline-start: auto;
+    color: var(--pf-muted);
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+}
+body.pf .pf-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.75rem 0 .5rem;
+}
+body.pf .pf-pager__step {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem .9rem;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 10px;
+    color: var(--pf-ink);
+    text-decoration: none;
+    font-size: .9rem;
+}
+body.pf .pf-pager__step:hover { border-color: var(--pf-red); color: var(--pf-red-2); }
+body.pf .pf-pager__step.is-disabled { color: var(--pf-muted); border-color: var(--pf-line); opacity: .55; }
+body.pf .pf-pager__pages {
+    color: var(--pf-ink-2);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}

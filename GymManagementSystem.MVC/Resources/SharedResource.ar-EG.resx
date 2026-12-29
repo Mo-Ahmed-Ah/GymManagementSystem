@@ -420,4 +420,13 @@
   <data name="Everyone on the gym floor, their plan and their contact details" xml:space="preserve"><value>كل الأعضاء وخططهم وبيانات التواصل</value></data>
   <data name="The picture is larger than 5 MB. Choose a smaller one." xml:space="preserve"><value>الصورة أكبر من ٥ ميجابايت. اختار صورة أصغر.</value></data>
   <data name="Only JPG, PNG or GIF pictures can be used." xml:space="preserve"><value>ينفع تستخدم صور JPG أو PNG أو GIF بس.</value></data>
+  <data name="Search by name, email or phone" xml:space="preserve"><value>ابحث بالاسم أو البريد الإلكتروني أو الهاتف</value></data>
+  <data name="Search members" xml:space="preserve"><value>بحث في الأعضاء</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="members" xml:space="preserve"><value>عضو</value></data>
+  <data name="Pages" xml:space="preserve"><value>الصفحات</value></data>
+  <data name="No members match this search" xml:space="preserve"><value>لا يوجد أعضاء مطابقون لهذا البحث</value></data>
+  <data name="Try a different name, email or phone." xml:space="preserve"><value>جرّب اسمًا أو بريدًا إلكترونيًا أو رقم هاتف آخر.</value></data>
+  <data name="members found" xml:space="preserve"><value>عضو</value></data>
 </root>
