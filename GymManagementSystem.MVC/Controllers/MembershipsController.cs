@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using GymManagementSystem.BLL.Services.MembershipServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
 using GymManagementSystem.BLL.Services.PlansServices.Interfaces;
@@ -59,6 +59,26 @@ public class MembershipsController : Controller
         ViewBag.Members = new SelectList(await _memberServices.GetMembersForDropDownListAsync(), "Id", "Name");
         TempData["ErrorMessage"] = result.error;
         return View();
+    }
+    [HttpPost]
+    public async Task<IActionResult> Renew(int? id)
+    {
+        var result = await _membershipServices.RenewAsync(id);
+        if (result.Success)
+            TempData["SuccessMessage"] = "Membership Renewed Successfully";
+        else
+            TempData["ErrorMessage"] = result.error;
+        return RedirectToAction(nameof(Index));
+    }
+    [HttpPost]
+    public async Task<IActionResult> End(int? id)
+    {
+        var result = await _membershipServices.EndAsync(id);
+        if (result.Success)
+            TempData["SuccessMessage"] = "Membership Ended Successfully";
+        else
+            TempData["ErrorMessage"] = result.error;
+        return RedirectToAction(nameof(Index));
     }
     [HttpPost]
     public async Task<IActionResult> Cancel(int? id)

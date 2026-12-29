@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using GymManagementSystem.BLL.Common;
 using GymManagementSystem.BLL.Services.MembershipServices.Interfaces;
 using GymManagementSystem.BLL.Services.MembersServices.Interfaces;
@@ -73,6 +73,58 @@ public class MembershipServices : IMembershipServices
         if (membership.EndDate < DateTime.Now)
             return Result.Fail("The Membership Is Expired", ResultKind.Conflict);
         await _unitOfWork.MembershipRepository.DeleteAsync(membership);
+        if (await _unitOfWork.SaveChangesAsync() > 0)
+            return Result.Ok();
+        return Result.Fail("Internal Server Error");
+    }
+
+    public async Task<Result> RenewAsync(int? memberShipId, CancellationToken cancellationToken = default)
+    {
+        if (memberShipId == null)
+            return Result.Validation("Membership Id Is Null");
+
+        var membership = await _unitOfWork.MembershipRepository.GetByIdAsync(memberShipId.Value);
+        if (membership is null)
+            return Result.NotFound($"Can Not Found Membership Whit This Id {memberShipId}");
+
+        var plan = await _unitOfWork.GetRepository<Plan>().GetByIdAsync(membership.PlanId);
+        if (plan is null || plan.IsDeleted)
+            return Result.Fail("The plan for this membership no longer exists, so it cannot be renewed.");
+        if (!plan.IsActive)
+            return Result.Fail($"The Plan {plan.Name} Is Not Active");
+        if (plan.DurationDays <= 0)
+            return Result.Fail("The plan has no duration set, so it cannot be renewed.");
+
+        // Renewing a running membership adds a full plan period on top of its current end
+        // date; renewing an expired one starts counting from today so the member does not
+        // pay for days that already passed.
+        var from = membership.EndDate > DateTime.Now ? membership.EndDate : DateTime.Now;
+        membership.EndDate = from.AddDays(plan.DurationDays);
+        membership.UpdateAt = DateTime.Now;
+
+        await _unitOfWork.MembershipRepository.UpdateAsync(membership);
+        if (await _unitOfWork.SaveChangesAsync() > 0)
+            return Result.Ok();
+        return Result.Fail("Internal Server Error");
+    }
+
+    public async Task<Result> EndAsync(int? memberShipId, CancellationToken cancellationToken = default)
+    {
+        if (memberShipId == null)
+            return Result.Validation("Membership Id Is Null");
+
+        var membership = await _unitOfWork.MembershipRepository.GetByIdAsync(memberShipId.Value);
+        if (membership is null)
+            return Result.NotFound($"Can Not Found Membership Whit This Id {memberShipId}");
+        if (membership.EndDate <= DateTime.Now)
+            return Result.Fail("The Membership Is Already Expired", ResultKind.Conflict);
+
+        // Ending keeps the record and its history; only the end date moves to now, so the
+        // member can be given a new membership straight away.
+        membership.EndDate = DateTime.Now;
+        membership.UpdateAt = DateTime.Now;
+
+        await _unitOfWork.MembershipRepository.UpdateAsync(membership);
         if (await _unitOfWork.SaveChangesAsync() > 0)
             return Result.Ok();
         return Result.Fail("Internal Server Error");

@@ -1,4 +1,4 @@
-@model GymManagementSystem.BLL.Common.PagedList<MembershipViewModel>
+﻿@model GymManagementSystem.BLL.Common.PagedList<MembershipViewModel>
 
 @{
     ViewData["Title"] = SharedLocalizer["Active Memberships"].Value;
@@ -86,18 +86,59 @@
                                 <td><span class="cell-label">@SharedLocalizer["End Date"]</span>@item.EndDate.ToString("MMM dd, yyyy")</td>
                                 <td class="cell-actions"><span class="cell-label">@SharedLocalizer["Actions"]</span>
                                     <div class="d-flex gap-1">
-                                        <form method="post" asp-action="Cancel" class="m-0"
-                                              data-confirm-title="@SharedLocalizer["Cancel this membership?"]"
-                                              data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
-                                              data-confirm-body="@SharedLocalizer["The membership ends now and moves to the Recycle Bin, where you can restore it."]"
-                                              data-confirm-ok="@SharedLocalizer["Cancel membership"]"
-                                              data-confirm-cancel="@SharedLocalizer["Keep membership"]"
-                                              data-confirm-danger="true">
-                                            <input type="hidden" name="id" value="@item.Id" />
-                                            <button type="submit" class="btn btn-sm btn-danger">
-                                                <i class="fas fa-times"></i> @SharedLocalizer["Cancel"]
-                                            </button>
-                                        </form>
+                                        @{ var isRunning = item.EndDate > DateTime.Now; }
+                                        @if (isRunning)
+                                        {
+                                            <form method="post" asp-action="Renew" class="m-0"
+                                                  data-confirm-title="@SharedLocalizer["Renew this membership?"]"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-body="@SharedLocalizer["A full plan period is added to the current end date."]"
+                                                  data-confirm-ok="@SharedLocalizer["Renew membership"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Keep membership"]">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-fill">
+                                                    <i class="fas fa-rotate-right"></i> @SharedLocalizer["Renew"]
+                                                </button>
+                                            </form>
+                                            <form method="post" asp-action="End" class="m-0"
+                                                  data-confirm-title="@SharedLocalizer["End this membership?"]"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-body="@SharedLocalizer["The membership ends now and stays in the list as expired."]"
+                                                  data-confirm-ok="@SharedLocalizer["End membership"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Keep membership"]"
+                                                  data-confirm-danger="true">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline">
+                                                    <i class="fas fa-stop"></i> @SharedLocalizer["End"]
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form method="post" asp-action="Renew" class="m-0"
+                                                  data-confirm-title="@SharedLocalizer["Renew this membership?"]"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-body="@SharedLocalizer["The new period starts today, not from the old end date."]"
+                                                  data-confirm-ok="@SharedLocalizer["Renew membership"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Keep membership"]">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-fill">
+                                                    <i class="fas fa-rotate-right"></i> @SharedLocalizer["Renew"]
+                                                </button>
+                                            </form>
+                                            <form method="post" asp-action="Cancel" class="m-0"
+                                                  data-confirm-title="@SharedLocalizer["Cancel this membership?"]"
+                                                  data-confirm-details="@item.MemberName|@item.PlanDisplayName|@item.EndDate.ToString("d MMM yyyy")"
+                                                  data-confirm-body="@SharedLocalizer["The membership moves to the Recycle Bin, where you can restore it."]"
+                                                  data-confirm-ok="@SharedLocalizer["Cancel membership"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Keep membership"]"
+                                                  data-confirm-danger="true">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="fas fa-trash"></i> @SharedLocalizer["Delete"]
+                                                </button>
+                                            </form>
+                                        }
                                     </div>
                                 </td>
                             </tr>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -142,4 +142,14 @@
   <data name="No deleted records match this search" xml:space="preserve"><value>No deleted records match this search</value></data>
   <data name="The recycle bin is empty" xml:space="preserve"><value>The recycle bin is empty</value></data>
   <data name="Deleted records appear here, and you can restore them." xml:space="preserve"><value>Deleted records appear here, and you can restore them.</value></data>
+  <data name="Renew" xml:space="preserve"><value>Renew</value></data>
+  <data name="Renew this membership?" xml:space="preserve"><value>Renew this membership?</value></data>
+  <data name="A full plan period is added to the current end date." xml:space="preserve"><value>A full plan period is added to the current end date.</value></data>
+  <data name="The new period starts today, not from the old end date." xml:space="preserve"><value>The new period starts today, not from the old end date.</value></data>
+  <data name="Renew membership" xml:space="preserve"><value>Renew membership</value></data>
+  <data name="End" xml:space="preserve"><value>End</value></data>
+  <data name="End this membership?" xml:space="preserve"><value>End this membership?</value></data>
+  <data name="The membership ends now and stays in the list as expired." xml:space="preserve"><value>The membership ends now and stays in the list as expired.</value></data>
+  <data name="End membership" xml:space="preserve"><value>End membership</value></data>
+  <data name="The membership moves to the Recycle Bin, where you can restore it." xml:space="preserve"><value>The membership moves to the Recycle Bin, where you can restore it.</value></data>
 </root>
