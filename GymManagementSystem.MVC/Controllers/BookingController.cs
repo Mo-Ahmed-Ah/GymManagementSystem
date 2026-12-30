@@ -61,6 +61,11 @@ public class BookingController : Controller
             var myMemberId = await _memberServices.GetMemberIdForUserAsync(CurrentUserId);
             ViewBag.MyMemberId = myMemberId;
             ViewBag.MySessionIds = await _membersSessionBookingServices.GetBookedSessionIdsAsync(myMemberId);
+
+            var mineResult = await _membersSessionBookingServices.GetMemberBookingsAsync(myMemberId);
+            ViewBag.MyBookings = mineResult.Success && mineResult.Value is not null
+                ? mineResult.Value
+                : Enumerable.Empty<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>();
         }
 
         if (!result.Success || result.Value is null)
@@ -133,6 +138,48 @@ public class BookingController : Controller
 
         LoadBookingFormLists(result.Value, sessionId);
         return View();
+    }
+
+    /// <summary>A member books himself with one click from the session card: no form, no picker.
+    /// Every refusal (no membership, full, started, already booked, clashing booking) comes back
+    /// on the bookings page as the answer to that click.</summary>
+    [Authorize(Roles = "Member")]
+    [HttpPost]
+    public async Task<IActionResult> Book(int sessionId)
+    {
+        if (CurrentUserId is null)
+            return Forbid();
+
+        var myMemberId = await _memberServices.GetMemberIdForUserAsync(CurrentUserId);
+        if (myMemberId is null)
+        {
+            TempData["ErrorMessage"] = _localizer["Your member profile was not found."].Value;
+            return RedirectToAction(nameof(Index));
+        }
+
+        var result = await _membersSessionBookingServices.BookForMemberAsync(myMemberId, sessionId);
+        if (result.Success)
+        {
+            TempData["SuccessMassage"] = _localizer["Booking created successfully."].Value;
+            return RedirectToAction(nameof(Index));
+        }
+
+        var error = result.error ?? string.Empty;
+        if (error.StartsWith("Clash|", StringComparison.Ordinal))
+        {
+            var parts = error.Split('|');
+            TempData["ErrorMessage"] = string.Format(
+                _localizer["You already have a booking on {0} from {1} to {2}, and the two overlap."].Value,
+                parts.Length > 1 ? parts[1] : string.Empty,
+                parts.Length > 2 ? parts[2] : string.Empty,
+                parts.Length > 3 ? parts[3] : string.Empty);
+        }
+        else
+        {
+            TempData["ErrorMessage"] = error;
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 
     [Authorize(Roles = "SuperAdmin , Admin , Member")]

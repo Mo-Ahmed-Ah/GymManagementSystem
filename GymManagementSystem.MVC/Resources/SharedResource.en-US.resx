@@ -240,4 +240,10 @@
   <data name="Session starts" xml:space="preserve"><value>Session starts</value></data>
   <data name="Available seats" xml:space="preserve"><value>Available seats</value></data>
   <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="My bookings" xml:space="preserve"><value>My bookings</value></data>
+  <data name="Your own sessions: upcoming, started and finished" xml:space="preserve"><value>Your own sessions: upcoming, started and finished</value></data>
+  <data name="Started" xml:space="preserve"><value>Started</value></data>
+  <data name="Finished" xml:space="preserve"><value>Finished</value></data>
+  <data name="No bookings in this group." xml:space="preserve"><value>No bookings in this group.</value></data>
+  <data name="You already have a booking on {0} from {1} to {2}, and the two overlap." xml:space="preserve"><value>You already have a booking on {0} from {1} to {2}, and the two overlap.</value></data>
 </root>

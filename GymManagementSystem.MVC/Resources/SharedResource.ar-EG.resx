@@ -546,4 +546,10 @@
   <data name="Session starts" xml:space="preserve"><value>تبدأ الحصة</value></data>
   <data name="Available seats" xml:space="preserve"><value>المتاح</value></data>
   <data name="Completed" xml:space="preserve"><value>منتهية</value></data>
+  <data name="My bookings" xml:space="preserve"><value>حجوزاتي</value></data>
+  <data name="Your own sessions: upcoming, started and finished" xml:space="preserve"><value>حصصك أنت: القادمة والبدأت والخلصت</value></data>
+  <data name="Started" xml:space="preserve"><value>بدأت</value></data>
+  <data name="Finished" xml:space="preserve"><value>خلصت</value></data>
+  <data name="No bookings in this group." xml:space="preserve"><value>لا توجد حجوزات هنا.</value></data>
+  <data name="You already have a booking on {0} from {1} to {2}, and the two overlap." xml:space="preserve"><value>عندك حجز في {0} من {1} إلى {2}، والوقتين متداخلين.</value></data>
 </root>

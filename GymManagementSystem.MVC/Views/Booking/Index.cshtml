@@ -25,6 +25,86 @@
         </div>
     }
 
+    @if (User.IsInRole("Member"))
+    {
+        var myBookings = ViewBag.MyBookings as IEnumerable<SessionViewModel> ?? Enumerable.Empty<SessionViewModel>();
+        var myUpcoming = myBookings.Where(x => x.Status == "Upcoming").OrderBy(x => x.StartDate).ToList();
+        var myStarted = myBookings.Where(x => x.Status == "Ongoing").OrderBy(x => x.StartDate).ToList();
+        var myFinished = myBookings.Where(x => x.Status == "Completed").OrderByDescending(x => x.StartDate).ToList();
+        var myMemberId = ViewBag.MyMemberId as int?;
+
+        <header class="gms-page-head">
+            <div>
+                <h2 class="gms-page-head__title">@SharedLocalizer["My bookings"]</h2>
+                <p class="gms-page-head__sub">@SharedLocalizer["Your own sessions: upcoming, started and finished"]</p>
+            </div>
+        </header>
+
+        var groups = new[]
+        {
+            new { Key = "Upcoming", Title = "Upcoming", Items = myUpcoming, Accent = "is-upcoming" },
+            new { Key = "Ongoing", Title = "Started", Items = myStarted, Accent = "is-ongoing" },
+            new { Key = "Completed", Title = "Finished", Items = myFinished, Accent = "is-ended" }
+        };
+
+        foreach (var group in groups)
+        {
+            <section class="session-group @group.Accent mb-4">
+                <header class="session-group__head d-flex align-items-center gap-2 mb-3">
+                    <h4 class="mb-0">@SharedLocalizer[group.Title]</h4>
+                    <span class="session-group__count">@group.Items.Count</span>
+                </header>
+
+                @if (group.Items.Count == 0)
+                {
+                    <p class="text-muted mb-0">@SharedLocalizer["No bookings in this group."]</p>
+                }
+                else
+                {
+                    <div class="row g-3">
+                        @foreach (var booking in group.Items)
+                        {
+                            <div class="col-12 col-lg-6">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                            <h5 class="mb-0">@(string.IsNullOrWhiteSpace(booking.CategoryName) ? SharedLocalizer["Session"].Value : SharedLocalizer[booking.CategoryName].Value)</h5>
+                                            <span class="pf-pill pf-pill--@booking.Status.ToLowerInvariant()">@SharedLocalizer[group.Title]</span>
+                                        </div>
+                                        <p class="text-muted mb-2">@booking.Description</p>
+                                        <div class="d-flex flex-wrap gap-3 small">
+                                            <span><i class="bi bi-calendar3 me-1"></i>@booking.DateDisplay</span>
+                                            <span><i class="bi bi-clock me-1"></i>@booking.TimeRangeDisplay</span>
+                                            <span><i class="bi bi-person-circle me-1"></i>@(string.IsNullOrWhiteSpace(booking.TrainerName) ? "—" : booking.TrainerName)</span>
+                                        </div>
+                                    </div>
+                                    @if (group.Key == "Upcoming" && myMemberId is not null)
+                                    {
+                                        <div class="card-footer bg-transparent border-0">
+                                            <form method="post" asp-action="Cancel" class="m-0"
+                                                  data-confirm-title="@SharedLocalizer["Cancel this booking?"]"
+                                                  data-confirm-details="@booking.Description|@booking.DateDisplay"
+                                                  data-confirm-body="@SharedLocalizer["Your place goes back to the session and someone else can take it."]"
+                                                  data-confirm-ok="@SharedLocalizer["Cancel booking"]"
+                                                  data-confirm-cancel="@SharedLocalizer["Keep booking"]"
+                                                  data-confirm-danger="true">
+                                                <input type="hidden" name="memberId" value="@myMemberId" />
+                                                <input type="hidden" name="sessionId" value="@booking.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm w-100">
+                                                    <i class="bi bi-x-circle me-1"></i> @SharedLocalizer["Cancel booking"]
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+        }
+    }
+
     @if (Model.TotalCount > 0)
     {
 
@@ -131,9 +211,12 @@
                                     }
                                     else
                                     {
-                                        <a asp-action="Create" asp-route-sessionId="@session.Id" class="btn btn-fill btn-sm">
-                                            <i class="bi bi-plus-circle me-1"></i> @SharedLocalizer["Book this session"]
-                                        </a>
+                                        <form method="post" asp-action="Book" class="m-0">
+                                            <input type="hidden" name="sessionId" value="@session.Id" />
+                                            <button type="submit" class="btn btn-fill btn-sm w-100">
+                                                <i class="bi bi-plus-circle me-1"></i> @SharedLocalizer["Book this session"]
+                                            </button>
+                                        </form>
                                     }
                                 }
                             </div>

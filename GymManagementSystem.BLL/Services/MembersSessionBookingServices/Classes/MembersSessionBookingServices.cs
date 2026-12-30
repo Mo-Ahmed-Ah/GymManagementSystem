@@ -92,6 +92,74 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
         return bookings.Select(b => b.SessionId).Distinct().ToList();
     }
 
+    public async Task<Result> BookForMemberAsync(int? memberId, int? sessionId)
+    {
+        if (memberId is null)
+            return Result.Validation("The Member Id Is Null");
+        if (sessionId is null || sessionId == 0)
+            return Result.Validation("Choose a session from the list first, then book the member into it.");
+
+        var session = await _unitOfWork.SessionRepository.GetByIdAsync(sessionId.Value);
+        if (session is null || session.IsDeleted)
+            return Result.NotFound($"Session {sessionId} was not found.");
+
+        if (session.StartDate <= DateTime.Now)
+            return Result.Validation("A session that has started or ended cannot be booked.");
+
+        var hasActiveMembership = await _unitOfWork.MembershipRepository.AnyAsync(
+            m => m.MemberId == memberId.Value && m.CreatedAt <= DateTime.Now && m.EndDate > DateTime.Now);
+        if (!hasActiveMembership)
+            return Result.Validation("Member does not have an active membership.");
+
+        var isAlreadyBooked = await _unitOfWork.SessionMembersRepository.AnyAsync(
+            b => b.SessionId == session.Id && b.MemberId == memberId.Value);
+        if (isAlreadyBooked)
+            return Result.Validation("Session is already booked by this member.");
+
+        var bookedSlots = await _unitOfWork.SessionRepository.GetCountOfBookedSlotsAsync(session.Id);
+        if (bookedSlots >= session.Capacity)
+            return Result.Validation("Session is full.");
+
+        // Two bookings whose times overlap cannot both stand, whatever their start times are.
+        var myBookings = await _unitOfWork.SessionMembersRepository
+            .GetAllAsync(b => b.MemberId == memberId.Value && b.SessionId != session.Id && !b.IsDeleted);
+        var otherIds = myBookings.Select(b => b.SessionId).Distinct().ToList();
+        if (otherIds.Count > 0)
+        {
+            var others = await _unitOfWork.SessionRepository
+                .GetAllAsync(s => otherIds.Contains(s.Id) && !s.IsDeleted);
+            var clash = others.FirstOrDefault(s => s.StartDate < session.EndDate && s.EndDate > session.StartDate);
+            if (clash is not null)
+                return Result.Validation($"Clash|{clash.Description}|{clash.StartDate:yyyy-MM-dd HH:mm}|{clash.EndDate:HH:mm}");
+        }
+
+        await _unitOfWork.SessionMembersRepository.AddAsync(new MemberSession
+        {
+            MemberId = memberId.Value,
+            SessionId = session.Id,
+            BookingDays = 0,
+            CreatedAt = DateTime.Now
+        });
+        return await _unitOfWork.SaveChangesAsync() > 0 ? Result.Ok() : Result.Fail("Internal Server Error");
+    }
+
+    public async Task<Result<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>> GetMemberBookingsAsync(int? memberId)
+    {
+        if (memberId is null)
+            return Result<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>.Fail("The Member Id Is Null", ResultKind.ValidationFailed);
+
+        var bookings = await _unitOfWork.SessionMembersRepository
+            .GetAllAsync(b => b.MemberId == memberId.Value && !b.IsDeleted);
+        var ids = bookings.Select(b => b.SessionId).Distinct().ToList();
+        if (ids.Count == 0)
+            return Result<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>.Ok(Enumerable.Empty<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>());
+
+        var sessions = await _unitOfWork.SessionRepository
+            .GetAllAsync(s => ids.Contains(s.Id) && !s.IsDeleted);
+        var mapped = _mapper.Map<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>(sessions);
+        return Result<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>.Ok(mapped);
+    }
+
     public async Task<Result> MarkAttend(int? memberId, int? sessionId)
     {
         if (memberId == null)
