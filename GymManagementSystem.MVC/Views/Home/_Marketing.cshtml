@@ -1,0 +1,205 @@
+@* The marketing sections: hero, About Us, Workouts, Why Us. Shared by the public
+   landing page and by the signed-in home page, which shows them under the dashboard. *@
+@{
+var features = new[]
+    {
+        new { Title = "Personal training", Text = "One coach, one plan, built around your goals and your schedule.", Icon = "feature icon.png" },
+        new { Title = "Group Classes", Text = "Train in a small group with a coach who keeps the energy high and the form right.", Icon = "feature icon.png" },
+        new { Title = "Nutrition Coaching", Text = "Practical meal guidance that fits your life, reviewed with you every two weeks.", Icon = "feature icon.png" },
+        new { Title = "Online Training", Text = "Follow your programme from anywhere, with form checks and weekly check-ins.", Icon = "feature icon.png" }
+    };
+
+    var workouts = new[]
+    {
+        new { Title = "Strength & Conditioning", Text = "Barbell basics, progressive overload, and a plan that adds weight safely.", Image = "workout 1.png" },
+        new { Title = "HIIT & Cardio", Text = "Short, sharp intervals that build stamina without eating your whole evening.", Image = "workout 2.png" },
+        new { Title = "Mobility & Recovery", Text = "Stretching, core work and recovery sessions that keep you training.", Image = "workout 3.png" },
+        new { Title = "Functional Training", Text = "Everyday movements done properly: carry, squat, push and pull with control.", Image = "whyus-1.png" },
+        new { Title = "Boxing & Kickboxing", Text = "Pad work, footwork and combinations that build timing as much as fitness.", Image = "whyus-2.png" },
+        new { Title = "Endurance Training", Text = "Longer sessions that raise your work capacity, so the last round looks as sharp as the first.", Image = "whyus-3.png" }
+    };
+
+}
+
+<section class="pf-hero" aria-label="@SharedLocalizer["Power Fitness"]">
+    <div class="pf-hero__media">
+        <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1920"
+             alt="" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="pf-hero__inner">
+        <span class="pf-hero__kicker">@SharedLocalizer["Power Fitness"]</span>
+        <h1 class="pf-hero__title">
+            @SharedLocalizer["Empowering you to achieve"] <em>@SharedLocalizer["your fitness"]</em> @SharedLocalizer["goals"]
+        </h1>
+        <p class="pf-hero__text">
+            @SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]
+        </p>
+        <div class="pf-hero__actions">
+            <a class="btn btn-fill" asp-controller="Account" asp-action="Login">@SharedLocalizer["Get Started"]</a>
+            <a class="pf-hero__scroll" href="#workouts">
+                <i class="bi bi-arrow-down-short" aria-hidden="true"></i>@SharedLocalizer["Workouts"]
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<partial name="_Tagline" />
+
+<!-- ^ all other section -->
+    <!-- ^ about section -->
+    <section class="about my-5 text-black-alternative">
+        <div class="container">
+            <div class="row g-5 justify-content-center">
+                <div class="col-12 col-lg-6 w-50 w-md-100">
+                    <div class="characters position-relative">
+                        <div class="image">
+                            <img class="" src="~/images/about p1.png" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p2.png" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+
+                        <div class="image position-absolute d-none d-lg-block">
+                            <img src="~/images/about p3.png" alt="@SharedLocalizer["Gym member"]" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="title d-flex justify-content-start align-items-start gap-2">
+                        <img class="" src="~/images/dumbbell.png" alt="@SharedLocalizer["Dumbbell"]" />
+                        <h2 class="text-primary-color fs-5">@SharedLocalizer["About Us"]</h2>
+                    </div>
+
+                    <header>
+                        <p class="fw-bolder display-6 mb-4">
+                            @SharedLocalizer["Empowering you to achieve"]
+                            <span class="text-primary-color">@SharedLocalizer["your fitness"]</span> @SharedLocalizer["goals"]
+                        </p>
+                        <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
+                    </header>
+
+                    <div class="features">
+                        <div class="row row-cols-1 row-cols-sm-2 gx-3 gy-5">
+                            @foreach (var feature in features)
+                            {
+                                <div class="feature">
+                                    <div class="inner">
+                                        <div class="title d-flex gap-2">
+                                            <img src="~/images/@feature.Icon" alt="" />
+                                            <h3 class="fw-bold text-capitalize">@SharedLocalizer[feature.Title]</h3>
+                                        </div>
+                                        <div class="info">
+                                            <p>@SharedLocalizer[feature.Text]</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <button class="btn bg-primary-color rounded-pill text-white fw-medium px-4 py-2 mt-3">
+                            @SharedLocalizer["Get Started"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ^ workout section -->
+    <section class="workout" id="workouts">
+        <div class="container">
+            <div class="title">
+                <h2>@SharedLocalizer["Workouts"]</h2>
+                <p class="text-white fw-bolder fs-2 mb-4">@SharedLocalizer["Transform your body with our dynamic workouts"]</p>
+            </div>
+
+            <div class="pf-carousel" data-carousel role="region" aria-roledescription="carousel"
+                 aria-label="@SharedLocalizer["Workouts"]">
+                <button type="button" class="pf-carousel__arrow pf-carousel__arrow--prev" data-carousel-prev
+                        aria-label="@SharedLocalizer["Previous"]">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                </button>
+
+                <div class="pf-carousel__viewport" data-carousel-viewport>
+                    <div class="pf-carousel__track" data-carousel-track>
+                        @foreach (var workout in workouts)
+                        {
+                            <article class="pf-carousel__slide" data-slide>
+                                <div class="card gms-workout-card h-100">
+                                    <img src="~/images/@workout.Image" class="card-img-top" alt="@SharedLocalizer[workout.Title]" />
+                                    <footer class="card-footer">
+                                        <h5 class="card-title">@SharedLocalizer[workout.Title]</h5>
+                                        <p class="gms-workout-card__text">@SharedLocalizer[workout.Text]</p>
+                                        <a href="#" class="pf-carousel__link">@SharedLocalizer["Explore"]</a>
+                                    </footer>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </div>
+
+                <button type="button" class="pf-carousel__arrow pf-carousel__arrow--next" data-carousel-next
+                        aria-label="@SharedLocalizer["Next"]">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ^ why-us section -->
+    <section class="why-us my-5">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="info">
+                    <div>
+                        <div class="title d-flex justify-content-start align-items-start gap-2">
+                            <img class="" src="~/images/dumbbell.png" alt="@SharedLocalizer["Dumbbell"]" />
+                            <h2 class="text-primary-color fs-5">@SharedLocalizer["Why Us"]</h2>
+                        </div>
+
+                        <header>
+                            <p class="fw-bolder display-5 mb-4">
+                                @SharedLocalizer["Elevate your fitness"]<br />
+                                <span class="text-primary-color">@SharedLocalizer["the best"]</span> @SharedLocalizer["way possible"]
+                            </p>
+                            <p class="text">@SharedLocalizer["We believe fitness is more than a workout; it is a lifestyle. With excellent facilities, certified trainers, and a supportive community, we are here to inspire and guide you every step of the way."]</p>
+                        </header>
+
+                        <ul class="featutes list-unstyled mt-6">
+                            @{ var benefits = new[]
+                                {
+                                    new { Title = "Personalized plans", Text = "Your programme is built around your goal, your level and the days you can actually train." },
+                                    new { Title = "Certified coaches", Text = "Every coach on the floor is certified, and they check your form before they add weight." },
+                                    new { Title = "Progress tracking", Text = "Weight, measurements and attendance are recorded, so you see the change month by month." }
+                                };
+                            }
+                            @for (var benefit = 0; benefit < benefits.Length; benefit++)
+                            {
+                                <li class="feature d-flex gap-4 align-items-center mb-4">
+                                    <div class="count">@((benefit + 1).ToString("D2"))</div>
+                                    <div class="text">
+                                        <h3 class="text-capitalize fw-bold">@SharedLocalizer[benefits[benefit].Title]</h3>
+                                        <p class="fs-18">@SharedLocalizer[benefits[benefit].Text]</p>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="characters d-none d-lg-block">
+                    <div class="whyus-collage" aria-hidden="true">
+                        <img class="whyus-collage__figure whyus-collage__figure--main" src="~/images/whyus-1.png" alt="" />
+                        <img class="whyus-collage__figure whyus-collage__figure--top" src="~/images/whyus-2.png" alt="" />
+                        <img class="whyus-collage__figure whyus-collage__figure--bottom" src="~/images/whyus-3.png" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+

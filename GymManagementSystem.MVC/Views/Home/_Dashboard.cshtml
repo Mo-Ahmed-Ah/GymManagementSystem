@@ -1,0 +1,70 @@
+﻿@model AnalyticsViewModel
+@{
+    ViewData["Title"] = SharedLocalizer["Dashboard"].Value;
+    ViewData["PfTheme"] = true;
+}
+
+<header class="gms-page-head" id="dashboard">
+    <div class="gms-page-head__text">
+        <h2 class="gms-page-head__title">@SharedLocalizer["Dashboard"]</h2>
+        <p class="gms-page-head__sub">@SharedLocalizer["Members, coaches and the sessions on the floor, at a glance"]</p>
+    </div>
+    <div class="gms-page-head__actions">
+        <span class="gms-date-chip"><i class="bi bi-calendar3"></i>@BidiFormat.LongDate(DateTime.Now)</span>
+    </div>
+</header>
+
+<div class="stat-grid stat-grid--tall mb-4">
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-people-fill"></i></span>
+            <span class="stat-number d-block">@Model.TotalMembers</span>
+            <span class="stat-label">@SharedLocalizer["Total Members"]</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-person-check-fill"></i></span>
+            <span class="stat-number d-block">@Model.ActiveMembers</span>
+            <span class="stat-label">@SharedLocalizer["Active Members"]</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-person-badge-fill"></i></span>
+            <span class="stat-number d-block">@Model.TotalTrainers</span>
+            <span class="stat-label">@SharedLocalizer["Trainers"]</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-calendar-event"></i></span>
+            <span class="stat-number d-block">@Model.UpcomingSessions</span>
+            <span class="stat-label">@SharedLocalizer["Upcoming Sessions"]</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-broadcast"></i></span>
+            <span class="stat-number d-block">@Model.OngoingSessions</span>
+            <span class="stat-label">@SharedLocalizer["Ongoing Sessions"]</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="card-body text-center">
+            <span class="stat-card__icon"><i class="bi bi-check2-circle"></i></span>
+            <span class="stat-number d-block">@Model.CompletedSessions</span>
+            <span class="stat-label">@SharedLocalizer["Completed Sessions"]</span>
+        </div>
+    </div>
+</div>
+
+<section class="mt-4">
+    <h5 class="mb-3">@SharedLocalizer["Quick actions"]</h5>
+    <div class="d-flex flex-wrap gap-2">
+    <a asp-controller="Members" asp-action="Index" class="btn btn-outline btn-sm"><i class="bi bi-people"></i> @SharedLocalizer["Members"]</a>
+    <a asp-controller="Sessions" asp-action="Index" class="btn btn-outline btn-sm"><i class="bi bi-calendar-week"></i> @SharedLocalizer["Sessions"]</a>
+    <a asp-controller="Booking" asp-action="Index" class="btn btn-outline btn-sm"><i class="bi bi-journal-check"></i> @SharedLocalizer["Bookings"]</a>
+        <a asp-controller="Memberships" asp-action="Index" class="btn btn-outline btn-sm"><i class="bi bi-person-workspace"></i> @SharedLocalizer["Memberships"]</a>
+    </div>
+</section>
