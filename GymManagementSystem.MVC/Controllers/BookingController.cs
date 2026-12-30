@@ -77,6 +77,29 @@ public class BookingController : Controller
         return View(result.Value);
     }
 
+    /// <summary>The member's own sessions page: what he can still book, with one click on the card.
+    /// Sessions that are full or already started say so instead of offering a button that fails.</summary>
+    [Authorize(Roles = "Member")]
+    public async Task<IActionResult> Bookable(string? q, int page = 1)
+    {
+        var result = await _sessionsServices.GetSessionsPageAsync(false, q, page, 12);
+
+        if (CurrentUserId is not null)
+        {
+            var myMemberId = await _memberServices.GetMemberIdForUserAsync(CurrentUserId);
+            ViewBag.MyMemberId = myMemberId;
+            ViewBag.MySessionIds = await _membersSessionBookingServices.GetBookedSessionIdsAsync(myMemberId);
+        }
+
+        if (!result.Success || result.Value is null)
+        {
+            TempData["ErrorMessage"] = result.error ?? _localizer["Sessions could not be loaded."].Value;
+            return View(new GymManagementSystem.BLL.Common.PagedList<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>());
+        }
+
+        return View(result.Value);
+    }
+
     [Authorize(Roles = "SuperAdmin , Admin , Trainer")]
     public async Task<IActionResult> GetMembersForOngoingSessions(int? sessionId)
     {

@@ -105,7 +105,7 @@
         }
     }
 
-    @if (Model.TotalCount > 0)
+    @if (!User.IsInRole("Member") && Model.TotalCount > 0)
     {
 
         <header class="gms-page-head">

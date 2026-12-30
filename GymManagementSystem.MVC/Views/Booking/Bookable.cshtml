@@ -1,0 +1,133 @@
+@model GymManagementSystem.BLL.Common.PagedList<SessionViewModel>
+
+@{
+    ViewData["Title"] = SharedLocalizer["Sessions"].Value;
+    var myIds = ViewBag.MySessionIds as IReadOnlyCollection<int> ?? Array.Empty<int>();
+}
+
+<div class="gms-page">
+    @{
+        var okMessage = TempData["SuccessMassage"] as string ?? TempData["SuccessMessage"] as string;
+        var errMessage = TempData["ErrorMessage"] as string;
+    }
+    @if (!string.IsNullOrWhiteSpace(okMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-1"></i>@okMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@SharedLocalizer["Close"]"></button>
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(errMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i>@errMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@SharedLocalizer["Close"]"></button>
+        </div>
+    }
+
+    <header class="gms-page-head">
+        <div>
+            <h2 class="gms-page-head__title">@SharedLocalizer["Sessions"]</h2>
+            <p class="gms-page-head__sub">@SharedLocalizer["Sessions you can book. One click books you in."]</p>
+        </div>
+    </header>
+
+    <form method="get" asp-action="Bookable" class="pf-list-toolbar">
+        <div class="pf-list-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" name="q" value="@Model.Search" class="form-control"
+                   placeholder="@SharedLocalizer["Search by trainer, category or description"]"
+                   aria-label="@SharedLocalizer["Search sessions"]" />
+        </div>
+        <button type="submit" class="btn btn-fill">@SharedLocalizer["Search"]</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a asp-action="Bookable" class="btn btn-outline">@SharedLocalizer["Clear"]</a>
+        }
+        <span class="pf-list-count">@Model.TotalCount @SharedLocalizer["sessions found"]</span>
+    </form>
+
+    @if (Model.TotalCount == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-calendar-x" aria-hidden="true"></i>
+            <h4>@SharedLocalizer["No Sessions Available Now"]</h4>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var session in Model.Items)
+            {
+                var booked = myIds.Contains(session.Id);
+                var started = session.Status != "Upcoming";
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0 session-card">
+                        <div class="card-header pf-session-head @(session.Status == "Ongoing" ? "is-ongoing" : "is-upcoming")">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-calendar-event me-2"></i>@SharedLocalizer[session.CategoryName]
+                                </h5>
+                                <span class="pf-pill pf-pill--@session.Status.ToLowerInvariant()">@SharedLocalizer[session.Status]</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">@session.Description</p>
+                            <div class="session-info mb-3">
+                                <div class="info-item mb-2">
+                                    <i class="bi bi-person-circle text-primary-color me-2"></i>
+                                    <strong>@SharedLocalizer["Trainer"]:</strong> @session.TrainerName
+                                </div>
+                                <div class="info-item mb-2">
+                                    <i class="bi bi-calendar3 text-primary-color me-2"></i>
+                                    <strong>@SharedLocalizer["Date"]:</strong> @session.DateDisplay
+                                </div>
+                                <div class="info-item mb-2">
+                                    <i class="bi bi-clock text-primary-color me-2"></i>
+                                    <strong>@SharedLocalizer["Time"]:</strong> @session.TimeRangeDisplay
+                                </div>
+                                <div class="info-item mb-2">
+                                    <i class="bi bi-hourglass-split text-primary-color me-2"></i>
+                                    <strong>@SharedLocalizer["Duration"]:</strong> @BidiFormat.Duration(session.Duration)
+                                </div>
+                                <div class="info-item">
+                                    <i class="bi bi-people text-primary-color me-2"></i>
+                                    <strong>@SharedLocalizer["Available seats"]:</strong> @BidiFormat.Ratio(session.AvailableSlots, session.Capacity)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            @if (booked)
+                            {
+                                <a asp-action="Index" class="btn btn-outline btn-sm w-100">
+                                    <i class="bi bi-check2-circle me-1"></i> @SharedLocalizer["You are booked into this session"]
+                                </a>
+                            }
+                            else if (started)
+                            {
+                                <button type="button" class="btn btn-outline btn-sm w-100" disabled>
+                                    <i class="bi bi-lock me-1"></i> @SharedLocalizer["This session has already started"]
+                                </button>
+                            }
+                            else if (session.AvailableSlots <= 0)
+                            {
+                                <button type="button" class="btn btn-outline btn-sm w-100" disabled>
+                                    <i class="bi bi-slash-circle me-1"></i> @SharedLocalizer["This session is full"]
+                                </button>
+                            }
+                            else
+                            {
+                                <form method="post" asp-action="Book" class="m-0">
+                                    <input type="hidden" name="sessionId" value="@session.Id" />
+                                    <button type="submit" class="btn btn-fill btn-sm w-100">
+                                        <i class="bi bi-plus-circle me-1"></i> @SharedLocalizer["Book this session"]
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

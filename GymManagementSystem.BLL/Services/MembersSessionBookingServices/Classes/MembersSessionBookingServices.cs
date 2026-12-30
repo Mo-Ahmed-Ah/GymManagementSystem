@@ -130,7 +130,7 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
                 .GetAllAsync(s => otherIds.Contains(s.Id) && !s.IsDeleted);
             var clash = others.FirstOrDefault(s => s.StartDate < session.EndDate && s.EndDate > session.StartDate);
             if (clash is not null)
-                return Result.Validation($"Clash|{clash.Description}|{clash.StartDate:yyyy-MM-dd HH:mm}|{clash.EndDate:HH:mm}");
+                return Result.Validation($"Clash|{clash.Description}|{clash.StartDate:dd/MM/yyyy hh:mm tt}|{clash.EndDate:hh:mm tt}");
         }
 
         await _unitOfWork.SessionMembersRepository.AddAsync(new MemberSession
@@ -156,7 +156,16 @@ public class MembersSessionBookingServices : IMembersSessionBookingServices
 
         var sessions = await _unitOfWork.SessionRepository
             .GetAllAsync(s => ids.Contains(s.Id) && !s.IsDeleted);
-        var mapped = _mapper.Map<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>(sessions);
+        var mapped = _mapper.Map<List<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>(sessions);
+        // The mapper has no loaded category or trainer here, so the card would show nothing useful.
+        var categories = await _unitOfWork.GetRepository<Category>().GetAllAsync();
+        var trainers = await _unitOfWork.GetRepository<Trainer>().GetAllAsync();
+        foreach (var card in mapped)
+        {
+            var session = sessions.First(s => s.Id == card.Id);
+            card.CategoryName = categories.FirstOrDefault(c => c.Id == session.CategoryId)?.CategoryName ?? string.Empty;
+            card.TrainerName = trainers.FirstOrDefault(t => t.Id == session.TrainerId)?.Name ?? string.Empty;
+        }
         return Result<IEnumerable<GymManagementSystem.BLL.ViewModels.SessionViewModels.SessionViewModel>>.Ok(mapped);
     }
 

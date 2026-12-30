@@ -246,4 +246,7 @@
   <data name="Finished" xml:space="preserve"><value>Finished</value></data>
   <data name="No bookings in this group." xml:space="preserve"><value>No bookings in this group.</value></data>
   <data name="You already have a booking on {0} from {1} to {2}, and the two overlap." xml:space="preserve"><value>You already have a booking on {0} from {1} to {2}, and the two overlap.</value></data>
+  <data name="Sessions you can book. One click books you in." xml:space="preserve"><value>Sessions you can book. One click books you in.</value></data>
+  <data name="You are booked into this session" xml:space="preserve"><value>You are booked into this session</value></data>
+  <data name="This session has already started" xml:space="preserve"><value>This session has already started</value></data>
 </root>

@@ -552,4 +552,7 @@
   <data name="Finished" xml:space="preserve"><value>خلصت</value></data>
   <data name="No bookings in this group." xml:space="preserve"><value>لا توجد حجوزات هنا.</value></data>
   <data name="You already have a booking on {0} from {1} to {2}, and the two overlap." xml:space="preserve"><value>عندك حجز في {0} من {1} إلى {2}، والوقتين متداخلين.</value></data>
+  <data name="Sessions you can book. One click books you in." xml:space="preserve"><value>حصص تقدر تحجزها. دوسة واحدة تحجزك.</value></data>
+  <data name="You are booked into this session" xml:space="preserve"><value>أنت محجوز في الحصة دي</value></data>
+  <data name="This session has already started" xml:space="preserve"><value>الحصة دي بدأت خلاص</value></data>
 </root>
