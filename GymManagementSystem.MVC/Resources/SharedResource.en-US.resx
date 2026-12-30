@@ -239,4 +239,5 @@
   <data name="Ends" xml:space="preserve"><value>Ends</value></data>
   <data name="Session starts" xml:space="preserve"><value>Session starts</value></data>
   <data name="Available seats" xml:space="preserve"><value>Available seats</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
 </root>
