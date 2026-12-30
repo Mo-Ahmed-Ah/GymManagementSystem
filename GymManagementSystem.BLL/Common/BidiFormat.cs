@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Collections.Generic;
+using System.Globalization;
 
 namespace GymManagementSystem.BLL.Common;
 
@@ -70,4 +71,44 @@ public static class BidiFormat
     /// <summary>A phone number, which must never be reordered.</summary>
     public static string Phone(string? phone) =>
         string.IsNullOrWhiteSpace(phone) ? "-" : Num(phone);
+
+    /// <summary>
+    /// A length of time in words: "ساعة و30 دقيقة", "ساعتان", "يومان و3 ساعات", or
+    /// "1 hour 30 minutes". A duration printed as 01:30:00 makes the reader decode it.
+    /// </summary>
+    public static string Duration(TimeSpan value)
+    {
+        if (value < TimeSpan.Zero)
+            value = value.Negate();
+
+        var days = value.Days;
+        var hours = value.Hours;
+        var minutes = value.Minutes;
+
+        if (IsArabic)
+        {
+            var parts = new List<string>();
+            if (days > 0) parts.Add(ArabicCount(days, "يوم", "يومان", "أيام", "يومًا"));
+            if (hours > 0) parts.Add(ArabicCount(hours, "ساعة", "ساعتان", "ساعات", "ساعة"));
+            if (minutes > 0) parts.Add(ArabicCount(minutes, "دقيقة", "دقيقتان", "دقائق", "دقيقة"));
+            if (parts.Count == 0) parts.Add("أقل من دقيقة");
+            return string.Join(" و", parts);
+        }
+
+        var words = new List<string>();
+        if (days > 0) words.Add($"{days} day{(days == 1 ? "" : "s")}");
+        if (hours > 0) words.Add($"{hours} hour{(hours == 1 ? "" : "s")}");
+        if (minutes > 0) words.Add($"{minutes} minute{(minutes == 1 ? "" : "s")}");
+        if (words.Count == 0) words.Add("under a minute");
+        return string.Join(" ", words);
+    }
+
+    /// <summary>Arabic counts: 1 and 2 have their own words, 3-10 take the plural, 11+ the singular.</summary>
+    private static string ArabicCount(int count, string singular, string dual, string plural, string many)
+    {
+        if (count == 1) return singular;
+        if (count == 2) return dual;
+        if (count is >= 3 and <= 10) return $"{Num(count)} {plural}";
+        return $"{Num(count)} {many}";
+    }
 }

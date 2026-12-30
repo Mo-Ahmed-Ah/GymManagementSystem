@@ -544,4 +544,5 @@
   <data name="Unknown record type." xml:space="preserve"><value>نوع السجل غير معروف.</value></data>
   <data name="Ends" xml:space="preserve"><value>ينتهي</value></data>
   <data name="Session starts" xml:space="preserve"><value>تبدأ الحصة</value></data>
+  <data name="Available seats" xml:space="preserve"><value>المتاح</value></data>
 </root>

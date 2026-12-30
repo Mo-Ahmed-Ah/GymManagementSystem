@@ -46,8 +46,8 @@
                                         <i class="bi bi-people text-primary-color fs-3"></i>
                                     </div>
                                     <div>
-                                        <small class="text-muted d-block">@SharedLocalizer["Capacity"]</small>
-                                        <strong>@BidiFormat.Ratio(Model.AvailableSlots, Model.Capacity) @SharedLocalizer["spots"]</strong>
+                                        <small class="text-muted d-block">@SharedLocalizer["Available seats"]</small>
+                                        <strong>@BidiFormat.Ratio(Model.AvailableSlots, Model.Capacity)</strong>
                                     </div>
                                 </div>
                             </div>
@@ -90,7 +90,7 @@
                                     <div>
                                         <small class="text-muted d-block">@SharedLocalizer["Duration"]</small>
                                         <strong class="text-primary-color fs-5">
-                                            @Model.Duration.Hours @SharedLocalizer["Hours"] @Model.Duration.Minutes @SharedLocalizer["Minutes"]
+                                            @BidiFormat.Duration(Model.Duration)
                                         </strong>
                                     </div>
                                 </div>
